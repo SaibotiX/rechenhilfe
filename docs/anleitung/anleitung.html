@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>mathe.tns – Anleitung</title>
+<meta name="author" content="mathe.tns">
+<meta name="description" content="Anleitung: mathe.tns auf den Taschenrechner bringen, einrichten und damit rechnen">
+<link rel="stylesheet" href="anleitung.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     Source of the user guide. ANLEITUNG.pdf and ANLEITUNG.md are built from
+     it (build_pdf.sh -> build_guide.py, html2md.py). Rules for changes:
+     see README.md in this folder.
+     * data-fill="..."  is replaced during the build (number of functions,
+       date, numbers of the sample file).
+     * Blocks between the comments  probe  and  /probe  appear only when the
+       screenshots come from the sample file (img/shots.json: modus = probe).
+     * data-for="id" in the table of contents receives the page number.
+     ===================================================================== -->
+
+<section class="cover" id="kurz">
+  <p class="kicker">Anleitung · Taschenrechner mit CAS, 1. und 2.&nbsp;Generation</p>
+  <h1 class="title">mathe.tns</h1>
+  <p class="subtitle">Aufspielen, einrichten, rechnen – Schritt für Schritt, ohne Vorkenntnisse.</p>
+
+  <p class="what"><b>Was ist das?</b> <code>mathe.tns</code> ist eine einzige Datei für deinen Taschenrechner: <span data-fill="nfuncs">rund 280</span>
+  Rechenfunktionen für die Schulmathematik und einführende höhere Mathematik
+  und ein deutsches Menü, das dich durch Eingabe und Ergebnis führt. Gedacht ist sie zum <b>Nachprüfen</b>: Du rechnest mit
+  der Hand, der Rechner zeigt dir, ob dein Ergebnis stimmt.</p>
+
+  <div class="quick">
+    <h2>Kurzanleitung <small>das Ganze in neun Schritten</small></h2>
+    <ol class="steps">
+      <li><p><b>Generation feststellen:</b> <kbd>⌂on</kbd> <kbd>5</kbd> <kbd>4</kbd> zeigt die Softwareversion.
+        4.5 oder niedriger = 1.&nbsp;Generation, 5.x oder 6.x = 2.&nbsp;Generation. <span class="ref">→ Kapitel 1</span></p></li>
+      <li><p><b>Datei übertragen:</b> Rechner einschalten, per USB-Kabel an den PC. Windows oder macOS: die Computer-Software des
+        Herstellers. Linux + 2.&nbsp;Generation: einmalig die USB-Regel einrichten (ein Terminal-Befehl, Abschnitt 2.2), dann WebTILP
+        in Chrome. Linux + 1.&nbsp;Generation: TiLP. Ziel am Rechner: Ordner <code>MyLib</code>. <span class="ref">→ Kapitel 2</span></p></li>
+      <li><p><b>Datei öffnen:</b> <kbd>⌂on</kbd> <kbd>2</kbd>, Ordner <code>MyLib</code> markieren, <kbd>enter</kbd>,
+        <span class="ui">mathe</span> markieren, <kbd>enter</kbd>. (Nicht dort? Abschnitt 2.6)</p></li>
+      <li><p><b>Warten,</b> bis <span class="ui">MATHE - fertig eingerichtet</span> dasteht: Die Datei baut ihre Funktionen ein und
+        prüft sich selbst. <span class="ref">→ Kapitel 3</span></p></li>
+      <li><p><b>Speichern:</b> <kbd>ctrl</kbd> <kbd>S</kbd>. Sonst beginnt die Einrichtung beim nächsten Öffnen von vorn.</p></li>
+      <li><p><b>Rechnen mit Menü:</b> <kbd>enter</kbd> öffnet das Hauptmenü. Menü-Kapitel und Funktion wählen, Werte
+        eintippen – die gesuchte Größe als <code>x</code> –, <kbd>enter</kbd>. <span class="ref">→ Kapitel 4</span></p></li>
+      <li><p><b>Rechnen ohne Menü:</b> <kbd>doc▾</kbd> <kbd>4</kbd> <kbd>3</kbd> (Einfügen &gt; Calculator), <code>zinseszins(2000,0.06,6,x)</code>
+        tippen, <kbd>enter</kbd>. Zurück zum Menü: <kbd>ctrl</kbd> <kbd>◂</kbd>. <span class="ref">→ Kapitel 5</span></p></li>
+      <li><p><b>In allen Dokumenten:</b> Datei in <code>MyLib</code>, <kbd>doc▾</kbd> <kbd>6</kbd> (Bibliotheken aktualisieren), dann
+        überall <code>mathe\zinseszins(2000,0.06,6,x)</code>. <span class="ref">→ Kapitel 6</span></p></li>
+      <li><p><b>Zeigt der Selbsttest Fehler:</b> Bericht lesen – er nennt die betroffenen Funktionen; die übrigen kannst du
+        benutzen. <span class="ref">→ Abschnitt 3.4</span></p></li>
+    </ol>
+  </div>
+
+  <aside class="box achtung">
+    <h4>Bitte zuerst lesen</h4>
+    <p><b>Diese Datei wurde nicht auf einem echten Rechner getestet.</b> Geprüft wurde sie am PC, mit einem Emulator, der das
+    dokumentierte Verhalten des Rechners nachbildet. Auch die Tastenfolgen dieser Anleitung folgen den Handbüchern und sind nicht am
+    Gerät ausprobiert. Der eingebaute Selbsttest (Schritt 4) ist der erste Test auf einem echten Gerät. <b>Schaden kann die Datei nach
+    allem, was bekannt ist, nicht:</b> Schlimmstenfalls rechnet eine Funktion falsch oder gar nicht – das zeigt der Selbsttest – oder
+    der Rechner hängt und muss neu gestartet werden (Abschnitt 8.4). Deine anderen Dokumente verändert sie nicht. Mehr dazu in Kapitel 9.</p>
+  </aside>
+  <p class="meta">Stand: <span data-fill="stand">Dezember 2026</span><!--wenn:funktionen_pdf--> · Alle Funktionen mit Beispielen: <b>FUNKTIONEN.pdf</b><!--/wenn:funktionen_pdf--></p>
+</section>
+
+<!-- ================================================================== -->
+<nav class="toc" id="inhalt">
+  <h1>Inhalt</h1>
+  <ol>
+    <li class="ch"><a href="#k1"><span class="n">1</span><span class="t">Was du brauchst – und welche Generation du hast</span><span class="dots"></span><span class="pg" data-for="k1"></span></a></li>
+    <li class="ch"><a href="#k2"><span class="n">2</span><span class="t">Datei auf den Rechner bringen</span><span class="dots"></span><span class="pg" data-for="k2"></span></a></li>
+    <li class="sub"><a href="#k2a"><span class="t">Route A – Linux und 2.&nbsp;Generation: WebTILP in Chrome</span><span class="dots"></span><span class="pg" data-for="k2a"></span></a></li>
+    <li class="sub"><a href="#k2b"><span class="t">Route B – Linux und 1.&nbsp;Generation: TiLP</span><span class="dots"></span><span class="pg" data-for="k2b"></span></a></li>
+    <li class="sub"><a href="#k2c"><span class="t">Route C – Windows oder macOS: Software des Herstellers</span><span class="dots"></span><span class="pg" data-for="k2c"></span></a></li>
+    <li class="sub"><a href="#k2d"><span class="t">Route D – von einem anderen Rechner per Kabel</span><span class="dots"></span><span class="pg" data-for="k2d"></span></a></li>
+    <li class="ch"><a href="#k3"><span class="n">3</span><span class="t">Erster Start: einrichten, testen, speichern</span><span class="dots"></span><span class="pg" data-for="k3"></span></a></li>
+    <li class="sub"><a href="#k34"><span class="t">Wenn der Bericht Fehler zeigt</span><span class="dots"></span><span class="pg" data-for="k34"></span></a></li>
+    <li class="ch"><a href="#k4"><span class="n">4</span><span class="t">Rechnen mit dem Menü</span><span class="dots"></span><span class="pg" data-for="k4"></span></a></li>
+    <li class="sub"><a href="#k42"><span class="t">Beispiel 1: Zinseszins</span><span class="dots"></span><span class="pg" data-for="k42"></span></a></li>
+    <li class="sub"><a href="#k43"><span class="t">Beispiel 2: Dreieck</span><span class="dots"></span><span class="pg" data-for="k43"></span></a></li>
+    <li class="sub"><a href="#k44"><span class="t">Beispiel 3: Stammfunktion durch Ableiten prüfen</span><span class="dots"></span><span class="pg" data-for="k44"></span></a></li>
+    <li class="ch"><a href="#k5"><span class="n">5</span><span class="t">Direkt im Calculator rechnen</span><span class="dots"></span><span class="pg" data-for="k5"></span></a></li>
+    <li class="sub"><a href="#k53"><span class="t">Sonderzeichen eintippen</span><span class="dots"></span><span class="pg" data-for="k53"></span></a></li>
+    <li class="ch"><a href="#k6"><span class="n">6</span><span class="t">In allen Dokumenten verwenden (Bibliothek)</span><span class="dots"></span><span class="pg" data-for="k6"></span></a></li>
+    <li class="ch"><a href="#k7"><span class="n">7</span><span class="t">Wichtige Regeln und typische Stolpersteine</span><span class="dots"></span><span class="pg" data-for="k7"></span></a></li>
+    <li class="ch"><a href="#k8"><span class="n">8</span><span class="t">Wenn etwas nicht klappt</span><span class="dots"></span><span class="pg" data-for="k8"></span></a></li>
+    <li class="ch"><a href="#k9"><span class="n">9</span><span class="t">Ehrlicher Stand: was geprüft ist und was nicht</span><span class="dots"></span><span class="pg" data-for="k9"></span></a></li>
+    <li class="ch"><a href="#kb"><span class="n">A</span><span class="t">Anhang: Kurzreferenz der Tasten</span><span class="dots"></span><span class="pg" data-for="kb"></span></a></li>
+  </ol>
+
+  <div class="legend">
+    <h3>So liest du diese Anleitung</h3>
+    <table class="keys">
+      <tbody>
+        <tr><td><kbd>ctrl</kbd> <kbd>S</kbd></td><td>Tasten, so wie sie am Rechner aufgedruckt sind. Mehrere Tasten hintereinander drückst du
+          nacheinander; <kbd>ctrl</kbd> und <kbd>⇧shift</kbd> drückst du vorher kurz und lässt sie wieder los.</td></tr>
+        <tr><td><kbd class="pc">Strg</kbd>+<kbd class="pc">C</kbd></td><td>Tasten der PC-Tastatur; „+“ heißt: gleichzeitig drücken.</td></tr>
+        <tr><td><span class="ui">Bibliotheken aktualisieren</span></td><td>Text, der so am Bildschirm steht (Menüpunkt, Meldung, Schaltfläche).</td></tr>
+        <tr><td><code>zinseszins(2000,0.06,6,x)</code></td><td>Das tippst du ein – Zeichen für Zeichen.</td></tr>
+        <tr><td><b>Du siehst</b> / <b>Sonst</b></td><td>Nach jedem Schritt: was am Bildschirm erscheinen soll – und was du tust, wenn etwas anderes erscheint.</td></tr>
+        <tr><td><span class="tag official">offiziell</span></td><td>Weg, den der Hersteller des Rechners selbst beschreibt.</td></tr>
+        <tr><td><span class="tag community">Community-Werkzeug</span></td><td>Programm von Freiwilligen, nicht vom Hersteller. Kostenlos, ohne Gewähr.</td></tr>
+        <tr><td><span class="tag untested">ungetestet</span></td><td>Nicht am Gerät ausprobiert oder nirgends belegt.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Die Tasten <kbd>▴</kbd> <kbd>▾</kbd> <kbd>◂</kbd> <kbd>▸</kbd> sind die Ränder des Touchpads, <kbd>Klick</kbd> ist seine Mitte.
+    Alle Tasten mit ihren Aufgaben findest du in Anhang A.</p>
+  </div>
+</nav>
+
+<!-- ================================================================== -->
+<section class="chapter newpage" id="k1">
+  <h1><span class="num">1</span>Was du brauchst – und welche Generation du hast</h1>
+
+  <h2><span class="num">1.1</span>Das brauchst du</h2>
+  <ul class="check">
+    <li><b>Deinen Rechner</b> mit CAS: einen Rechner der 1.&nbsp;Generation (Betriebssystem bis 4.5) oder der 2.&nbsp;Generation
+      (Betriebssystem 5 oder 6). Der Akku sollte geladen sein.</li>
+    <li><b>Das USB-Kabel aus der Schachtel</b>: großer Stecker (USB-A) für den PC, kleiner Stecker (Mini-B) für den Rechner.
+      Die Buchse sitzt an der Oberkante des Rechners. Hat dein Laptop nur USB-C, brauchst du einen Adapter.</li>
+    <li><b>Einen PC</b>: Linux mit Google Chrome genügt. Ein Windows- oder Mac-Rechner geht auch – dafür gibt es die
+      Computer-Software des Herstellers.</li>
+    <li><b>Die Datei</b> <code>mathe.tns</code>. Der Bau des Projekts legt sie in den Ordner des Projekts auf deinem PC –
+      im Folgenden <b>Projektordner</b> –, direkt neben <code>ANLEITUNG.pdf</code><!--wenn:funktionen_pdf--> und <code>FUNKTIONEN.pdf</code><!--/wenn:funktionen_pdf-->.
+      Die Hilfsdatei <code>linux-usb-regel.sh</code> (Abschnitt 2.2) liegt im Projektordner unter <code>docs/anleitung</code>.</li>
+    <li><b>Dein PC-Passwort</b> – das, mit dem du dich am PC anmeldest. Linux fragt einmal danach, wenn du die Verbindung
+      zum Rechner einrichtest (Abschnitt 2.2 oder 2.3).</li>
+    <li><b>Etwas Geduld beim ersten Mal</b>: Der Rechner richtet die Datei nach dem ersten Öffnen selbst ein.
+      Das dauert voraussichtlich einige Minuten.</li>
+  </ul>
+
+  <h2><span class="num">1.2</span>Welche Generation habe ich?</h2>
+  <p>Es gibt zwei Generationen, die sich von außen ähneln. Verlässlich ist die Softwareversion, die der Rechner selbst anzeigt.</p>
+  <ol class="steps">
+    <li><p class="do">Drücke <kbd>⌂on</kbd>.</p>
+      <p class="see"><b>Du siehst</b> den Startbildschirm mit den Symbolen der Anwendungen und einer nummerierten Liste.</p>
+      <p class="else"><b>Sonst</b> Bleibt der Bildschirm dunkel: Rechner laden (USB-Kabel an PC oder Ladegerät) und <kbd>⌂on</kbd> mindestens
+        4&nbsp;Sekunden halten – so weckt man laut Handbuch einen Rechner aus dem Tiefschlaf („Deep Sleep“).</p></li>
+    <li><p class="do">Drücke <kbd>5</kbd> und dann <kbd>4</kbd> (<span class="ui">Einstellungen</span> &gt; <span class="ui">Status</span>).</p>
+      <p class="see"><b>Du siehst</b> den Bildschirm <span class="ui">Handheldstatus</span> mit Akkustand, Softwareversion und freiem Speicher.</p>
+      <p class="else"><b>Sonst</b> Du bist in einem geöffneten Dokument gelandet? Dann führt <kbd>doc▾</kbd> <kbd>7</kbd> <kbd>4</kbd>
+        (<span class="ui">Einstellungen &amp; Status</span> &gt; <span class="ui">Status</span>) zum selben Bildschirm.</p></li>
+    <li><p class="do">Lies die <b>Softwareversion</b> ab und notiere sie (zum Beispiel 4.5.5 oder 6.2.0).</p></li>
+    <li><p class="do">Wenn du es genau wissen willst: Gehe mit <kbd>tab</kbd> auf <span class="ui">Über</span> und drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> Handheldtyp, Betriebssystem-Version und Produkt-ID.</p></li>
+    <li><p class="do">Schließe die Fenster mit <kbd>enter</kbd> (<span class="ui">OK</span>) oder <kbd>esc</kbd>.</p></li>
+  </ol>
+
+  <table>
+    <thead><tr><th>Softwareversion</th><th>Dein Rechner</th><th>Übertragung unter Linux</th></tr></thead>
+    <tbody>
+      <tr><td class="k">3.x bis 4.5.x</td><td>1.&nbsp;Generation</td><td>Route B (TiLP)</td></tr>
+      <tr><td class="k">5.x oder 6.x</td><td>2.&nbsp;Generation</td><td>Route A (WebTILP)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Die Zuordnung folgt aus den Handbüchern: Das Handbuch für Version 4.5 ist das letzte für die 1.&nbsp;Generation;
+  Rechner der 2.&nbsp;Generation laufen mit Version 5.0 oder neuer.</p>
+
+  <h2><span class="num">1.3</span>Warum das wichtig ist</h2>
+  <ul>
+    <li><b>Die Übertragung läuft über verschiedene Programme.</b> TiLP kann nur die 1.&nbsp;Generation; die Web-Anwendung des
+      Herstellers kann nur die 2.&nbsp;Generation (Kapitel 2).</li>
+    <li><b>Einige Namen am Bildschirm unterscheiden sich.</b> Der Dateibrowser heißt am Startbildschirm der 1.&nbsp;Generation
+      <span class="ui">Eigene Dateien</span>, bei der 2.&nbsp;Generation <span class="ui">Durchsuchen</span>. Die Taste ist dieselbe: <kbd>2</kbd>.</li>
+    <li><b>Ein gemeinsames Dokument gibt es nicht immer.</b> Ob sich eine Datei, die ein Rechner der 2.&nbsp;Generation gespeichert hat,
+      auf einem der 1.&nbsp;Generation öffnen lässt, ist nicht belegt (Abschnitt 2.5).</li>
+    <li><b>Im Bericht.</b> Der Bericht des Selbsttests nennt die Generation als <span class="ui">Gen. 1</span> oder
+      <span class="ui">Gen. 2</span> (Abschnitt 9.3).</li>
+  </ul>
+  <aside class="box tipp">
+    <h4>Tipp</h4>
+    <p>Die Tastentabellen in den Handbüchern sind für beide Generationen gleich; daher ist anzunehmen, dass auch die Tasten
+    gleich beschriftet sind (ausdrücklich steht das nirgends). Was in dieser Anleitung nur für eine Generation gilt, ist
+    ausdrücklich so gekennzeichnet.</p>
+  </aside>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k2">
+  <h1><span class="num">2</span>Datei auf den Rechner bringen</h1>
+  <p class="lead">Die Datei <code>mathe.tns</code> muss vom PC auf den Rechner. Der Hersteller bietet dafür nur Programme
+  für Windows, macOS und ChromeOS an, für Linux nicht. Unter Linux helfen freie Werkzeuge von Freiwilligen.</p>
+
+  <table>
+    <thead><tr><th>Dein PC</th><th>Dein Rechner</th><th>Nimm</th><th>Einstufung</th></tr></thead>
+    <tbody>
+      <tr><td>Linux</td><td>2.&nbsp;Generation</td><td><b>Route A</b>: WebTILP in Chrome</td>
+        <td><span class="tag community">Community-Werkzeug</span><span class="tag untested">ungetestet</span></td></tr>
+      <tr><td>Linux</td><td>1.&nbsp;Generation</td><td><b>Route B</b>: TiLP</td>
+        <td><span class="tag community">Community-Werkzeug</span><span class="tag untested">ungetestet</span></td></tr>
+      <tr><td>Windows, macOS</td><td>beide</td><td><b>Route C</b>: Software des Herstellers</td>
+        <td><span class="tag official">offiziell</span></td></tr>
+      <tr><td>keiner – aber jemand hat die Datei schon am Rechner</td><td>beide</td><td><b>Route D</b>: Rechner zu Rechner</td>
+        <td><span class="tag official">offiziell</span></td></tr>
+    </tbody>
+  </table>
+  <p>„Ungetestet“ heißt hier: Keine der Routen wurde mit einem echten Rechner durchgespielt. Die Schritte stammen aus
+  den Anleitungen und dem Programmcode der Werkzeuge. Klappt Route A oder B nicht, ist Route C der sichere Weg.</p>
+
+  <h2><span class="num">2.1</span>Vorher: Kabel und Zielordner</h2>
+  <ul>
+    <li><b>Kabel:</b> Nimm das Kabel aus der Schachtel und stecke es direkt in den PC, nicht in einen USB-Verteiler.
+      Ein reines Ladekabel ohne Datenleitungen lädt den Rechner, der PC sieht ihn aber nicht.</li>
+    <li><b>Rechner einschalten</b> und auf dem Startbildschirm lassen <span class="nobr">(<kbd>⌂on</kbd>)</span>.</li>
+  </ul>
+  <aside class="box info">
+    <h4>Wohin mit der Datei?</h4>
+    <p><b>Für das Menü und zum Rechnen in der Datei selbst ist der Ordner egal</b> – es genügt, die Datei am Rechner zu öffnen.</p>
+    <p><b>Nur wenn du die Funktionen in allen Dokumenten verwenden willst</b> (Kapitel 6), muss die Datei im Ordner
+    <code>MyLib</code> liegen. Bietet dein Übertragungsprogramm einen Zielordner an, nimm gleich <code>MyLib</code>.
+    Wenn nicht: Du kannst sie später am Rechner dorthin kopieren (Abschnitt 6.1).</p>
+    <p><b>Der Name muss <code>mathe</code> bleiben.</b> Nicht umbenennen. Nennt der Rechner die Datei <code>mathe(2)</code>,
+    weil es schon eine gibt: beide Dateien löschen (<kbd>⌂on</kbd> <kbd>2</kbd>, Datei markieren, <kbd>del</kbd>, <span class="ui">Ja</span>
+    mit <kbd>enter</kbd> – siehe 8.5), dann noch einmal übertragen.</p>
+  </aside>
+
+  <h2 id="k2a"><span class="num">2.2</span>Route A – Linux und 2.&nbsp;Generation: WebTILP in Chrome</h2>
+  <p class="tags"><span class="tag community">Community-Werkzeug</span><span class="tag untested">ungetestet</span></p>
+  <p>WebTILP ist eine Webseite, die über Chrome direkt mit dem Rechner spricht; installiert wird kein Programm – nur einmal eine
+  kleine Linux-Einstellung (unten, ein Befehl). Die Seite bezeichnet sich selbst als „Version 1 Beta“. Sie ist ein freies,
+  gepflegtes Werkzeug und kennt beide Rechnergenerationen. Ein Bericht, dass sie mit einem Rechner der 2.&nbsp;Generation unter Linux
+  funktioniert oder nicht funktioniert, ist nicht bekannt.</p>
+
+  <h3>Einmalig: Chrome den Zugriff auf den Rechner erlauben</h3>
+  <p>Linux lässt normale Programme nicht ohne Weiteres an USB-Geräte. Eine kleine Regel („udev-Regel“) ändert das für den Rechner.
+  Sie ist für jede Linux-Route nötig, die über Chrome läuft, und muss nur einmal eingerichtet werden.</p>
+  <ol class="steps">
+    <li><p class="do">Öffne ein Terminal (im Anwendungsmenü <span class="ui">Terminal</span> suchen).</p></li>
+    <li><p class="do">Markiere den ganzen grauen Block unten im PDF mit der Maus und kopiere ihn (<kbd class="pc">Strg</kbd>+<kbd class="pc">C</kbd>).
+        Füge ihn im Terminal mit <kbd class="pc">Strg</kbd>+<kbd class="pc">Umschalt</kbd>+<kbd class="pc">V</kbd> ein – oder mit
+        Rechtsklick &gt; <span class="ui">Paste</span> (deutsch: <span class="ui">Einfügen</span>). <kbd class="pc">Strg</kbd>+<kbd class="pc">V</kbd>
+        allein fügt im Terminal nichts ein. Drücke dann die Eingabetaste.</p>
+<pre class="term">sudo tee /etc/udev/rules.d/69-rechner-usb.rules &gt;/dev/null &lt;&lt;'EOF'
+# Rechner 1. Generation
+SUBSYSTEM=="usb", ATTR{idVendor}=="0451", ATTR{idProduct}=="e012", ENV{ID_PDA}="1"
+# Rechner 2. Generation
+SUBSYSTEM=="usb", ATTR{idVendor}=="0451", ATTR{idProduct}=="e022", ENV{ID_PDA}="1"
+EOF
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</pre>
+      <p class="see"><b>Du siehst</b> die Frage nach deinem Passwort (<code>[sudo] password for …</code>). Tippe das Passwort, mit dem
+        du dich am PC anmeldest – beim Tippen erscheinen Sternchen –, und drücke die Eingabetaste. Danach steht wieder die Eingabezeile
+        da, ohne Fehlermeldung.</p>
+      <p class="else"><b>Sonst</b> Beim Kopieren aus dem PDF können Zeilen verrutschen. Dann nimm die fertige Datei
+        <code>linux-usb-regel.sh</code> aus dem Projektordner (Unterordner <code>docs/anleitung</code>): Öffne diesen Ordner im
+        Dateimanager, klicke mit der rechten Maustaste auf eine freie Stelle, wähle <span class="ui">Open in Terminal</span>
+        (deutsch: <span class="ui">Im Terminal öffnen</span>) und tippe <code>bash linux-usb-regel.sh</code>.</p></li>
+    <li><p class="do">Stecke den Rechner ab und wieder an.</p></li>
+    <li><p class="do">Prüfe, ob der PC den Rechner sieht:</p>
+<pre class="term">lsusb | grep -i 0451</pre>
+      <p class="see"><b>Du siehst</b> eine Zeile mit <code>0451:e022</code> (2.&nbsp;Generation) oder <code>0451:e012</code> (1.&nbsp;Generation).</p>
+      <p class="else"><b>Sonst</b> Keine Zeile heißt: Kabel oder Anschluss, nicht die Software. Rechner einschalten, anderes Kabel
+        (Ladekabel?), anderen USB-Anschluss ohne Verteiler probieren. Andere Nutzer berichten, dass ein USB-2-Anschluss manchmal besser
+        geht (Hinweis aus der Community).</p></li>
+  </ol>
+
+  <h3>Übertragen</h3>
+  <p class="small">WebTILP beschriftet sich in der Sprache von Chrome. Hier steht zuerst die englische Beschriftung, die deutsche
+  jeweils in Klammern dahinter. Alle Namen sind dem Programmcode und der Übersetzungsdatei der Seite entnommen.</p>
+  <ol class="steps">
+    <li><p class="do">Öffne in Google Chrome die Adresse <code>https://web.tilp.info</code>.</p>
+      <p class="see"><b>Du siehst</b> die Seite „WebTILP“ mit der Schaltfläche <span class="ui">Connect Calculator</span>
+        (<span class="ui">Rechner verbinden</span>).</p>
+      <p class="else"><b>Sonst</b> Meldet die Seite, WebUSB sei nicht verfügbar: Du bist nicht in Google Chrome (Firefox kann das nicht).</p></li>
+    <li><p class="do">Klicke auf <span class="ui">Connect Calculator</span> (<span class="ui">Rechner verbinden</span>).</p>
+      <p class="see"><b>Du siehst</b> ein kleines Fenster von Chrome mit einer Geräteliste.</p></li>
+    <li><p class="do">Klicke in der Liste auf deinen Rechner (der Eintrag mit dem Namen des Rechners) und dann auf <span class="ui">Connect</span>
+        (<span class="ui">Verbinden</span>).</p>
+      <p class="else"><b>Sonst</b> Leere Liste oder eine Meldung, dass der Zugriff verweigert wurde („Access denied“): Regel von oben einrichten,
+        Rechner ab- und anstecken, andere Chrome-Tabs und Programme schließen, die den Rechner benutzen. Details zeigt Chrome unter <code>chrome://device-log</code>.</p></li>
+    <li><p class="do">Klicke im Bereich <span class="ui">Calculator Variables</span> (<span class="ui">Rechnervariablen</span>) auf
+        <span class="ui">Refresh List</span> (<span class="ui">Liste aktualisieren</span>).</p>
+      <p class="see"><b>Du siehst</b> die Ordner des Rechners, darunter <code>MyLib</code>.</p></li>
+    <li><p class="do">Ziehe <code>mathe.tns</code> aus dem Dateimanager auf die Zeile <code>MyLib</code>.</p>
+      <p class="else"><b>Sonst</b> Zweiter Weg: Datei im Feld <span class="ui">Drop files to send</span> (<span class="ui">Dateien zum Senden hierher ziehen</span>)
+        ablegen, <span class="ui">Send Selected Files</span> (<span class="ui">Ausgewählte Dateien senden</span>) klicken, im Fenster
+        <span class="ui">Transfer Options</span> (<span class="ui">Transferoptionen</span>) in der Spalte <span class="ui">Folder</span> (<span class="ui">Ordner</span>)
+        <code>MyLib</code> wählen und <span class="ui">Start Transfer</span> (<span class="ui">Übertragung starten</span>) klicken.
+        Wie die Ordnerwahl bei diesem Rechner genau aussieht, ist nur aus dem Programmcode bekannt. Lässt sich kein Ordner wählen:
+        trotzdem senden. Die Datei landet dann an anderer Stelle – das macht nichts (Kasten in 2.1).</p></li>
+    <li><p class="do">Klicke noch einmal auf <span class="ui">Refresh List</span> (<span class="ui">Liste aktualisieren</span>).</p>
+      <p class="see"><b>Du siehst</b> <code>mathe</code> in der Liste. Jetzt kannst du das Kabel abziehen.</p></li>
+  </ol>
+  <aside class="box anders">
+    <h4>Wenn es anders aussieht</h4>
+    <p><b>Die Seite hängt oder bricht ab.</b> Rat aus den Hinweisen der Seite: Kabel abziehen, Seite neu laden, neu verbinden.</p>
+    <p><b>Es geht auch nach mehreren Versuchen nicht.</b> Nimm Route C an einem Windows- oder Mac-Rechner.</p>
+  </aside>
+
+  <h2 id="k2b"><span class="num">2.3</span>Route B – Linux und 1.&nbsp;Generation: TiLP</h2>
+  <p class="tags"><span class="tag community">Community-Werkzeug</span><span class="tag untested">ungetestet</span></p>
+  <p>TiLP ist ein seit vielen Jahren verbreitetes freies Programm für Grafikrechner und in Ubuntu, Debian und davon abgeleiteten
+  Linux-Systemen als Paket vorhanden. Es kann die 1.&nbsp;Generation, <b>nicht</b> aber die 2.&nbsp;Generation. Die nötige USB-Regel bringt
+  das Paket selbst mit.</p>
+  <ol class="steps">
+    <li><p class="do">Öffne ein Terminal (im Anwendungsmenü <span class="ui">Terminal</span> suchen), tippe diese Zeile ab – oder kopiere sie
+        und füge sie mit <kbd class="pc">Strg</kbd>+<kbd class="pc">Umschalt</kbd>+<kbd class="pc">V</kbd> ein – und drücke die Eingabetaste:</p>
+<pre class="term">sudo apt install tilp2</pre>
+      <p class="see"><b>Du siehst</b> die Frage nach deinem PC-Passwort (beim Tippen erscheinen Sternchen; Eingabetaste). Dann listet das
+        Terminal die Pakete auf, die dazukommen, und fragt <code>Do you want to continue? [Y/n]</code> – drücke die Eingabetaste.
+        Die Installation läuft durch, am Ende steht wieder die Eingabezeile da.</p></li>
+    <li><p class="do">Stecke den Rechner ab und wieder an, schalte ihn ein.</p></li>
+    <li><p class="do">Starte TiLP: im Anwendungsmenü <span class="ui">TILP</span> suchen (oder im Terminal <code>tilp</code> eingeben).</p>
+      <p class="see"><b>Du siehst</b> ein Fenster mit zwei Hälften: <span class="ui">Calculator files</span> (<span class="ui">Taschenrechnerdateien</span>)
+        und <span class="ui">Computer files</span> (<span class="ui">Computer-Dateien</span>).</p></li>
+    <li><p class="do">Falls TiLP den Rechner nicht von selbst findet: Menü <span class="ui">File</span> &gt; <span class="ui">Change Device</span>
+        (<span class="ui">Datei</span> &gt; <span class="ui">Gerät ändern</span>), dort bei <span class="ui">Cable</span> (<span class="ui">Kabel</span>)
+        <code>DirectLink</code> und bei <span class="ui">Calc</span> (<span class="ui">Taschenrechner</span>) den Eintrag deiner
+        Rechnerfamilie einstellen.</p></li>
+    <li><p class="do">Klicke in der Werkzeugleiste auf <span class="ui">Dirlist</span>.</p>
+      <p class="see"><b>Du siehst</b> unter <span class="ui">Calculator files</span> die Ordner des Rechners, darunter <code>MyLib</code>.</p>
+      <p class="else"><b>Sonst</b> Fehlermeldung statt Liste: Rechner eingeschaltet? Mit <span class="ui">Ready ?</span> (<span class="ui">Bereit?</span>) prüfen,
+        Kabel neu stecken, TiLP neu starten.</p></li>
+    <li><p class="do">Gehe in <span class="ui">Computer files</span> zu dem Ordner mit <code>mathe.tns</code> und ziehe die Datei mit der Maus
+        auf den Ordner <code>MyLib</code> in <span class="ui">Calculator files</span>.</p>
+      <p class="else"><b>Sonst</b> Die Meldung <span class="ui">You have to drag&amp;drop to a target folder!</span> heißt: Du hast die Datei neben
+        einen Ordner fallen lassen. Bei diesem Rechner muss sie genau auf einem Ordner landen.</p></li>
+    <li><p class="do">Klicke noch einmal auf <span class="ui">Dirlist</span>.</p>
+      <p class="see"><b>Du siehst</b> <code>mathe</code> im Ordner <code>MyLib</code>.</p></li>
+  </ol>
+  <p class="small">TiLP richtet seine Sprache nach dem System. Hier steht zuerst die englische Beschriftung, die deutsche in Klammern.
+  Die Bezeichnungen sind dem Programmpaket <code>tilp2</code> entnommen (Version 1.19).</p>
+  <p><b>Ausweichroute:</b> WebTILP aus Route A kennt auch die 1.&nbsp;Generation (USB-Kennung <code>0451:e012</code>).
+  Die udev-Regel ist dafür schon da, sobald <code>tilp2</code> installiert ist.</p>
+
+  <h2 id="k2c"><span class="num">2.4</span>Route C – Windows oder macOS: Software des Herstellers</h2>
+  <h3>C1 – Computer-Software des Herstellers (beide Generationen)</h3>
+  <p class="tags"><span class="tag official">offiziell</span></p>
+  <p>Der Hersteller bietet für Windows und macOS eine Computer-Software zu seinen Rechnern an, zum Teil auch als zeitlich begrenzte
+  Testversion. Sie arbeitet mit beiden Rechnergenerationen und kann eine Datei in einen bestimmten Ordner des Rechners legen.
+  Die Menünamen unten stammen aus ihrem Handbuch; je nach Version können sie leicht abweichen.</p>
+  <ol class="steps">
+    <li><p class="do">Installiere die Software und schließe den Rechner mit dem USB-Kabel an.</p></li>
+    <li><p class="do">Gehe im Arbeitsbereich <span class="ui">Dokumente</span> im Fensterbereich <span class="ui">Computer</span> zu dem Ordner mit <code>mathe.tns</code> und klicke die Datei an.</p></li>
+    <li><p class="do">Wähle <span class="ui">Datei</span> &gt; <span class="ui">Auf Handheld speichern</span>.</p>
+      <p class="see"><b>Du siehst</b> das Dialogfeld <span class="ui">Auf Handheld speichern</span>.</p></li>
+    <li><p class="do">Doppelklicke auf den Namen deines Rechners, öffne den Ordner <code>MyLib</code> und klicke auf <span class="ui">Speichern</span>.</p></li>
+  </ol>
+
+  <h3>C2 – Web-Anwendung des Herstellers im Browser (nur 2.&nbsp;Generation)</h3>
+  <p class="tags"><span class="tag official">offiziell</span></p>
+  <p>Für die 2.&nbsp;Generation bietet der Hersteller außerdem eine Web-Anwendung an; die Adresse steht auf seiner Webseite. Sie läuft in
+  Chrome unter Windows 11, macOS und ChromeOS (also auch auf einem Chromebook). Unter Linux verweigert sie den Start
+  („Unsupported Device“), die 1.&nbsp;Generation kennt sie nicht. Sie legt Dateien immer in die oberste Ebene des Dateibrowsers, nie in
+  einen Unterordner.</p>
+  <ol class="steps">
+    <li><p class="do">Öffne die Web-Anwendung in Chrome, stimme den Bedingungen zu und schließe den Rechner an.</p></li>
+    <li><p class="do">Klicke auf <span class="ui">CONNECT TO CALCULATOR</span>, im Fenster auf den Namen deines Rechners und auf <span class="ui">Connect</span>.</p>
+      <p class="see"><b>Du siehst</b> die Startseite mit vier Möglichkeiten, darunter <span class="ui">Transfer File</span>.</p></li>
+    <li><p class="do">Gehe auf <span class="ui">Transfer File</span>, dann <span class="ui">TO CALCULATOR</span>, dann <span class="ui">FROM COMPUTER</span> und wähle <code>mathe.tns</code>.</p>
+      <p class="see"><b>Du siehst</b> am PC die Liste <span class="ui">Files Sent</span>, am Rechner eine Frage mit <span class="ui">Open</span>,
+        <span class="ui">Go To</span> und <span class="ui">OK</span>. <span class="ui">Open</span> öffnet die Datei sofort – weiter mit Kapitel 3.</p></li>
+  </ol>
+
+  <h2 id="k2d"><span class="num">2.5</span>Route D – von einem anderen Rechner per Kabel</h2>
+  <p class="tags"><span class="tag official">offiziell</span></p>
+  <p>Hat jemand anderes <code>mathe.tns</code> schon auf dem Rechner, geht es ohne PC. Ihr braucht ein Kabel mit zwei
+  kleinen Mini-USB-Steckern; laut den Handbüchern beider Generationen liegt es jedem Rechner bei („Standard-Mini-B-auf-Mini-B-USB-Kabel“).
+  Ein Rechner der 1.&nbsp;Generation braucht dafür Betriebssystem 4.5.1 oder neuer, wenn der andere Rechner zur 2.&nbsp;Generation gehört.</p>
+  <ol class="steps">
+    <li><p class="do">Verbindet beide Rechner mit dem Kabel. Der Empfänger muss nichts tun.</p></li>
+    <li><p class="do">Am sendenden Rechner: <kbd>⌂on</kbd> <kbd>2</kbd>, mit <kbd>▴</kbd> <kbd>▾</kbd> die Datei <span class="ui">mathe</span> markieren.</p></li>
+    <li><p class="do">Am sendenden Rechner: <kbd>doc▾</kbd> <kbd>1</kbd> <kbd>6</kbd> (<span class="ui">Datei</span> &gt; <span class="ui">Senden</span>).</p>
+      <p class="see"><b>Du siehst</b> einen Fortschrittsbalken und danach eine Meldung der Art „… übertragen als …“.</p>
+      <p class="else"><b>Sonst</b> Nennt die Meldung einen neuen Namen wie <code>mathe(2)</code>, gab es beim Empfänger schon eine Datei <code>mathe</code>:
+        am Empfänger beide Dateien löschen (<kbd>⌂on</kbd> <kbd>2</kbd>, Datei markieren, <kbd>del</kbd>, <span class="ui">Ja</span> – siehe 8.5),
+        dann noch einmal senden.</p></li>
+  </ol>
+  <p class="small">Die Datei behält dabei ihren Ordner (aus <code>MyLib</code> gesendet, landet sie in <code>MyLib</code>) – so lassen sich die Meldungstexte im
+  Handbuch lesen; ausdrücklich steht es nirgends. Ob sich eine Datei, die auf einem Rechner der 2.&nbsp;Generation gespeichert wurde, auf einem der
+  1.&nbsp;Generation öffnen lässt, ist nicht belegt.
+  Am sichersten gebt ihr die ursprüngliche, noch nie geöffnete <code>mathe.tns</code> weiter.</p>
+
+  <h2><span class="num">2.6</span>Hat es geklappt?</h2>
+  <ol class="steps">
+    <li><p class="do">Drücke am Rechner <kbd>⌂on</kbd> und dann <kbd>2</kbd>.</p>
+      <p class="see"><b>Du siehst</b> den Dateibrowser (in der 1.&nbsp;Generation heißt er <span class="ui">Eigene Dateien</span>, in der 2.&nbsp;Generation
+        <span class="ui">Durchsuchen</span>) mit deinen Ordnern, darunter <code>MyLib</code>.</p></li>
+    <li><p class="do">Suche <span class="ui">mathe</span> – in der obersten Ebene oder im Ordner <code>MyLib</code> (Ordner markieren, <kbd>enter</kbd> öffnet ihn).</p>
+      <p class="else"><b>Sonst</b> Nicht zu finden: <kbd>menu</kbd> <kbd>7</kbd> klappt alle Ordner auf. Fehlt die Datei wirklich, war die Übertragung nicht erfolgreich – noch einmal von vorn.</p></li>
+  </ol>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k3">
+  <h1><span class="num">3</span>Erster Start: einrichten, testen, speichern</h1>
+  <p class="lead">Beim ersten Öffnen baut die Datei alle Funktionen in sich selbst ein und rechnet danach eine Reihe von
+  Prüfaufgaben durch. Du musst nur warten und am Ende speichern.</p>
+
+  <!--probe-->
+  <aside class="box info">
+    <h4>Zu den Bildern in dieser Ausgabe</h4>
+    <p>Die Bildschirmbilder wurden am PC mit einer <b>Probe-Datei</b> erzeugt, die nur wenige Funktionen enthält – dieselben
+    Fassungen wie in deiner Datei. Zahlen wie „<span data-fill="probe_funcs">7</span> Funktionen“ oder
+    „<span data-fill="probe_tests">17 von 17</span>“ und die kurze Liste der Menü-Kapitel im Hauptmenü sind deshalb kleiner als in
+    deiner Datei. Bedienung, Bildschirmtexte und der Aufbau der Seiten sind dieselben.</p>
+  </aside>
+  <!--/probe-->
+
+  <h2><span class="num">3.1</span>Datei öffnen</h2>
+  <ol class="steps">
+    <li><p class="do">Drücke <kbd>⌂on</kbd> und dann <kbd>2</kbd>.</p>
+      <p class="see"><b>Du siehst</b> den Dateibrowser (1.&nbsp;Generation: <span class="ui">Eigene Dateien</span>, 2.&nbsp;Generation: <span class="ui">Durchsuchen</span>).</p></li>
+    <li><p class="do">Markiere mit <kbd>▾</kbd> die Datei <span class="ui">mathe</span>. Liegt sie in <code>MyLib</code>: erst den Ordner markieren und mit <kbd>enter</kbd> öffnen.</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> kurz <span class="ui">Einen Moment ...</span>, dann die Seite <span class="ui">MATHE - Einrichtung</span>.</p>
+      <p class="else"><b>Sonst</b> Fragt der Rechner, ob ein anderes geöffnetes Dokument gespeichert werden soll: wähle <span class="ui">Ja</span>,
+        wenn du darin etwas behalten willst, sonst <span class="ui">Nein</span>.
+        Bleibt <span class="ui">Einen Moment ...</span> länger als zehn Sekunden stehen: <kbd>enter</kbd> drücken (so steht es auch am Bildschirm).
+        Erscheint eine Fehlermeldung oder eine leere Seite: Kapitel 8.</p></li>
+  </ol>
+
+  <h2><span class="num">3.2</span>Was jetzt von selbst passiert</h2>
+  <div class="shots">
+    <figure class="shot"><img src="img/installation.png" alt="Seite MATHE - Einrichtung mit Fortschrittsbalken">
+      <figcaption><b>Schritt 1 von 2: Installieren.</b> Der Balken füllt sich, rechts zählt die Anzeige die eingebauten Funktionen.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/selbsttest.png" alt="Seite MATHE - Selbsttest mit Fortschrittsbalken">
+      <figcaption><b>Schritt 2 von 2: Selbsttest.</b> Jede Funktion rechnet Prüfaufgaben, deren Ergebnis bekannt ist.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li><p class="do">Warte und drücke nichts, solange <span class="ui">Bitte warten, nichts drücken.</span> dasteht.</p>
+      <p class="see"><b>Du siehst</b> den Balken wachsen. Wie lange das auf einem echten Rechner dauert, ist nicht gemessen – die Datei selbst
+        kündigt „einige Minuten“ an. Solange sich der Zähler bewegt, ist alles in Ordnung.</p>
+      <p class="else"><b>Sonst</b> Steht dort „<span class="ui">Bitte enter immer wieder drücken, bis der Balken voll ist.</span>“, dann tu genau das.
+        Die Datei hat dann bemerkt, dass ihr Zeitgeber auf deinem Gerät nicht läuft, und arbeitet bei jedem Tastendruck ein Stück weiter.
+        Wird der Bildschirm dunkel: Laut Handbuch schaltet sich der Rechner nach drei Minuten ohne Tastendruck selbst aus; <kbd>⌂on</kbd> schaltet
+        ihn wieder ein und kehrt zum Dokument zurück. Ob die Einrichtung dann von selbst weiterläuft, ist nicht bekannt – sonst <kbd>enter</kbd> drücken.
+        Bewegt sich der Zähler länger als 5&nbsp;Minuten nicht mehr und hilft <kbd>enter</kbd> nicht: Abschnitt 8.4.</p></li>
+    <li><p class="do">Warte auch den Selbsttest ab (<span class="ui">MATHE - Selbsttest</span>).</p>
+      <p class="see"><b>Du siehst</b> am Ende die Seite <span class="ui">MATHE - fertig eingerichtet</span>.</p>
+      <p class="else"><b>Sonst</b> Heißt die Seite <span class="ui">MATHE - bitte lesen</span>, hat etwas nicht gepasst: weiter mit Abschnitt 3.4 –
+        aber vorher trotzdem speichern (Abschnitt 3.3).</p></li>
+  </ol>
+  <div class="shots one">
+    <figure class="shot"><img src="img/fertig.png" alt="Seite MATHE - fertig eingerichtet">
+      <figcaption><b>Fertig.</b> So soll es aussehen: alle Funktionen installiert, alle Prüfaufgaben OK.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <div class="beside">
+      <p><b>So liest du die Seite:</b></p>
+      <ul class="tight">
+        <li><span class="ui">… Funktionen sind installiert.</span> – so viele Funktionen stehen jetzt zur Verfügung.</li>
+        <li><span class="ui">Selbsttest: … von … OK</span> – beide Zahlen sollen gleich sein.</li>
+        <li><span class="ui">Jetzt speichern: ctrl + S</span> – der nächste Schritt.</li>
+        <li><span class="ui">Info: Variante A, Tabellen als Matrix, LibPub …/…</span> – so hat dein Gerät die Funktionen angenommen
+          (Erklärung in Abschnitt 9.3). Steht hinter <span class="ui">LibPub</span> zweimal dieselbe Zahl,
+          lassen sich die Funktionen später auch als Bibliothek verwenden (Kapitel 6).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">3.3</span>Speichern</h2>
+  <p>Die eingebauten Funktionen gehören jetzt zum Dokument – aber erst nach dem Speichern bleiben sie auch erhalten.</p>
+  <ol class="steps">
+    <li><p class="do">Drücke <kbd>ctrl</kbd> <kbd>S</kbd>.</p>
+      <p class="see"><b>Du siehst</b> keine Änderung auf der Seite. Laut Handbuch zeigt ein Sternchen (<code>*</code>) vor dem Dokumentnamen
+        oben am Bildschirm ungespeicherte Änderungen an – nach dem Speichern ist es weg.</p>
+      <p class="else"><b>Sonst</b> Öffnet sich ein Fenster, das nach Ordner und Namen fragt: Namen <code>mathe</code> lassen, mit <kbd>enter</kbd> bestätigen.
+        Der zweite offizielle Weg zum Speichern ist <kbd>doc▾</kbd> <kbd>1</kbd> <kbd>4</kbd> (<span class="ui">Datei</span> &gt; <span class="ui">Speichern</span>).</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> das Hauptmenü (<span class="ui">MATHE - Hauptmenü</span>). Weiter mit Kapitel 4.</p></li>
+  </ol>
+  <aside class="box tipp">
+    <h4>Beim nächsten Öffnen</h4>
+    <p>Die Datei prüft kurz, ob alles da ist (<span class="ui">Einen Moment ...</span>), und zeigt dann sofort das Hauptmenü.
+    Beginnt sie wieder mit <span class="ui">Willkommen!</span>, war die Einrichtung nicht gespeichert.</p>
+  </aside>
+
+  <h2 id="k34"><span class="num">3.4</span>Wenn der Bericht Fehler zeigt</h2>
+  <p>Weil die Datei vor der Auslieferung nicht auf einem echten Rechner lief, ist es möglich, dass dein Gerät einzelne Funktionen anders
+  behandelt, als die Handbücher erwarten lassen. Dann heißt die letzte Seite <span class="ui">MATHE - bitte lesen</span>. Das ist kein Schaden
+  am Rechner. Der Bericht zeigt, welche Funktionen betroffen sind; die übrigen kannst du benutzen.</p>
+  <div class="shots">
+    <figure class="shot"><img src="img/fertig_fehler.png" alt="Seite MATHE - bitte lesen mit rotem Selbsttest-Ergebnis">
+      <figcaption><b>Beispiel:</b> 3 von 17 Prüfaufgaben sind fehlgeschlagen. <kbd>enter</kbd> öffnet den Bericht.
+      <span class="pc">Darstellung am PC nachgebildet (Fehler absichtlich erzeugt)</span></figcaption></figure>
+    <figure class="shot"><img src="img/bericht_fehler.png" alt="Bericht mit Fehlerliste">
+      <figcaption><b>Der Bericht.</b> Oben die Zusammenfassung, darunter je Fehler der Funktionsname mit erwartetem und erhaltenem Wert.
+      <span class="pc">Darstellung am PC nachgebildet (Fehler absichtlich erzeugt)</span></figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li><p class="do">Speichere zuerst: <kbd>ctrl</kbd> <kbd>S</kbd>. Der Bericht wird mit dem Dokument gespeichert.</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>, um den Bericht zu öffnen. (Später: Hauptmenü &gt; <span class="ui">Selbsttest / Installation</span> &gt;
+        <span class="ui">Letzten Bericht anzeigen</span>.)</p></li>
+    <li><p class="do">Lies den Bericht: Blättere mit <kbd>▾</kbd> bis zur letzten Zeile (<span class="ui">Zeichentest: …</span>).
+        Was die einzelnen Zeilen bedeuten, steht in Abschnitt 9.3.</p></li>
+    <li><p class="do"><b>Wenn du den Bericht aufheben willst:</b> Drücke im Bericht <kbd>ctrl</kbd> <kbd>C</kbd>.</p>
+      <p class="see"><b>Du siehst</b> die Meldung <span class="ui">Bericht kopiert</span>. Der ganze Text liegt jetzt in der Zwischenablage.</p></li>
+    <li><p class="do">Füge eine Notizseite ein – <kbd>doc▾</kbd>, dann <span class="ui">Einfügen</span> &gt; <span class="ui">Notes</span>
+        (in manchen deutschen Menüs <span class="ui">Hinweise</span>) – und drücke <kbd>ctrl</kbd> <kbd>V</kbd>, danach <kbd>ctrl</kbd> <kbd>S</kbd>.</p>
+      <p class="see"><b>Du siehst</b> den Berichtstext auf der neuen Seite. Zurück zur MATHE-Seite kommst du mit <kbd>ctrl</kbd> <kbd>◂</kbd>.</p></li>
+  </ol>
+  <p><b>Was das Ergebnis bedeutet:</b> Funktionen, die im Bericht mit einem Fehler stehen, haben auf deinem Gerät ein anderes Ergebnis
+  geliefert als erwartet oder gar keines. Verwende sie nicht, oder prüfe ihre Ergebnisse besonders sorgfältig von Hand. Alle anderen
+  geprüften Funktionen haben ihre Prüfaufgaben bestanden.</p>
+  <aside class="box anders">
+    <h4>Wenn es anders aussieht</h4>
+    <p><span class="ui">Achtung: x hat einen Wert. Erst x löschen (DelVar x), dann den Selbsttest wiederholen.</span> –
+    In diesem Dokument ist der Buchstabe <code>x</code> mit einer Zahl belegt, deshalb schlagen viele Prüfaufgaben fehl. Rechne einmal über das Menü
+    eine Funktion, in deren Formular ein <code>x</code> steht (zum Beispiel <code>zinseszins</code>, so wie es vorbelegt ist); die Datei bietet dann an,
+    <code>x</code> zu löschen (Abschnitt 4.5). Danach: Hauptmenü &gt;
+    <span class="ui">Selbsttest / Installation</span> &gt; <span class="ui">Selbsttest starten</span>.</p>
+    <p><span class="ui">Die Installation hat nicht funktioniert.</span> – Tu, was am Bildschirm steht: Dokument schließen
+    <span class="nobr">(<kbd>ctrl</kbd> <kbd>W</kbd>)</span>, Rechner neu starten, Dokument noch einmal öffnen. <b>Neu starten</b> heißt hier:
+    ausschalten mit <kbd>ctrl</kbd> <kbd>⌂on</kbd>, einschalten mit <kbd>⌂on</kbd>. Hilft das nicht: Reset wie in Abschnitt 8.4, Schritt 3,
+    dann das Dokument noch einmal öffnen.</p>
+  </aside>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k4">
+  <h1><span class="num">4</span>Rechnen mit dem Menü</h1>
+  <p class="lead">Das Menü führt dich in vier Schritten zum Ergebnis: Menü-Kapitel – Funktion – Eingabe – Ergebnis. Du musst keine Schreibweise
+  auswendig kennen.</p>
+  <p class="small">Die Menü-Kapitel der Datei sind nach Themen nummeriert, von 1 bis 30. Mit den Kapiteln dieser Anleitung haben sie nichts zu tun.</p>
+
+  <h2><span class="num">4.1</span>Fünf Regeln für jede Eingabe</h2>
+  <table class="keys">
+    <tbody>
+      <tr><td><b><code>x</code> = gesuchte Größe</b></td><td>In das Feld der Größe, die du ausrechnen willst, tippst du den Buchstaben <code>x</code>. Alle anderen Felder bekommen Zahlen.
+        Die meisten Formeln lassen sich so nach jeder ihrer Größen auflösen.</td></tr>
+      <tr><td><b>Punkt statt Komma</b></td><td><code>0.06</code>, nicht <code>0,06</code>. Das Komma trennt am Rechner die Eingaben voneinander.</td></tr>
+      <tr><td><b>Prozent als Dezimalzahl</b></td><td>6&nbsp;% tippst du als <code>0.06</code>. Auch <code>6%</code> ist möglich, das Prozentzeichen ist aber mühsamer zu finden (Abschnitt 5.3).</td></tr>
+      <tr><td><b>Listen in { }</b></td><td>Mehrere Werte für ein Feld schreibst du als Liste: <code>{1.03,1.03,1.0325}</code>. Matrizen stehen in eckigen Klammern,
+        Zeilen durch Strichpunkt getrennt: <code>[1,2;3,4]</code>.</td></tr>
+      <tr><td><b>Winkel in Grad</b></td><td>Bei allen Geometrie-Funktionen (Dreieck, Kreissektor, Vektoren …) gibst du Winkel in Grad ein, ohne Gradzeichen.
+        Nur bei Schwingungen, Rotation und Polarkoordinaten rechnet die Bibliothek, wie dort üblich, im Bogenmaß; das steht dann bei der Funktion.</td></tr>
+    </tbody>
+  </table>
+  <p>Außerdem: Malzeichen immer schreiben (<code>a*b</code>, nicht <code>ab</code>), und die e-Funktion als <code>exp(x)</code> (Abschnitt 7.5).</p>
+
+  <h2 id="k42"><span class="num">4.2</span>Beispiel 1: Zinseszins</h2>
+  <p><b>Aufgabe (a):</b> Ein Sparbuch über 2 000 € wird mit 6 % verzinst und läuft 6 Jahre. Welche Summe erhält man am Ende?
+  Das Ergebnis ist 2 837,04 €.</p>
+  <div class="shots">
+    <figure class="shot"><img src="img/hauptmenue_kapitel.png" alt="Hauptmenü mit markiertem Menü-Kapitel 21 Finanzmathematik">
+      <figcaption><b>Hauptmenü.</b> Links die Nummer des Menü-Kapitels, rechts die Anzahl der Funktionen.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/liste.png" alt="Funktionsliste des Menü-Kapitels Finanzmathematik">
+      <figcaption><b>Funktionsliste.</b> Unten Schreibweise und Beschreibung der markierten Funktion.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li><p class="do">Gehe im Hauptmenü mit <kbd>▾</kbd> auf das Menü-Kapitel <span class="ui">21 Finanzmathematik</span> – oder tippe seine Nummer <kbd>2</kbd> <kbd>1</kbd>.</p>
+      <p class="see"><b>Du siehst</b> die Zeile farbig hinterlegt.</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> die Liste der Funktionen dieses Menü-Kapitels.</p></li>
+    <li><p class="do">Gehe mit <kbd>▾</kbd> auf <span class="ui">zinseszins</span> und drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> das Formular: für jede Größe eine Zeile mit Namen, Erklärung und Eingabefeld. Die Felder sind mit einem Beispiel
+        vorbelegt – hier zufällig genau mit Aufgabe (a).</p></li>
+    <li><p class="do">Prüfe die Felder: <span class="ui">K0</span> = <code>2000</code>, <span class="ui">i</span> = <code>0.06</code>, <span class="ui">n</span> = <code>6</code>,
+        <span class="ui">Kn</span> = <code>x</code> (gesucht).</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> kurz <span class="ui">Rechne ...</span>, dann die Ergebnistabelle: oben die vier Größen der Formel, darunter
+        <span class="ui" data-label="zinseszins">Kn</span> = 2837.038225. Gerundet sind das 2 837,04 €. Weiter unten stehen
+        Zusatzzeilen wie <span class="ui" data-label="zinseszins">Zinsen Kn-K0</span> = 837.0382245.</p></li>
+  </ol>
+  <div class="shots">
+    <figure class="shot"><img src="img/formular.png" alt="Formular zinseszins mit den Werten 2000, 0.06, 6 und x">
+      <figcaption><b>Formular.</b> Der farbig markierte Wert wird ersetzt, sobald du tippst. Unten steht der Aufruf, der gleich gerechnet wird.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/ergebnis_zins_a.png" alt="Ergebnis zinseszins: Kn = 2837.038225">
+      <figcaption><b>Ergebnis.</b> Oben die Größen der Formel mit dem berechneten Wert, darunter Zusatzzeilen.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+
+  <p><b>Aufgabe (c):</b> Aus 4 000 € sollen bei 5 % Jahreszins 5 500 € werden. Welche Laufzeit ist nötig? Das Ergebnis ist n ≈ 6,53, also 7 Jahre; dann sind es 5 628,40 €.</p>
+  <ol class="steps">
+    <li><p class="do">Drücke <kbd>esc</kbd>, um vom Ergebnis ins Formular zurückzukehren.</p></li>
+    <li><p class="do">Tippe <code>4000</code>. Der markierte alte Wert verschwindet dabei von selbst.</p></li>
+    <li><p class="do">Drücke <kbd>▾</kbd> (oder <kbd>tab</kbd>) und tippe <code>0.05</code>; <kbd>▾</kbd>, tippe <code>x</code>; <kbd>▾</kbd>, tippe <code>5500</code>.</p>
+      <p class="see"><b>Du siehst</b> unten <span class="ui">Aufruf: zinseszins(4000,0.05,x,5500)</span>.</p>
+      <p class="else"><b>Sonst</b> Vertippt? <kbd>del</kbd> löscht ein Zeichen, <kbd>ctrl</kbd> <kbd>del</kbd> leert das Feld.
+        Mit <kbd>◂</kbd> <kbd>▸</kbd> änderst du einen Wert, ohne ihn ganz zu ersetzen.</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> <span class="ui" data-label="zinseszins">n</span> = 6.527006755. Blättere mit <kbd>▾</kbd> ans Ende der Tabelle:
+        Dort stehen unter anderem <span class="ui" data-label="zinseszins">n aufgerundet</span> = 7 und
+        <span class="ui" data-label="zinseszins">Kn bei n aufger.</span> = 5628.401691, das Kapital nach 7 ganzen Jahren.</p></li>
+  </ol>
+  <div class="shots">
+    <figure class="shot"><img src="img/formular_zins_c.png" alt="Formular zinseszins mit 4000, 0.05, x, 5500">
+      <figcaption><b>Aufgabe (c):</b> Das <code>x</code> steht jetzt bei der Laufzeit.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/ergebnis_zins_c.png" alt="Ergebnis: n = 6.527006755, n aufgerundet 7, Kn bei n aufger. 5628.401691">
+      <figcaption><b>Ergebnis (c), ans Ende geblättert.</b> Gerundet 6,53 Jahre, nach 7 ganzen Jahren 5 628,40 €.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <p>Die Aufgaben (b) und (d) gehen genauso: (b) <code>zinseszins(4000,x,3,5125)</code> liefert i = 0.0861…, also 8,61 %;
+  (d) <code>zinseszins(x,0.045,3,35000)</code> liefert K0 = 30670.38…, also 30 670,38 €.</p>
+
+  <h2 id="k43"><span class="num">4.3</span>Beispiel 2: Dreieck</h2>
+  <p><b>Aufgabe (a):</b> Von einem dreieckigen Feld sind a = 70 m, b = 94 m und c = 46 m bekannt. Gesucht sind die Winkel und der Flächeninhalt.
+  Rechne zuerst selbst – der Rechner ist deine Kontrolle.</p>
+  <ol class="steps">
+    <li><p class="do">Drücke <kbd>esc</kbd>, bis du im Hauptmenü bist, und tippe <code>dreieck</code>.</p>
+      <p class="see"><b>Du siehst</b> die Suche: Buchstaben im Hauptmenü zu tippen, filtert alle Funktionen nach Name und Beschreibung.</p></li>
+    <li><p class="do">Markiere <span class="ui">dreieck</span> und drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> das Formular mit sechs Feldern: drei Seiten, drei Winkel. Hat ein Formular mehr Zeilen, als auf die Seite passen,
+        blätterst du mit <kbd>▾</kbd> weiter.</p></li>
+    <li><p class="do">Trage ein: <span class="ui">a</span> = <code>70</code>, <span class="ui">b</span> = <code>94</code>, <span class="ui">c</span> = <code>46</code>,
+        die drei Winkel jeweils <code>x</code>. (Auch dieses Formular ist schon so vorbelegt.)</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd> und blättere im Ergebnis mit <kbd>▾</kbd>.</p>
+      <p class="see"><b>Du siehst</b> α = 45.59°, β = 106.42°, γ = 28.00°, Fläche A = 1544.37 (m²), dazu Umfang, Umkreis- und Inkreisradius und die drei Höhen.</p></li>
+  </ol>
+  <div class="shots">
+    <figure class="shot"><img src="img/formular_dreieck.png" alt="Formular dreieck mit a=70, b=94, c=46 und x für die Winkel">
+      <figcaption><b>Formular.</b> Drei Größen bekannt, die anderen <code>x</code>.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/ergebnis_dreieck.png" alt="Ergebnis dreieck, oberer Teil">
+      <figcaption><b>Ergebnis, oben.</b> Rechts ein Strich: Es gibt keine zweite Lösung.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <div class="shots one">
+    <figure class="shot"><img src="img/ergebnis_dreieck_unten.png" alt="Ergebnis dreieck, unterer Teil">
+      <figcaption><b>Ergebnis, weitergeblättert.</b>
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <div class="beside">
+      <p><b>Aufgabe (b):</b> a = 133 m, b = 109 m, α = 47,4°. Trage <code>133</code>, <code>109</code>, <code>x</code>, <code>47.4</code>, <code>x</code>, <code>x</code> ein.
+      Ergebnis: c = 179.85, β = 37.10°, γ = 95.50°, Fläche 7215.18 m².</p>
+      <p>Bei zwei Seiten und einem Winkel, der einer davon gegenüberliegt, kann es zwei Dreiecke geben; dann füllt die Funktion die dritte Spalte
+      mit der zweiten Lösung. Hier gibt es nur eine.</p>
+    </div>
+  </div>
+
+  <h2 id="k44"><span class="num">4.4</span>Beispiel 3: Stammfunktion durch Ableiten prüfen</h2>
+  <p><b>Aufgabe:</b> Gesucht ist eine Stammfunktion von f(x) = 2 sin(3x) + e<sup>−x</sup>, samt Probe.
+  Deine Rechnung ergibt F(x) = −⅔ cos(3x) − e<sup>−x</sup>. Die Probe: F ableiten – es muss f herauskommen.</p>
+  <ol class="steps">
+    <li><p class="do">Tippe im Hauptmenü <code>ableitung</code>, markiere die Funktion <span class="ui">ableitung</span> und drücke <kbd>enter</kbd>.</p></li>
+    <li><p class="do">Tippe in das Feld <span class="ui">f</span> deinen Term: <code>-2/3*cos(3*x)-exp(-x)</code>. Das Feld <span class="ui">x</span> (die Variable) bleibt <code>x</code>.</p>
+      <p class="else"><b>Sonst</b> Das Minus vor einer Zahl tippst du mit <kbd>(−)</kbd>, das Rechenminus mit <kbd>−</kbd>. <code>cos(</code> und <code>exp(</code> kannst du
+        mit den Buchstabentasten schreiben.</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> das Ergebnis <span class="ui">2*sin(3*x)+e^(−x)</span> – genau f(x). Deine Stammfunktion stimmt.</p></li>
+  </ol>
+  <div class="shots">
+    <figure class="shot"><img src="img/formular_ableitung.png" alt="Formular ableitung mit dem Term -2/3*cos(3*x)-exp(-x)">
+      <figcaption><b>Formular.</b> Ein Term als Eingabe; lange Eingaben rollen im Feld mit.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/ergebnis_ableitung.png" alt="Ergebnis ableitung: 2*sin(3*x)+e^(−x)">
+      <figcaption><b>Ergebnis.</b> Ein Term statt einer Tabelle.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <aside class="box tipp">
+    <h4>Tipp: Ergebnis prüfen lassen</h4>
+    <p>Im Hauptmenü unter <span class="ui">30 Ergebnis prüfen</span> stehen Funktionen, die dein Ergebnis direkt mit <span class="ui">RICHTIG</span> oder
+    <span class="ui">FALSCH</span> beantworten – zum Beispiel, ob zwei Terme gleichwertig sind (<code>gleich</code>) oder ob dein Term die Ableitung ist
+    (<code>istableitung</code>). Für dieses Beispiel passt <code>iststammfkt</code>: Ihr Formular ist schon mit f und deiner Stammfunktion F vorbelegt.
+    Die Beschreibung jeder Funktion zeigt <kbd>ctrl</kbd> <kbd>trig</kbd> (Abschnitt 4.6)<!--wenn:funktionen_pdf-->, alle Beispiele stehen in
+    <b>FUNKTIONEN.pdf</b><!--/wenn:funktionen_pdf-->.</p>
+  </aside>
+
+  <h2><span class="num">4.5</span>Was dir das Menü sonst noch sagt</h2>
+  <div class="shots">
+    <figure class="shot"><img src="img/komma.png" alt="Formular mit rotem Hinweis: Punkt statt Komma verwenden">
+      <figcaption><b>Komma getippt.</b> Die Datei rechnet nicht, sondern zeigt, welches Feld gemeint ist.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/fehlertext.png" alt="Ergebnisseite mit rotem Text Fehler: genau eine Größe muss x sein">
+      <figcaption><b>Zwei Felder mit x.</b> Die Funktion antwortet mit einem roten Satz, der mit <span class="ui">Fehler:</span> beginnt.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <div class="shots one">
+    <figure class="shot"><img src="img/x_wert.png" alt="Seite x hat einen Wert">
+      <figcaption><b>x ist belegt.</b> <kbd>enter</kbd> löscht den Wert von x und rechnet weiter.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <div class="beside">
+      <p><b><span class="ui">x hat einen Wert</span></b>: Irgendwann wurde in diesem Dokument dem Buchstaben <code>x</code> eine Zahl zugewiesen. Dann kann
+      der Rechner nicht mehr „nach x“ rechnen. <kbd>enter</kbd> löscht den Wert (das ist der Befehl <code>DelVar x</code>) und rechnet sofort weiter;
+      <kbd>esc</kbd> bricht ab.</p>
+    </div>
+  </div>
+  <ul>
+    <li><b>Roter Hinweis im Formular</b> (<span class="ui">Feld i: Punkt statt Komma verwenden (0.5)</span>, <span class="ui">Feld … ist leer</span>,
+      <span class="ui">Liste in { } schreiben</span>): Eingabe ausbessern, noch einmal <kbd>enter</kbd>.</li>
+    <li><b>Roter Satz als Ergebnis</b> (<span class="ui">Fehler: …</span>): Die Funktion hat gerechnet, aber die Eingabe ergibt keinen Sinn – zu viele oder zu wenige
+      <code>x</code>, ein unmögliches Dreieck, eine Division durch null. Der Satz sagt, was nicht passt. <kbd>esc</kbd> führt zurück ins Formular.</li>
+    <li><b><span class="ui">Fehler 930: …</span> und ähnliche Zeilen mit Nummer</b>: eine Fehlermeldung des Rechners selbst, von der Datei ins Deutsche übersetzt (Kapitel 8).</li>
+  </ul>
+
+  <h2><span class="num">4.6</span>Tasten im Menü</h2>
+  <table class="keys">
+    <thead><tr><th>Taste</th><th>Wirkung</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>▴</kbd> <kbd>▾</kbd></td><td>Zeile wählen, im Formular das Feld wechseln, in langen Seiten blättern</td></tr>
+      <tr><td><kbd>enter</kbd></td><td>öffnen oder rechnen</td></tr>
+      <tr><td><kbd>esc</kbd></td><td>eine Ebene zurück</td></tr>
+      <tr><td><kbd>tab</kbd></td><td>nächstes Feld</td></tr>
+      <tr><td><kbd>del</kbd> · <kbd>ctrl</kbd> <kbd>del</kbd></td><td>ein Zeichen löschen · das ganze Feld leeren</td></tr>
+      <tr><td><kbd>◂</kbd> <kbd>▸</kbd></td><td>im Feld die Schreibmarke bewegen (ein markierter Wert bleibt dann stehen); bei breiten Tabellen weitere Spalten zeigen</td></tr>
+      <tr><td>Buchstaben</td><td>im Hauptmenü und in Listen: Suche nach Name oder Beschreibung, zum Beispiel <code>zins</code></td></tr>
+      <tr><td>Ziffern</td><td>im Hauptmenü: zum Menü-Kapitel mit dieser Nummer springen</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>trig</kbd></td><td>in Liste oder Formular: ganze Beschreibung der Funktion mit allen Eingaben und einem Beispiel</td></tr>
+      <tr><td><kbd>menu</kbd></td><td>Menü der Seite: Hauptmenü, Suche, Hilfe, Beschreibung der Funktion; Selbsttest, Neu installieren, Bericht</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>C</kbd></td><td>im Formular und im Ergebnis: den Aufruf kopieren, zum Beispiel <code>zinseszins(2000,0.06,6,x)</code> – zum Einfügen im Calculator (Kapitel 5)</td></tr>
+      <tr><td><kbd>tab</kbd> im Ergebnis</td><td>bei Zahlentabellen zwischen exakter und dezimaler Anzeige umschalten</td></tr>
+    </tbody>
+  </table>
+  <div class="shots">
+    <figure class="shot"><img src="img/suche.png" alt="Suche nach zins">
+      <figcaption><b>Suche.</b> Im Hauptmenü einfach lostippen.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <figure class="shot"><img src="img/beschreibung.png" alt="Beschreibung der Funktion zinseszins">
+      <figcaption><b>Beschreibung</b> mit <kbd>ctrl</kbd> <kbd>trig</kbd>.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+  </div>
+  <div class="shots one">
+    <figure class="shot"><img src="img/ergebnis_exakt.png" alt="Ergebnis kreis mit exakten Werten und Dezimalwerten">
+      <figcaption><b>Exakt und dezimal.</b> Rechts hinter <span class="ui">~</span> der Näherungswert.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <div class="beside">
+      <p>Liefert eine Funktion exakte Werte wie <code>25*π</code>, zeigt das Menü rechts daneben hinter <span class="ui">~</span> den Dezimalwert.
+      <kbd>tab</kbd> schaltet bei Zahlentabellen zwischen exakter und dezimaler Anzeige um.</p>
+      <p>Eine Kurzfassung dieser Seite steckt auch im Rechner: Hauptmenü &gt; <span class="ui">Hilfe</span>.</p>
+    </div>
+  </div>
+
+  <aside class="box tipp">
+    <h4>Fertig für heute</h4>
+    <ul class="tight">
+      <li><kbd>⌂on</kbd> führt zum Startbildschirm; das Dokument bleibt offen. Zurück kommst du über den Eintrag <span class="ui">Aktuell</span>.</li>
+      <li><kbd>ctrl</kbd> <kbd>W</kbd> schließt das Dokument. Fragt der Rechner, ob gespeichert werden soll, ist <span class="ui">Ja</span> immer richtig.
+        <span class="ui">Nein</span> verwirft nur, was du seit dem letzten Speichern geändert hast – ist die Einrichtung (Kapitel 3) einmal gespeichert,
+        geht dabei nichts Wichtiges verloren.</li>
+      <li><kbd>ctrl</kbd> <kbd>⌂on</kbd> schaltet den Rechner aus; laut Handbuch bleiben Einstellungen und Speicherinhalte erhalten. Nach drei Minuten ohne
+        Tastendruck schaltet er sich auch von selbst aus.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k5">
+  <h1><span class="num">5</span>Direkt im Calculator rechnen</h1>
+  <p class="lead">Wer die Schreibweise einer Funktion kennt, ist ohne Menü schneller: Aufruf eintippen, <kbd>enter</kbd>. Das geht auf einer
+  Calculator-Seite im selben Dokument.</p>
+
+  <h2><span class="num">5.1</span>Eine Calculator-Seite einfügen</h2>
+  <ol class="steps">
+    <li><p class="do">Öffne <span class="ui">mathe</span> (falls nicht schon offen) und warte auf das Hauptmenü.</p></li>
+    <li><p class="do">Drücke <kbd>doc▾</kbd> und wähle <span class="ui">Einfügen</span> &gt; <span class="ui">Calculator</span>
+        (in den Menübildern der Handbücher beider Generationen sind das die Tasten <kbd>doc▾</kbd> <kbd>4</kbd> <kbd>3</kbd>).</p>
+      <p class="see"><b>Du siehst</b> eine neue, leere Seite mit einer Eingabezeile. Oben am Bildschirm gibt es jetzt zwei Seiten (1.1 und 1.2).</p>
+      <p class="else"><b>Sonst</b> Zweiter offizieller Weg: <kbd>ctrl</kbd> <kbd>I</kbd> fügt eine leere Seite ein und fragt nach der Anwendung – wähle <span class="ui">Calculator</span>.
+        Nimm im Menü <span class="ui">Einfügen</span> <b>nicht</b> den Punkt <span class="ui">Problem</span>. Ein „Problem“ ist ein Teil eines Dokuments
+        mit eigenen Variablen; die Seitennummer oben (1.1, 1.2 …) beginnt mit der Nummer des Problems. In einem neuen Problem (Seiten 2.1, 2.2 …)
+        sind die Funktionen nicht bekannt.</p></li>
+    <li><p class="do">Speichere mit <kbd>ctrl</kbd> <kbd>S</kbd>. Die Seite bleibt dann im Dokument.</p></li>
+  </ol>
+  <p>Zwischen den Seiten wechselst du mit <kbd>ctrl</kbd> <kbd>◂</kbd> und <kbd>ctrl</kbd> <kbd>▸</kbd>: links das Menü, rechts der Calculator.</p>
+
+  <h2><span class="num">5.2</span>Rechnen</h2>
+  <ol class="steps">
+    <li><p class="do">Tippe auf der Calculator-Seite den Aufruf, zum Beispiel:</p>
+<pre class="calc">zinseszins(2000,0.06,6,x)</pre></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> rechts das Ergebnis als kleine Tabelle (eine Matrix mit zwei Spalten: Bezeichnung und Wert).</p>
+      <p class="else"><b>Sonst</b> Gibt der Rechner nur deinen Aufruf unverändert zurück, kennt er die Funktion hier nicht: Tippfehler im Namen, falsches Dokument,
+        ein zweites „Problem“ oder das Scratchpad – den Schnellrechner hinter der Taste mit dem Rechner-Symbol, der außerhalb jedes Dokuments rechnet (Abschnitt 8.3).</p></li>
+    <li><p class="do">Für Dezimalzahlen statt Brüchen und Wurzeln: <kbd>ctrl</kbd> <kbd>enter</kbd> statt <kbd>enter</kbd>.</p></li>
+  </ol>
+  <table>
+    <thead><tr><th>Eingabe</th><th>Liefert</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>hilfe()</code></td><td>die Bedienhinweise und die Liste der Menü-Kapitel mit ihren Nummern</td></tr>
+      <tr><td class="k"><code>kapitel(21)</code></td><td>alle Funktionen des Menü-Kapitels 21 mit Schreibweise und Kurzbeschreibung</td></tr>
+      <tr><td class="k"><code>suche("zins")</code></td><td>alle Funktionen, deren Name oder Beschreibung das Wort enthält. Suchwort in Anführungszeichen und in Kleinbuchstaben.</td></tr>
+      <tr><td class="k"><code>ueber()</code></td><td>die Version der Bibliothek</td></tr>
+    </tbody>
+  </table>
+  <aside class="box tipp">
+    <h4>Tipp: Aufruf aus dem Menü holen</h4>
+    <p>Fülle das Formular im Menü aus und drücke <kbd>ctrl</kbd> <kbd>C</kbd> (<span class="ui">Aufruf kopiert</span>). Wechsle mit <kbd>ctrl</kbd> <kbd>▸</kbd>
+    zum Calculator und füge ihn mit <kbd>ctrl</kbd> <kbd>V</kbd> ein. So lernst du die Schreibweisen nebenbei.</p>
+    <p>Eine frühere Eingabe holst du im Calculator zurück, indem du sie mit <kbd>▴</kbd> markierst und <kbd>enter</kbd> drückst.</p>
+  </aside>
+
+  <h2 id="k53"><span class="num">5.3</span>Sonderzeichen eintippen</h2>
+  <p>Die Tastenfolgen stammen aus den Handbüchern und gelten für beide Generationen.</p>
+  <table class="keys">
+    <thead><tr><th>Zeichen</th><th>Tasten</th><th>Wofür</th></tr></thead>
+    <tbody>
+      <tr><td><code>{ }</code></td><td><kbd>ctrl</kbd> <kbd>)</kbd></td><td>Listen: <code>{1,2,3}</code></td></tr>
+      <tr><td><code>[ ]</code></td><td><kbd>ctrl</kbd> <kbd>(</kbd></td><td>Matrizen und Vektoren: <code>[1,2;3,4]</code></td></tr>
+      <tr><td><code>;</code> &nbsp;<code>:</code> &nbsp;<code>'</code> &nbsp;<code>!</code> &nbsp;<code>?</code></td><td><kbd>?!▸</kbd> – mehrmals drücken oder mit den Pfeilen wählen, dann <kbd>enter</kbd></td><td>Strichpunkt trennt die Zeilen einer Matrix</td></tr>
+      <tr><td><code>"</code></td><td><kbd>ctrl</kbd> <kbd>×</kbd> – oder über <kbd>?!▸</kbd></td><td>Text: <code>suche("zins")</code></td></tr>
+      <tr><td><code>\</code></td><td><kbd>⇧shift</kbd> <kbd>÷</kbd> – oder über <kbd>?!▸</kbd></td><td>Bibliotheksaufruf: <code>mathe\kreis(5,x,x)</code></td></tr>
+      <tr><td><code>_</code></td><td><kbd>ctrl</kbd> <kbd>␣</kbd> (Leertaste)</td><td>selten nötig</td></tr>
+      <tr><td><code>−</code> als Vorzeichen</td><td><kbd>(−)</kbd></td><td>negative Zahl: <code>quadgl(1,−1,−1)</code>. Laut Handbuch: „Zum Eingeben einer negativen Zahl drücken Sie <kbd>(−)</kbd>“.</td></tr>
+      <tr><td><code>−</code> als Rechenzeichen</td><td><kbd>−</kbd></td><td>Subtraktion: <code>5−3</code></td></tr>
+      <tr><td><code>%</code></td><td>2.&nbsp;Generation: über <kbd>?!▸</kbd>; sonst Symbolpalette <kbd>ctrl</kbd> <kbd>Katalog</kbd></td><td><code>6%</code> statt <code>0.06</code></td></tr>
+      <tr><td><code>π</code></td><td><kbd>π▸</kbd> – oder die Buchstaben <code>pi</code></td><td><code>gradzurad(180)</code> liefert π</td></tr>
+      <tr><td><code>≠ ≤ ≥ &lt; &gt;</code></td><td><kbd>ctrl</kbd> <kbd>=</kbd></td><td>Vergleiche</td></tr>
+      <tr><td>jedes andere Zeichen</td><td><kbd>ctrl</kbd> <kbd>Katalog</kbd> öffnet die Symbolpalette; mit den Pfeilen wählen, <kbd>enter</kbd></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="small"><kbd>Katalog</kbd> ist die Taste mit dem aufgeschlagenen Buch. Im Menü der Datei (Kapitel 4) gelten dieselben Tasten, soweit der Rechner
+  sie an die Datei weitergibt – das ist nicht geprüft. Klappt dort ein Zeichen nicht, rechne diese Aufgabe im Calculator.</p>
+
+  <h2><span class="num">5.4</span>Ergebnisse lesen</h2>
+  <ul>
+    <li><b>Tabellen.</b> Viele Funktionen antworten mit einer Matrix aus zwei Spalten: links die Bezeichnung, rechts der Wert. Im Menü der Datei wird daraus eine lesbare Tabelle.</li>
+    <li><b>Stellenzahl.</b> Der Calculator zeigt so viele Ziffern, wie in den Dokumenteinstellungen unter <span class="ui">Angezeigte Ziffern</span> steht – in dieser Datei
+      voraussichtlich <span class="ui">Fließ6</span>, also sechs Ziffern (2837.04). Das Menü der Datei zeigt bis zu zehn. Mehr Stellen im Calculator: Abschnitt 7.4.
+      Der Winkelmodus der Datei ist voraussichtlich Bogenmaß (Abschnitt 7.2).</li>
+    <li><b>Lange Ergebnisse.</b> Laut Referenzhandbuch markierst du das Ergebnis mit <kbd>▴</kbd> und fährst dann mit <kbd>◂</kbd> <kbd>▸</kbd>
+      durch das ganze Ergebnis. Im Menü der Datei blätterst du einfach mit <kbd>▾</kbd>.</li>
+    <li><b>Texte.</b> <span class="ui">"Fehler: …"</span> ist eine Antwort der Funktion auf eine unpassende Eingabe, <span class="ui">"RICHTIG: …"</span> und
+      <span class="ui">"FALSCH: …"</span> sind die Antworten der Prüf-Funktionen.</li>
+  </ul>
+  <p>Schreibweise und Bedeutung der Eingaben jeder Funktion zeigt das Menü der Datei mit <kbd>ctrl</kbd> <kbd>trig</kbd> (Abschnitt 4.6)<!--wenn:funktionen_pdf-->;
+  alle Funktionen mit einem durchgerechneten Beispiel stehen in <b>FUNKTIONEN.pdf</b><!--/wenn:funktionen_pdf-->.</p>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k6">
+  <h1><span class="num">6</span>In allen Dokumenten verwenden (Bibliothek)</h1>
+  <p class="lead">Bisher funktionieren die Funktionen nur in der Datei <code>mathe</code> selbst. Liegt die Datei im Ordner <code>MyLib</code>, behandelt
+  der Rechner sie als „Bibliothek“: Dann kannst du die Funktionen aus jedem Dokument aufrufen.</p>
+  <aside class="box achtung">
+    <h4>Voraussetzungen</h4>
+    <ul class="tight">
+      <li>Die Einrichtung ist durchgelaufen <b>und gespeichert</b> (Kapitel 3).</li>
+      <li>Auf der Seite <span class="ui">fertig eingerichtet</span> beziehungsweise im Bericht steht hinter <span class="ui">LibPub</span> zweimal dieselbe Zahl.
+        Steht dort <span class="ui">ohne LibPub</span> oder <span class="ui">kein LibPub</span>, hat dein Gerät die Funktionen nicht als Bibliothek angenommen:
+        Dann geht dieses Kapitel nicht – Kapitel 4 und 5 funktionieren trotzdem.</li>
+      <li>Ob das Programm in <code>mathe</code> die Funktionen als Bibliothek anlegen kann, ist nur für Betriebssystem 3.2 durch Dateien anderer Autoren
+        belegt, für 4.5 bis 6.x nicht. Dein Bericht zeigt, wie es bei dir ist.</li>
+    </ul>
+  </aside>
+
+  <h2><span class="num">6.1</span>Die Datei nach MyLib bringen</h2>
+  <p>Liegt <code>mathe</code> schon in <code>MyLib</code> (weil du sie gleich dorthin übertragen hast), überspringe diesen Abschnitt.</p>
+  <h3>Weg 1: im Dateibrowser kopieren</h3>
+  <ol class="steps">
+    <li><p class="do">Schließe das Dokument: <kbd>ctrl</kbd> <kbd>W</kbd>. Fragt der Rechner nach dem Speichern, antworte <span class="ui">Ja</span>.</p></li>
+    <li><p class="do">Drücke <kbd>⌂on</kbd> <kbd>2</kbd> (Dateibrowser: <span class="ui">Eigene Dateien</span> beziehungsweise <span class="ui">Durchsuchen</span>)
+        und markiere <span class="ui">mathe</span>.</p></li>
+    <li><p class="do">Drücke <kbd>ctrl</kbd> <kbd>C</kbd> (kopieren).</p></li>
+    <li><p class="do">Markiere den Ordner <code>MyLib</code> und drücke <kbd>ctrl</kbd> <kbd>V</kbd> (einfügen).</p>
+      <p class="see"><b>Du siehst</b> im Ordner <code>MyLib</code> eine Datei <span class="ui">mathe</span> (Ordner mit <kbd>enter</kbd> öffnen).</p>
+      <p class="else"><b>Sonst</b> Gibt es keinen Ordner <code>MyLib</code>: <kbd>menu</kbd> <kbd>1</kbd> legt im Dateibrowser einen neuen Ordner an; nenne ihn genau <code>MyLib</code>.
+        Ein Versehen machst du mit <kbd>ctrl</kbd> <kbd>Z</kbd> rückgängig.</p></li>
+    <li><p class="do">Lösche die alte Datei außerhalb von <code>MyLib</code>, damit es nur eine gibt: markieren, <kbd>del</kbd>, mit <span class="ui">Ja</span> bestätigen.</p></li>
+  </ol>
+  <h3>Weg 2: „Speichern unter“</h3>
+  <ol class="steps">
+    <li><p class="do">Drücke im geöffneten Dokument <kbd>doc▾</kbd> <kbd>1</kbd> <kbd>5</kbd> (<span class="ui">Datei</span> &gt; <span class="ui">Speichern unter</span>).</p></li>
+    <li><p class="do">Drücke <kbd>⇧shift</kbd> <kbd>tab</kbd>, um in die Ordnerliste zu kommen, gehe mit <kbd>▾</kbd> auf <code>MyLib</code> und drücke <kbd>Klick</kbd>.</p></li>
+    <li><p class="do">Lass den Namen <code>mathe</code> stehen und bestätige mit <span class="ui">Speichern</span>.</p></li>
+    <li><p class="do">Die alte Datei liegt noch an ihrem alten Platz. Schließe das Dokument <span class="nobr">(<kbd>ctrl</kbd> <kbd>W</kbd>)</span>, öffne den
+        Dateibrowser <span class="nobr">(<kbd>⌂on</kbd> <kbd>2</kbd>)</span> und lösche die alte <span class="ui">mathe</span> außerhalb von <code>MyLib</code>:
+        markieren, <kbd>del</kbd>, <span class="ui">Ja</span>. Behalte nur die in <code>MyLib</code>.</p></li>
+  </ol>
+
+  <h2><span class="num">6.2</span>Bibliotheken aktualisieren</h2>
+  <p>Der Rechner bemerkt eine neue oder geänderte Bibliothek erst, wenn du ihn dazu aufforderst. Die Handbücher nennen dafür zwei Wege; probiere den ersten,
+  dann den zweiten.</p>
+  <table class="keys">
+    <thead><tr><th>Weg</th><th>Tasten</th><th>Quelle</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>in einem beliebigen geöffneten Dokument <kbd>doc▾</kbd>, dann <kbd>6</kbd> <span class="ui">Bibliotheken aktualisieren</span></td>
+        <td>Handbuch (Bildschirmfotos des Menüs, beide Generationen)</td></tr>
+      <tr><td><b>2</b></td><td><kbd>ctrl</kbd> <kbd>menu</kbd>, dann <span class="ui">Bibliotheken aktualisieren</span> wählen</td>
+        <td>Handbuch („Handheld: Drücken Sie ctrl menu und wählen Sie Bibliotheken aktualisieren“)</td></tr>
+      <tr><td><b>3</b></td><td>auf einer Calculator-Seite <span class="nobr"><kbd>menu</kbd>, dann</span> <span class="ui">Aktionen</span> &gt; <span class="ui">Bibliothek</span> &gt; <span class="ui">Bibliotheken aktualisieren</span></td>
+        <td>Unterrichtsmaterial (französische Menüs, altes Betriebssystem) – deutsche Bezeichnungen nicht belegt</td></tr>
+    </tbody>
+  </table>
+  <p>Eine Rückmeldung nach dem Aktualisieren beschreibt das Handbuch nicht. Ob es geklappt hat, zeigt der nächste Abschnitt. Du musst es wiederholen, wenn du
+  die Datei neu aufspielst oder <span class="ui">Neu installieren</span> benutzt hast.</p>
+  <aside class="box tipp">
+    <h4>Tipp aus einem Forum</h4>
+    <p>Ist die Bibliotheksdatei selbst noch geöffnet, schließe sie <span class="nobr">(<kbd>ctrl</kbd> <kbd>W</kbd>)</span> und aktualisiere noch einmal.</p>
+  </aside>
+
+  <h2><span class="num">6.3</span>Aufrufen: mathe\name(…)</h2>
+  <ol class="steps">
+    <li><p class="do">Öffne ein beliebiges anderes Dokument mit einer Calculator-Seite – oder lege ein neues an: <kbd>⌂on</kbd> <kbd>1</kbd>, dann <span class="ui">Calculator</span>.</p></li>
+    <li><p class="do">Tippe den Namen der Datei, einen umgekehrten Schrägstrich und den Aufruf:</p>
+<pre class="calc">mathe\zinseszins(2000,0.06,6,x)</pre>
+      <p class="see"><b>Du siehst</b> dasselbe Ergebnis wie in Kapitel 5.</p>
+      <p class="else"><b>Sonst</b> Die Meldung <span class="ui">Bibliotheks-Dokument nicht gefunden</span> heißt laut Referenzhandbuch: Die Datei liegt nicht in <code>MyLib</code>,
+        oder die Bibliotheken wurden nicht aktualisiert.</p></li>
+  </ol>
+  <p>Den umgekehrten Schrägstrich <code>\</code> tippst du mit <kbd>⇧shift</kbd> <kbd>÷</kbd>.</p>
+
+  <h2><span class="num">6.4</span>Aus dem Katalog einfügen</h2>
+  <ol class="steps">
+    <li><p class="do">Drücke auf einer Calculator-Seite <kbd>Katalog</kbd> (die Taste mit dem Buch) und dann <kbd>6</kbd>.</p>
+      <p class="see"><b>Du siehst</b> die Registerkarte der Bibliotheken, darin <code>mathe</code> (und die mitgelieferte Bibliothek <code>linalgCAS</code>).</p></li>
+    <li><p class="do">Gehe mit <kbd>▾</kbd> auf <code>mathe</code>, öffne den Eintrag und gehe auf die gewünschte Funktion.</p>
+      <p class="see"><b>Du siehst</b> unten am Bildschirm eine Hilfezeile mit der Schreibweise, zum Beispiel
+        <span class="ui">zinseszins(K0,i,n,Kn): …</span>. <kbd>tab</kbd> und dann <kbd>enter</kbd> vergrößert die Hilfe.</p>
+      <p class="else"><b>Sonst</b> Wie man den Eintrag einer Bibliothek aufklappt, beschreibt das Handbuch nicht eigens – versuche <kbd>enter</kbd> oder <kbd>▸</kbd>.
+        Fehlt <code>mathe</code> in der Liste: Abschnitt 6.2 wiederholen.</p></li>
+    <li><p class="do">Drücke <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> den Namen in der Eingabezeile – laut Unterrichtsmaterial mit vorangestelltem
+        <code>mathe\</code>; das Handbuch sagt nur: Objekt einfügen, Werte ergänzen. Ergänze die Werte in der Klammer und drücke <kbd>enter</kbd>.</p></li>
+  </ol>
+
+  <h2><span class="num">6.5</span>Kürzer tippen mit libShortcut</h2>
+  <p>Mit einem einmaligen Befehl je Dokument legst du eine Abkürzung an:</p>
+<pre class="calc">libShortcut("mathe","m")</pre>
+  <p>Danach genügt <code>m.zinseszins(2000,0.06,6,x)</code> – mit Punkt statt Schrägstrich. Die Funktionen erscheinen dann auch in der Liste der Taste <kbd>var</kbd>.
+  Nach Unterrichtsmaterial gilt die Abkürzung nur in dem „Problem“ des Dokuments, in dem du sie angelegt hast, und bleibt beim Speichern erhalten.
+  <code>libShortcut</code> findest du auch im Katalog (<kbd>Katalog</kbd> <kbd>1</kbd>, alle Befehle alphabetisch).</p>
+
+  <h2><span class="num">6.6</span>Grenzen</h2>
+  <ul>
+    <li><b>Kein Menü.</b> In anderen Dokumenten gibt es nur die Funktionen; das Menü mit den Formularen gibt es nur in der Datei <code>mathe</code> selbst.</li>
+    <li><b>Prüfungsmodus.</b> In diesem Modus sperrt der Rechner alle vorhandenen Dokumente und den Zugriff auf Bibliotheken (Abschnitt 7.7).</li>
+    <li><b>Scratchpad.</b> Das Scratchpad (die Taste mit dem Rechner-Symbol) hat eigene Variablen. Ob dort <code>mathe\…</code> funktioniert, ist nicht dokumentiert – nimm eine Calculator-Seite in einem Dokument.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k7">
+  <h1><span class="num">7</span>Wichtige Regeln und typische Stolpersteine</h1>
+
+  <h2><span class="num">7.1</span>x darf keinen Wert haben</h2>
+  <p>Die ganze Bibliothek beruht darauf, dass <code>x</code> „frei“ ist – ein Buchstabe ohne Zahl dahinter. Hast du in einem Dokument einmal
+  <code>x:=5</code> gerechnet oder etwas in <code>x</code> gespeichert, setzt der Rechner überall 5 ein, und die Funktionen melden zum Beispiel
+  <span class="ui">Fehler: genau eine Größe muss x sein (x darf keinen Wert haben)</span>.</p>
+  <ul>
+    <li><b>Im Menü</b> erkennt die Datei das selbst und bietet an, x zu löschen (Abschnitt 4.5).</li>
+    <li><b>Im Calculator</b> gibst du <code>DelVar x</code> ein und drückst <kbd>enter</kbd>. Den Befehl holst du am sichersten aus dem Katalog
+      (<kbd>Katalog</kbd> <kbd>1</kbd>, alle Befehle alphabetisch, dort <span class="ui">DelVar</span>) und tippst dahinter <code>x</code>.</li>
+    <li><b>In anderen Dokumenten</b> (Bibliothek, Kapitel 6) zählt das <code>x</code> des Dokuments, in dem du gerade rechnest.</li>
+  </ul>
+  <p>Dasselbe gilt für jeden anderen Buchstaben, den du als Variable übergibst – etwa <code>t</code> in <code>ableitung(t^2,t)</code>.</p>
+
+  <h2><span class="num">7.2</span>Winkelmodus und Dezimalrechnung stellt jede Funktion selbst ein</h2>
+  <p>Jede Funktion stellt für die Dauer ihrer Rechnung selbst ein, was sie braucht – Grad oder Bogenmaß und, wo sie Dezimalzahlen liefert, das
+  Rechnen mit Dezimalzahlen – und ändert die Einstellungen deines Dokuments nicht. Zwei Dokumenteinstellungen wirken trotzdem auf die Funktionen:</p>
+  <ul>
+    <li><b><span class="ui">CAS-Modus</span></b> muss <span class="ui">Ein</span> sein (Abschnitt 7.3).</li>
+    <li><b><span class="ui">Berechnungsmodus</span></b>: Steht er auf <span class="ui">Approximiert</span>, kommen auch die sonst exakten Ergebnisse
+      (<code>25*π</code>, <code>√(5)</code>) als Dezimalzahl – laut Handbuch werden dann alle Ergebnisse des Dokuments genähert. Für exakte Ergebnisse
+      <span class="ui">Auto</span> oder <span class="ui">Exakt</span> wählen (Weg wie in 7.3, Zeile <span class="ui">Berechnungsmodus</span>).</li>
+  </ul>
+  <p>Auf alles, was du <b>selbst</b> in den Calculator tippst, wirken die Einstellungen ohnehin, ebenso <span class="ui">Angezeigte Ziffern</span> auf die
+  Anzeige jedes Ergebnisses (7.4). Die Datei <code>mathe</code> steht voraussichtlich auf <span class="ui">Bogenmaß</span> – so legt das Bauwerkzeug,
+  mit dem sie erzeugt wurde, jede Datei an; am Gerät nicht geprüft. Auf ihrer Calculator-Seite ist <code>sin(30)</code> dann nicht 0,5. Wer dort selbst
+  mit Grad rechnet, stellt das Dokument um: Weg wie in 7.3, Zeile <span class="ui">Winkel</span>, <span class="ui">Grad</span>. Der Winkelmodus steht oben
+  am Bildschirm (laut Handbuch als Kürzel für Grad, Bogenmaß oder Neugrad).</p>
+
+  <h2><span class="num">7.3</span>Der CAS-Modus muss eingeschaltet sein</h2>
+  <p>In den Dokumenteinstellungen beider Generationen gibt es die Zeile <span class="ui">CAS-Modus</span> mit den Werten <span class="ui">Ein</span>,
+  <span class="ui">Exakt arithmetisch</span> und <span class="ui">Aus</span>. Laut Handbuch unterstützt nur <span class="ui">Ein</span> „CAS-Funktionen und Symbolmanipulation“ –
+  also das Rechnen mit Buchstaben wie <code>x</code>, auf dem diese Bibliothek beruht. Liefern auffallend viele Funktionen Fehler, sieh dort nach:
+  <kbd>⌂on</kbd> <kbd>5</kbd> <kbd>2</kbd> (<span class="ui">Einstellungen</span> &gt; <span class="ui">Dokumenteinstellungen</span>), mit <kbd>tab</kbd> zur Zeile,
+  mit <kbd>▸</kbd> die Auswahl öffnen, <span class="ui">Ein</span> wählen, mit <span class="ui">OK</span> bestätigen.
+  Wie sich die Bibliothek bei <span class="ui">Aus</span> verhält, ist nicht getestet.</p>
+
+  <h2><span class="num">7.4</span>Exakt oder dezimal, und wie viele Stellen</h2>
+  <ul>
+    <li><b>Exakt:</b> Funktionen aus Algebra, Geometrie mit π, Folgen, Vektoren und Analysis antworten exakt (<code>25*π</code>, <code>1/2</code>, <code>√(5)</code>).
+      Das Menü zeigt den Dezimalwert daneben; im Calculator bekommst du ihn mit <kbd>ctrl</kbd> <kbd>enter</kbd>.
+      Steht der Berechnungsmodus des Dokuments auf <span class="ui">Approximiert</span>, kommen auch diese Ergebnisse als Dezimalzahl (Abschnitt 7.2).</li>
+    <li><b>Dezimal:</b> Dreiecksberechnung, Statistik, Wahrscheinlichkeit, Finanzmathematik und Wachstum antworten immer mit Dezimalzahlen.</li>
+    <li><b>Nicht gerundet:</b> Die Funktionen runden nicht. Lehrbücher runden meist auf zwei Stellen; vergleiche also 2837.038225 mit 2 837,04.
+      Hast du mit gerundeten Zwischenergebnissen weitergerechnet, darf dein Ergebnis in den letzten Stellen abweichen.</li>
+    <li><b>Mehr Stellen im Calculator:</b> <kbd>⌂on</kbd> <kbd>5</kbd> <kbd>2</kbd>, in der Zeile <span class="ui">Angezeigte Ziffern</span> eine größere Einstellung wählen
+      (zum Beispiel <span class="ui">Fließ10</span>), mit <span class="ui">OK</span> bestätigen. Achtung: Laut Handbuch gilt das dann auch als Vorgabe für neue Dokumente und das Scratchpad.
+      Ein einzelnes Ergebnis zeigt der Rechner laut Handbuch in voller Genauigkeit, wenn du es im Verlauf mit <kbd>▴</kbd> markierst.</li>
+  </ul>
+
+  <h2><span class="num">7.5</span>Schreibweisen, die der Rechner anders versteht</h2>
+  <table class="keys">
+    <thead><tr><th>Du meinst</th><th>Tippe</th><th>Nicht</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><td>a mal b</td><td><code>a*b</code></td><td><code>ab</code></td><td>Ohne Malzeichen ist <code>ab</code> für den Rechner ein einziger Name.</td></tr>
+      <tr><td>x mal (x+1)</td><td><code>x*(x+1)</code></td><td><code>x(x+1)</code></td><td>Ein Name mit Klammer dahinter ist ein Funktionsaufruf. Meldung des Rechners: <span class="ui">Implizierte Multiplikation ungültig</span>.</td></tr>
+      <tr><td>e hoch x</td><td><code>exp(x)</code> oder Taste <kbd>e<sup>x</sup></kbd></td><td>Buchstabe <code>e</code>, dann <code>^</code></td><td>Der Buchstabe e ist eine gewöhnliche Variable. Laut Handbuch: Die Taste <kbd>e<sup>x</sup></kbd> „ist nicht das gleiche wie das Drücken von E auf der Tastatur“.</td></tr>
+      <tr><td>0,06</td><td><code>0.06</code></td><td><code>0,06</code></td><td>Das Komma trennt Eingaben.</td></tr>
+      <tr><td>−5</td><td><kbd>(−)</kbd> <code>5</code></td><td><kbd>−</kbd> <code>5</code></td><td>Die Taste <kbd>−</kbd> ist das Rechenzeichen.</td></tr>
+      <tr><td>Wurzel aus 2</td><td><code>sqrt(2)</code> oder <kbd>ctrl</kbd> <kbd>x²</kbd></td><td></td><td>Beides ergibt √.</td></tr>
+    </tbody>
+  </table>
+  <p>Groß- und Kleinschreibung ist bei Namen egal: <code>Zinseszins</code> und <code>zinseszins</code> sind dasselbe.</p>
+
+  <h2><span class="num">7.6</span>Lehrbuch-Definitionen und eingebaute Befehle</h2>
+  <p>Manche Größen sind in Lehrbüchern anders festgelegt als in den eingebauten Befehlen des Rechners. Die Bibliothek folgt der üblichen
+  Schul- und Lehrbuch-Form; wo es Unterschiede gibt, sagt es die Beschreibung der Funktion.</p>
+  <dl class="def">
+    <dt>Quartile</dt>
+    <dd>Die übliche Schuldefinition legt Quartile nur in Worten fest: „Mindestens 25 % der Werte sind kleiner oder gleich q<sub>1</sub>, zugleich
+      sind mindestens 75 % der Werte größer oder gleich q<sub>1</sub>.“
+      Viele Taschenrechner bestimmen q<sub>1</sub> und q<sub>3</sub> stattdessen als Median der unteren und oberen Hälfte der Liste. Die beiden Verfahren liefern nicht immer dasselbe:
+      Für die Liste 4, 7, 8, 9, 12, 15, 16, 23, 42 gibt die Schuldefinition q<sub>1</sub> = 8 und q<sub>3</sub> = 16, die Hälften-Methode 7,5 und 19,5.
+      Die Bibliothek rechnet nach der Schuldefinition; die Funktion <code>quartile</code> zeigt zum Vergleich beide Paare. Nach welcher Methode die eingebaute
+      Statistik des Rechners rechnet, steht nicht im Referenzhandbuch.</dd>
+    <dt>Standardabweichung</dt>
+    <dd>Das s vieler Lehrbücher teilt durch n, s<sub>n−1</sub> durch n−1. In der eingebauten Statistik des Rechners heißt die Größe mit Teiler n dagegen <code>σx</code>
+      und die mit n−1 <code>sx</code>. Die Bibliothek beschriftet ihre Ergebnisse wie die Lehrbücher und nennt die eingebauten Namen in der Beschreibung.</dd>
+    <dt>Unterjährige Zinsen</dt>
+    <dd>Die Lehrbuch-Form rechnet mit dem <b>konformen</b> (äquivalenten) Zinssatz i<sub>m</sub> = (1+i)<sup>1/m</sup> − 1, Banken oft mit dem nominellen i/m.
+      Bei 4 % und 12 Perioden sind das 0,327 % gegen 0,333 % im Monat. Die Bibliothek folgt der Lehrbuch-Form; für die Bankrechnung gibt es die eigene
+      Funktion <code>nominalzins</code>. Lässt eine Aufgabe beide Lesarten zu, rechne beide.</dd>
+    <dt>Winkel</dt>
+    <dd>Bogen- und Sektorformeln verwenden üblicherweise Grad, die allgemeine Sinusfunktion und Schwingungen Bogenmaß. Die Funktionen stellen das jeweils selbst ein;
+      du musst nur wissen, was du eingibst (steht im Formular bei jedem Feld).</dd>
+  </dl>
+
+  <h2><span class="num">7.7</span>Prüfungsmodus</h2>
+  <p>Der Prüfungsmodus sperrt laut Handbuch vorübergehend alle vorhandenen Dokumente und den Zugriff auf Bibliotheken; im Dateibrowser ist nur noch ein eigener Prüfungsordner zu sehen.
+  Nach dem Verlassen des Modus ist alles wieder da. <b><code>mathe</code> ist ein Werkzeug zum Üben und Nachprüfen zu Hause</b> – in einer Prüfung im Prüfungsmodus steht es nicht zur Verfügung,
+  und ob es in einer Prüfung ohne diesen Modus erlaubt wäre, musst du vorher klären.</p>
+
+  <h2><span class="num">7.8</span>Kleinigkeiten, die Zeit kosten</h2>
+  <ul>
+    <li><b>Speichern nicht vergessen.</b> Fragt der Rechner beim Schließen, ob gespeichert werden soll, ist <span class="ui">Ja</span> immer richtig.
+      <span class="ui">Nein</span> verwirft alles seit dem letzten Speichern – vor dem ersten Speichern also auch die Einrichtung (Kasten „Fertig für heute“ in 4.6).</li>
+    <li><b>Nur im ersten „Problem“.</b> Ein Dokument kann mehrere Probleme enthalten; die Funktionen gibt es in der Datei <code>mathe</code> nur im ersten.</li>
+    <li><b>Sicherungskopie.</b> Heb die Datei <code>mathe.tns</code> am PC auf. Laut Handbuch löscht ein Betriebssystem-Update keine Dokumente – eine Kopie schadet trotzdem nicht.</li>
+    <li><b>Listen ohne Klammern.</b> <code>1,2,3</code> in einem Listenfeld sind für den Rechner drei Eingaben; die Datei weist dich darauf hin.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k8">
+  <h1><span class="num">8</span>Wenn etwas nicht klappt</h1>
+
+  <h2><span class="num">8.1</span>Übertragung und Start</h2>
+  <table>
+    <thead><tr><th style="width:31%">Was du siehst</th><th style="width:30%">Wahrscheinliche Ursache</th><th>Was du tust</th></tr></thead>
+    <tbody>
+      <tr><td><code>lsusb</code> zeigt keine Zeile mit <code>0451</code></td><td>Kabel ohne Datenleitungen, USB-Verteiler, Rechner aus</td><td>Rechner einschalten, Originalkabel, direkt am PC, anderen Anschluss probieren</td></tr>
+      <tr><td>Chrome zeigt keinen Rechner oder „Zugriff verweigert“</td><td>udev-Regel fehlt oder Rechner seither nicht neu angesteckt; ein anderes Programm hält den Rechner</td><td>Abschnitt 2.2 wiederholen, ab- und anstecken, andere Tabs und Programme schließen</td></tr>
+      <tr><td>Die Übertragungsseite hängt</td><td>bekannte Schwäche der Beta-Version</td><td>Kabel ab, Seite neu laden, neu verbinden; sonst Route C</td></tr>
+      <tr><td>Am Rechner ist keine Datei <span class="ui">mathe</span></td><td>anderer Ordner, oder Übertragung abgebrochen</td><td><kbd>⌂on</kbd> <kbd>2</kbd>, <kbd>menu</kbd> <kbd>7</kbd> klappt alle Ordner auf; sonst neu übertragen</td></tr>
+      <tr><td>Die Datei heißt <code>mathe(2)</code></td><td>es gab schon eine Datei <code>mathe</code></td><td>beide löschen (markieren, <kbd>del</kbd>, <span class="ui">Ja</span> – Abschnitt 8.5), neu übertragen – als Bibliothek funktioniert nur der Name <code>mathe</code></td></tr>
+      <tr><td>Beim Öffnen: Meldung, das Dokument habe ein falsches Format oder brauche neuere Software</td><td>Datei beim Übertragen beschädigt – oder dein Betriebssystem lehnt Dateien aus dem verwendeten Konverter ab (ein solcher Fall ist bekannt, aber ungeklärt)</td><td>neu übertragen, möglichst auf anderem Weg (Kapitel 2); hilft das nicht, ist die Datei auf diesem Betriebssystem nicht nutzbar</td></tr>
+      <tr><td>Die Seite bleibt leer</td><td>Programmfehler der Datei gleich beim Start</td><td>schließen ohne Speichern (<kbd>ctrl</kbd> <kbd>W</kbd>, <span class="ui">Nein</span>), neu öffnen; bleibt es so: Datei neu übertragen (Abschnitt 8.5)</td></tr>
+      <tr><td><span class="ui">Einen Moment ...</span> bleibt stehen</td><td>der Zeitgeber der Datei läuft auf deinem Gerät nicht an</td><td><kbd>enter</kbd> drücken, bei Bedarf mehrmals</td></tr>
+      <tr><td><span class="ui">Bitte enter immer wieder drücken, bis der Balken voll ist.</span></td><td>wie oben; die Datei arbeitet dann bei jedem Tastendruck weiter</td><td>genau das tun – es dauert, aber es funktioniert</td></tr>
+      <tr><td><span class="ui">MATHE - Programmfehler</span> mit einer Meldung</td><td>Fehler im Programm der Datei</td><td>Meldung lesen, <kbd>esc</kbd> führt ins Hauptmenü; kommt der Fehler immer an derselben Stelle, diesen Weg meiden (zum Beispiel im Calculator rechnen, Kapitel 5)</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">8.2</span>Einrichtung und Selbsttest</h2>
+  <table>
+    <thead><tr><th style="width:31%">Was du siehst</th><th style="width:30%">Wahrscheinliche Ursache</th><th>Was du tust</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Selbsttest: 14 von 17 OK</span> in Rot</td><td>einzelne Funktionen rechnen auf deinem Gerät anders als am PC</td><td>speichern, Bericht lesen (Abschnitt 3.4); die übrigen Funktionen sind benutzbar</td></tr>
+      <tr><td><span class="ui">Nur … von … Funktionen installiert!</span></td><td>dein Gerät hat einzelne Definitionen abgelehnt</td><td>wie oben; im Bericht stehen die Namen unter <span class="ui">Fehler bei der Installation</span></td></tr>
+      <tr><td><span class="ui">Die Installation hat nicht funktioniert.</span></td><td>das Gerät nimmt gar keine Definition an</td><td>Dokument schließen, Rechner neu starten (aus: <kbd>ctrl</kbd> <kbd>⌂on</kbd>, ein: <kbd>⌂on</kbd>; sonst Reset wie in 8.4), noch einmal öffnen</td></tr>
+      <tr><td><span class="ui">Hinweis: Auf diesem Gerät sind die Funktionen nur in diesem Dokument nutzbar (kein LibPub).</span></td><td>das Gerät hat die Funktionen angenommen, aber nicht als Bibliothek</td><td>Menü und Calculator in der Datei funktionieren; Kapitel 6 nicht</td></tr>
+      <tr><td><span class="ui">Installation abgebrochen (… von …)</span></td><td>du hast <kbd>esc</kbd> gedrückt</td><td><kbd>enter</kbd> = jetzt fertig installieren</td></tr>
+      <tr><td>Beim Öffnen beginnt wieder <span class="ui">Willkommen!</span></td><td>nach der Einrichtung nicht gespeichert</td><td>durchlaufen lassen, dann <kbd>ctrl</kbd> <kbd>S</kbd></td></tr>
+      <tr><td>Im Menü: <span class="ui">Die Funktion … ist nicht installiert.</span></td><td>diese Funktion wurde bei der Einrichtung abgelehnt oder gelöscht</td><td>Hauptmenü &gt; <span class="ui">Selbsttest / Installation</span> &gt; <span class="ui">Neu installieren</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">8.3</span>Beim Rechnen</h2>
+  <table>
+    <thead><tr><th style="width:31%">Was du siehst</th><th style="width:30%">Wahrscheinliche Ursache</th><th>Was du tust</th></tr></thead>
+    <tbody>
+      <tr><td>Ergebnis ist ein Satz, der mit <span class="ui">Fehler:</span> beginnt</td><td>die Eingabe passt nicht zur Formel</td><td>Satz lesen – er nennt den Grund; Eingabe ausbessern</td></tr>
+      <tr><td><span class="ui">Fehler: genau eine Größe muss x sein (x darf keinen Wert haben)</span></td><td>kein Feld oder mehrere Felder mit <code>x</code> – oder <code>x</code> hat einen Wert</td><td>genau ein <code>x</code> setzen; sonst <code>DelVar x</code> (Abschnitt 7.1)</td></tr>
+      <tr><td>Der Calculator gibt den Aufruf unverändert zurück</td><td>die Funktion ist hier nicht bekannt: Tippfehler, anderes Dokument, zweites Problem, Scratchpad</td><td>Namen prüfen; in der Datei <code>mathe</code> rechnen oder <code>mathe\</code> voranstellen (Kapitel 6)</td></tr>
+      <tr><td><span class="ui">Zu wenig Argumente</span> / <span class="ui">Zu viele Argumente</span> (im Menü der Datei: <span class="ui">Fehler 930: Zu wenige Argumente</span> / <span class="ui">Fehler 940: Zu viele Argumente</span>)</td><td>Anzahl der Werte in der Klammer stimmt nicht – oft ein Dezimalkomma</td><td>Werte zählen, Punkt statt Komma</td></tr>
+      <tr><td><span class="ui">Argument muss Variablenname sein.</span></td><td>die Variable (meist <code>x</code>) hat einen Wert</td><td><code>DelVar x</code></td></tr>
+      <tr><td><span class="ui">Test ergab nicht WAHR oder FALSCH.</span></td><td>ein Buchstabe steht, wo eine Zahl verlangt ist</td><td>nur an den vorgesehenen Stellen <code>x</code> verwenden, sonst Zahlen</td></tr>
+      <tr><td><span class="ui">Bibliotheks-Dokument nicht gefunden</span></td><td>Datei nicht in <code>MyLib</code> oder Bibliotheken nicht aktualisiert</td><td>Abschnitte 6.1 und 6.2</td></tr>
+      <tr><td><span class="ui">Bibliotheksvariable nicht gefunden</span></td><td>Funktionsname falsch geschrieben, oder die Funktion ist nicht als Bibliothek sichtbar</td><td>Namen prüfen <span class="nobr">(<kbd>Katalog</kbd> <kbd>6</kbd>)</span>; Bibliotheken aktualisieren</td></tr>
+      <tr><td>Bruch oder Wurzel statt Dezimalzahl</td><td>exaktes Ergebnis</td><td><kbd>ctrl</kbd> <kbd>enter</kbd></td></tr>
+      <tr><td>Zu wenige Stellen</td><td>Einstellung <span class="ui">Angezeigte Ziffern</span></td><td>Abschnitt 7.4</td></tr>
+      <tr><td>Ergebnis weicht von deinem ab</td><td>Rundung, andere Definition (Abschnitt 7.6), ein Druckfehler in der Aufgabe – oder ein Fehler der Funktion</td><td>Eingabe und Abschnitt 7.6 prüfen; bleibt der Unterschied, der eigenen sauberen Rechnung mehr trauen als der Funktion (Kapitel 9)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Die Meldungen von <span class="ui">Zu wenig Argumente</span> bis <span class="ui">Bibliotheksvariable nicht gefunden</span> sind Fehlermeldungen des Rechners selbst;
+  so lautet ihr Wortlaut im Referenzhandbuch und damit voraussichtlich im Calculator. Im Menü der Datei erscheinen sie mit Nummer und in der Übersetzung
+  der Datei, die zum Teil anders formuliert ist: Dort steht zum Beispiel <span class="ui">Fehler 930: Zu wenige Argumente</span> statt <span class="ui">Zu wenig Argumente</span>.</p>
+
+  <h2><span class="num">8.4</span>Der Rechner rechnet endlos</h2>
+  <ol class="steps">
+    <li><p class="do">Drücke <kbd>esc</kbd>. Auf einer Calculator-Seite beendet <kbd>esc</kbd> laut Handbuch auch laufende Berechnungen. Im Menü der Datei
+        (<span class="ui">esc = abbrechen</span>) führt <kbd>esc</kbd> zurück, sobald der Rechner mit der Rechnung fertig ist – eine laufende Rechnung
+        kann die Datei selbst voraussichtlich nicht unterbrechen (ungetestet). Rechnet er endlos: Schritt 2.</p></li>
+    <li><p class="do">Hilft das nicht: Halte <kbd>⌂on</kbd> gedrückt und drücke mehrmals <kbd>enter</kbd>.</p>
+      <p class="see"><b>Du siehst</b> eine Meldung des Rechners; die Rechnung ist abgebrochen.</p></li>
+    <li><p class="do">Reagiert der Rechner gar nicht mehr: Auf der Rückseite sitzt eine Reset-Taste (bei der 1.&nbsp;Generation laut Handbuch nicht bei jedem Gerät). Die Handbücher beschreiben nur, dass <b>langes</b> Drücken
+        (mindestens 4 Sekunden) den Rechner in den Tiefschlaf versetzt, aus dem ihn <kbd>⌂on</kbd> (4 Sekunden halten) oder das USB-Kabel weckt.
+        Was ein kurzer Druck bewirkt, steht dort nicht; üblicherweise startet der Rechner dann neu – nicht geprüft. Nicht Gespeichertes geht dabei verloren.</p></li>
+  </ol>
+
+  <h2><span class="num">8.5</span>Von vorne anfangen</h2>
+  <div class="shots one">
+    <figure class="shot"><img src="img/werkzeug.png" alt="Seite Selbsttest / Installation">
+      <figcaption><b>Selbsttest / Installation.</b> Unten der Stand: installierte Funktionen, letzter Selbsttest, Version.
+      <span class="pc">Darstellung am PC nachgebildet</span></figcaption></figure>
+    <div class="beside">
+      <p><b>Nur die Einrichtung wiederholen:</b> Hauptmenü &gt; <span class="ui">Selbsttest / Installation</span> &gt; <span class="ui">Neu installieren</span>,
+        die Frage <span class="ui">Alles neu installieren?</span> mit <kbd>enter</kbd> bejahen, warten, <kbd>ctrl</kbd> <kbd>S</kbd>.</p>
+      <p><b>Nur den Selbsttest wiederholen:</b> dieselbe Seite, <span class="ui">Selbsttest starten</span>.</p>
+      <p><b>Änderungen verwerfen:</b> <kbd>ctrl</kbd> <kbd>W</kbd> und <span class="ui">Nein</span> – das Dokument bleibt, wie es zuletzt gespeichert wurde.</p>
+      <p><b>Ganz neu:</b> Datei am Rechner löschen (<kbd>⌂on</kbd> <kbd>2</kbd>, markieren, <kbd>del</kbd>, <span class="ui">Ja</span>) und nach Kapitel 2 neu übertragen.
+        Liegt sie in <code>MyLib</code>, danach die Bibliotheken aktualisieren.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="k9">
+  <h1><span class="num">9</span>Ehrlicher Stand: was geprüft ist und was nicht</h1>
+  <p class="lead">Diese Bibliothek wurde am PC entwickelt und geprüft, nicht auf einem echten Rechner. Damit du einschätzen kannst, wie weit du ihr trauen darfst, steht hier genau, was geprüft wurde – und was nicht.</p>
+
+  <h2><span class="num">9.1</span>Was am PC geprüft wurde</h2>
+  <ul>
+    <li><b>Nur belegte Sprache.</b> Jede Funktion ist in einem kleinen, vorsichtigen Ausschnitt der Basic-Sprache des Rechners geschrieben, den das Referenzhandbuch ausdrücklich beschreibt.
+      Ein Prüfprogramm weist alles zurück, was darüber hinausgeht.</li>
+    <li><b>Nachgebauter Rechner.</b> Ein eigens geschriebenes PC-Programm (ein „Emulator“, der das dokumentierte Verhalten des Rechners nachbildet) führt genau die Funktionstexte aus, die auch in deiner Datei stecken.
+      Wo das Handbuch ein Verhalten nicht festlegt, verweigert er die Rechnung, statt zu raten.</li>
+<!--wenn:sollwerte-->
+    <li><b>Unabhängig berechnete Sollwerte.</b> Für jede Funktion gibt es Prüfaufgaben, deren richtige Ergebnisse getrennt davon mit anderer
+      Software berechnet wurden – darunter typische Lehrbuch-Beispiele.</li>
+<!--/wenn:sollwerte--><!--wenn:!sollwerte-->
+    <li><b>Unabhängig berechnete Sollwerte – noch nicht vollständig.</b> Vorgesehen sind für jede Funktion Prüfaufgaben, deren richtige
+      Ergebnisse getrennt davon mit anderer Software berechnet werden – darunter typische Lehrbuch-Beispiele.
+      Stand dieser Ausgabe: vorhanden für <span data-fill="vektoren">einen Teil der</span> Funktionen.</li>
+<!--/wenn:!sollwerte--><!--wenn:zweitgeprueft-->
+    <li><b>Zweite Prüfung.</b> Jede Funktion wurde zusätzlich in einem zweiten, unabhängigen Durchgang mit eigenen Aufgaben nachgeprüft.</li>
+<!--/wenn:zweitgeprueft--><!--wenn:!zweitgeprueft-->
+    <li><b>Zweite Prüfung – noch nicht vollständig.</b> Vorgesehen ist, jede Funktion in einem zweiten, unabhängigen Durchgang mit eigenen
+      Aufgaben nachzuprüfen. Stand dieser Ausgabe: geschehen für <span data-fill="zweitpruefung">einen Teil der</span> Funktionen.</li>
+<!--/wenn:!zweitgeprueft--><!--wenn:!geprueft-->
+    <li><b>Deshalb besonders wichtig:</b> Solange die Prüfungen am PC nicht vollständig sind, zählen dein Selbsttest (Abschnitt 9.3) und
+      deine eigene Kontrolle jedes Ergebnisses umso mehr.</li>
+<!--/wenn:!geprueft-->
+    <li><b>Das Menü.</b> Das Programm für Einrichtung, Selbsttest und Menü läuft am PC in einer Testumgebung, die den Rechner nachstellt. Daraus stammen die Bildschirmbilder dieser Anleitung.</li>
+    <li><b>Selbsttest an Bord.</b> Ein Teil der Prüfaufgaben ist in die Datei eingebaut und läuft bei der Einrichtung auf deinem Rechner.</li>
+  </ul>
+
+  <h2><span class="num">9.2</span>Was nicht geprüft wurde</h2>
+  <ul>
+    <li><b>Kein Lauf auf einem echten Gerät.</b> Weder die Datei noch eine einzelne Funktion ist vor der Auslieferung auf einem echten Rechner oder in der Computer-Software des Herstellers gelaufen.</li>
+    <li><b>Der Emulator ist eine Lesart der Handbücher.</b> Rechnet der Rechenkern des Rechners in einem Detail anders, als das Handbuch vermuten lässt, bemerkt die PC-Prüfung das nicht – wohl aber der Selbsttest auf deinem Rechner.</li>
+    <li><b>Die Art, wie die Datei ihre Funktionen einbaut,</b> ist durch veröffentlichte Dateien anderer für ältere Betriebssysteme belegt, für 4.5 bis 6.x nur mittelbar. Deshalb probiert die Datei vier Schreibweisen (A bis D) und meldet, welche dein Gerät annimmt.</li>
+    <li><b>Die Übertragungswege unter Linux</b> und <b>alle Tastenfolgen</b> dieser Anleitung: aus Handbüchern, Programmcode und Erfahrungsberichten zusammengetragen, nicht selbst ausprobiert.</li>
+    <li><b>Dauer, Schrift und Zeilenumbruch</b> am echten Bildschirm sind nicht bekannt.</li>
+  </ul>
+  <aside class="box info">
+    <h4>Was das für dich heißt</h4>
+    <p>Zeigt der Selbsttest <span class="ui">… von … OK</span> mit zwei gleichen Zahlen, haben die geprüften Funktionen auf deinem Gerät dieselben Ergebnisse geliefert wie am PC.
+    Das ist ein gutes Zeichen, aber kein Beweis für jede denkbare Eingabe. Widerspricht ein Ergebnis deiner sauberen Handrechnung, kann auch die Funktion falsch sein – prüfe die Aufgabe dann auf einem anderen Weg nach.</p>
+  </aside>
+
+  <h2 id="k93"><span class="num">9.3</span>Den Bericht lesen</h2>
+  <p>Den Bericht des letzten Selbsttests öffnest du jederzeit über Hauptmenü &gt; <span class="ui">Selbsttest / Installation</span> &gt;
+  <span class="ui">Letzten Bericht anzeigen</span>; kopieren kannst du ihn wie in Abschnitt 3.4.</p>
+  <table>
+    <thead><tr><th>Zeile im Bericht</th><th>Bedeutung</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><span class="ui">Selbsttest: 14 von 17 OK</span></td><td>Die wichtigste Zeile: so viele Prüfaufgaben stimmen.</td></tr>
+      <tr><td class="k"><span class="ui">… von … Funktionen installiert</span></td><td>Sind es weniger als alle, hat dein Gerät einzelne Funktionen abgelehnt. Welche, steht weiter unten unter <span class="ui">Fehler bei der Installation</span>.</td></tr>
+      <tr><td class="k"><span class="ui">Variante A (…)</span></td><td>In welcher Schreibweise dein Gerät die Funktionen angenommen hat (A bis D). Bei C oder D steht zusätzlich: <span class="ui">Achtung: ohne LibPub nur in diesem Dokument nutzbar.</span></td></tr>
+      <tr><td class="k"><span class="ui">Tabellenform: Matrix</span></td><td>Wie Ergebnistabellen aufgebaut sind (Matrix oder Liste).</td></tr>
+      <tr><td class="k"><span class="ui">LibPub: … von …</span></td><td>So viele Funktionen sind als Bibliothek sichtbar (Kapitel 6).</td></tr>
+      <tr><td class="k"><span class="ui">Gerät: …</span></td><td>Technische Angaben zu deinem Rechner, darunter die Generation (<span class="ui">Gen. 1</span> oder <span class="ui">Gen. 2</span>).</td></tr>
+      <tr><td class="k"><span class="ui">name: erwartet …, erhalten …</span></td><td>Diese Funktion hat ein anderes Ergebnis geliefert als vorausberechnet.</td></tr>
+      <tr><td class="k"><span class="ui">name: Fehler 260</span></td><td>Diese Funktion hat mit einer Fehlernummer des Rechners abgebrochen.</td></tr>
+      <tr><td class="k"><span class="ui">Zeichentest: …</span></td><td>Vier Sonderzeichen. Siehst du statt der Zeichen Kästchen, kann dein Rechner diese Zeichen in der Datei nicht darstellen; die Texte der Datei kommen ohne sie aus, an den Ergebnissen ändert das nichts.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter newpage" id="kb">
+  <h1><span class="num">A</span>Anhang: Kurzreferenz der Tasten</h1>
+  <p class="lead">Die Tastentabellen in den Handbüchern sind für beide Generationen gleich; daher ist anzunehmen, dass die Tasten gleich
+  beschriftet sind. Unterschiede gibt es bei einigen Namen am Bildschirm; sie stehen unten in A.3.</p>
+
+  <h2><span class="num">A.1</span>Die Tasten</h2>
+  <table class="keys">
+    <thead><tr><th>Taste</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>⌂on</kbd></td><td>einschalten; bei eingeschaltetem Rechner: Startbildschirm (in den Handbüchern auch Hauptbildschirm oder Ausgangsbildschirm genannt)</td></tr>
+      <tr><td><kbd>ctrl</kbd></td><td>Zweitbelegung: das Zeichen oder die Funktion, die über einer Taste steht; Tastenkürzel</td></tr>
+      <tr><td><kbd>⇧shift</kbd></td><td>nächster Buchstabe groß; mit Pfeilen: markieren</td></tr>
+      <tr><td><kbd>doc▾</kbd></td><td>Dokumentmenü: Datei, Bearbeiten, Ansicht, Einfügen, Seitenlayout, Bibliotheken aktualisieren, Einstellungen &amp; Status</td></tr>
+      <tr><td><kbd>menu</kbd></td><td>Menü der Anwendung, die gerade zu sehen ist (in der Datei <code>mathe</code>: das Menü der Datei)</td></tr>
+      <tr><td><kbd>esc</kbd></td><td>Menü oder Dialog schließen; auf einer Calculator-Seite laut Handbuch auch eine laufende Berechnung beenden (im Menü der Datei: Abschnitt 8.4)</td></tr>
+      <tr><td><kbd>tab</kbd></td><td>zum nächsten Eingabefeld</td></tr>
+      <tr><td><kbd>enter</kbd></td><td>ausführen, bestätigen, auswählen</td></tr>
+      <tr><td><kbd>del</kbd></td><td>das letzte Zeichen löschen</td></tr>
+      <tr><td><kbd>var</kbd></td><td>Liste der gespeicherten Variablen und Funktionen</td></tr>
+      <tr><td><kbd>▴</kbd> <kbd>▾</kbd> <kbd>◂</kbd> <kbd>▸</kbd> · <kbd>Klick</kbd></td><td>Ränder und Mitte des Touchpads: bewegen, auswählen</td></tr>
+      <tr><td><kbd>Katalog</kbd> (Buch)</td><td>Katalog aller Befehle; Registerkarte <kbd>6</kbd>: Bibliotheken</td></tr>
+      <tr><td><kbd>?!▸</kbd> · <kbd>π▸</kbd></td><td>Paletten mit Satz- und Sonderzeichen beziehungsweise mit π, i, θ und weiteren Symbolen</td></tr>
+      <tr><td><kbd>(−)</kbd></td><td>Vorzeichen minus (nicht das Rechenzeichen)</td></tr>
+      <tr><td><kbd>trig</kbd> · <kbd>e<sup>x</sup></kbd> · <kbd>10<sup>x</sup></kbd> · <kbd>x²</kbd> · <kbd>^</kbd></td><td>Winkelfunktionen, e-Funktion, Zehnerpotenz, Quadrat, Potenz</td></tr>
+      <tr><td>Scratchpad (Rechner-Symbol)</td><td>schnelle Nebenrechnung – eigene Variablen, kennt die Funktionen der Datei nicht</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">A.2</span>Tastenfolgen, die du in dieser Anleitung brauchst</h2>
+  <table class="keys">
+    <thead><tr><th>Tasten</th><th>Wirkung</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>⌂on</kbd> <kbd>2</kbd></td><td>Dateibrowser öffnen</td></tr>
+      <tr><td><kbd>⌂on</kbd> <kbd>5</kbd> <kbd>4</kbd></td><td>Status: Softwareversion, Akku, Speicher (im Dokument: <kbd>doc▾</kbd> <kbd>7</kbd> <kbd>4</kbd>)</td></tr>
+      <tr><td><kbd>⌂on</kbd> <kbd>5</kbd> <kbd>2</kbd></td><td>Dokumenteinstellungen: Angezeigte Ziffern, Winkel, Berechnungsmodus, CAS-Modus</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>S</kbd> · <kbd>doc▾</kbd> <kbd>1</kbd> <kbd>4</kbd></td><td>Dokument speichern</td></tr>
+      <tr><td><kbd>doc▾</kbd> <kbd>1</kbd> <kbd>5</kbd></td><td>Speichern unter (anderer Ordner)</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>W</kbd> · <kbd>doc▾</kbd> <kbd>1</kbd> <kbd>3</kbd></td><td>Dokument schließen</td></tr>
+      <tr><td><kbd>doc▾</kbd> <kbd>1</kbd> <kbd>6</kbd></td><td>markierte Datei an einen anderen Rechner senden</td></tr>
+      <tr><td><kbd>doc▾</kbd> <kbd>4</kbd> <kbd>3</kbd> · <kbd>ctrl</kbd> <kbd>I</kbd></td><td>Calculator-Seite einfügen · leere Seite einfügen</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>◂</kbd> · <kbd>ctrl</kbd> <kbd>▸</kbd></td><td>vorige · nächste Seite</td></tr>
+      <tr><td><kbd>doc▾</kbd> <kbd>6</kbd> · <kbd>ctrl</kbd> <kbd>menu</kbd></td><td>Bibliotheken aktualisieren (zwei im Handbuch genannte Wege, Abschnitt 6.2)</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>enter</kbd></td><td>Ergebnis als Dezimalzahl</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>C</kbd> · <kbd>ctrl</kbd> <kbd>V</kbd> · <kbd>ctrl</kbd> <kbd>Z</kbd></td><td>kopieren · einfügen · rückgängig</td></tr>
+      <tr><td><kbd>⌂on</kbd> halten + <kbd>enter</kbd> mehrmals</td><td>hängende Berechnung abbrechen</td></tr>
+      <tr><td><kbd>ctrl</kbd> <kbd>⌂on</kbd></td><td>Rechner ausschalten (einschalten: <kbd>⌂on</kbd>)</td></tr>
+      <tr><td>im Dateibrowser: <kbd>menu</kbd> <kbd>1</kbd> · <kbd>menu</kbd> <kbd>7</kbd> · <kbd>del</kbd></td><td>neuer Ordner · alle Ordner aufklappen · markierte Datei löschen</td></tr>
+    </tbody>
+  </table>
+  <p>Die Tasten für Sonderzeichen stehen in Abschnitt 5.3, die Tasten im Menü der Datei in Abschnitt 4.6.</p>
+
+  <h2><span class="num">A.3</span>Was bei den beiden Generationen anders heißt</h2>
+  <table>
+    <thead><tr><th>Wo</th><th>1.&nbsp;Generation (Betriebssystem bis 4.5)</th><th>2.&nbsp;Generation (Betriebssystem 5 oder 6)</th></tr></thead>
+    <tbody>
+      <tr><td>Startbildschirm, Taste <kbd>1</kbd></td><td><span class="ui">Neues Dokument</span></td><td><span class="ui">Neu</span></td></tr>
+      <tr><td>Startbildschirm, Taste <kbd>2</kbd></td><td><span class="ui">Eigene Dateien</span></td><td><span class="ui">Durchsuchen</span></td></tr>
+      <tr><td>Übertragung vom PC</td><td>TiLP (empfohlen), WebTILP als Ausweichweg, Computer-Software des Herstellers; nicht die Web-Anwendung des Herstellers</td><td>WebTILP, Computer-Software und Web-Anwendung des Herstellers; nicht TiLP</td></tr>
+      <tr><td>USB-Kennung (<code>lsusb</code>)</td><td><code>0451:e012</code></td><td><code>0451:e022</code></td></tr>
+      <tr><td>Im Bericht (<span class="ui">Gerät: …</span>)</td><td><span class="ui">Gen. 1</span></td><td><span class="ui">Gen. 2</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">Quellen: die Handbücher des Herstellers zu beiden Generationen, das Handbuch seiner Computer-Software und das Referenzhandbuch,
+  jeweils in deutscher Sprache.</p>
+</section>
+
+</body>
+</html>

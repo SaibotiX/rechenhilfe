@@ -1,0 +1,2455 @@
+[
+ {
+  "fn": "kostenanalyse",
+  "call": "kostenanalyse(x^3-12*x^2+60*x+98,x)",
+  "source": "Lehrbuch: Gesamtbeispiel (exakt: xopt=7, xmin=6, Kostenkehre 4)",
+  "checks": [
+   {
+    "label": "Fixkosten F",
+    "value": 98.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "var. Kosten Kv",
+    "equals": "x^3-12*x^2+60*x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Grenzkosten K'",
+    "equals": "3*x^2-24*x+60",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Stückkosten K/x",
+    "equals": "x^2-12*x+60+98/x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "var. Stückkosten",
+    "equals": "x^2-12*x+60",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Betriebsoptimum",
+    "value": 7.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 39.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Betriebsminimum",
+    "value": 6.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 24.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Kostenkehre",
+    "value": 4.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kostenanalyse",
+  "call": "kostenanalyse(x^2/2+20*x+450,x)",
+  "source": "Lehrbuch: quadratisches K, kein inneres Betriebsminimum, keine Kostenkehre",
+  "checks": [
+   {
+    "label": "Fixkosten F",
+    "value": 450.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "var. Kosten Kv",
+    "equals": "x^2/2+20*x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Grenzkosten K'",
+    "equals": "x+20",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Stückkosten K/x",
+    "equals": "x/2+20+450/x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "var. Stückkosten",
+    "equals": "x/2+20",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Betriebsoptimum",
+    "value": 30.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 50.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Betriebsminimum",
+    "string": "keines: Kv/x steigt"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 20.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Kostenkehre",
+    "string": "keine (K'' ≠ 0)"
+   }
+  ]
+ },
+ {
+  "fn": "kostenanalyse",
+  "call": "kostenanalyse(0.01*x^3-0.9*x^2+40*x+1500,x)",
+  "source": "Lehrbuch: Dezimalkoeffizienten",
+  "checks": [
+   {
+    "label": "Fixkosten F",
+    "value": 1500.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "var. Kosten Kv",
+    "equals": "x^3/100-9*x^2/10+40*x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Grenzkosten K'",
+    "equals": "3*x^2/100-9*x/5+40",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Stückkosten K/x",
+    "equals": "x^2/100-9*x/10+40+1500/x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "var. Stückkosten",
+    "equals": "x^2/100-9*x/10+40",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Betriebsoptimum",
+    "value": 63.56311671834232,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 46.794484115472095,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Betriebsminimum",
+    "value": 45.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 19.75,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Kostenkehre",
+    "value": 30.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kostenanalyse",
+  "call": "kostenanalyse(12*x+3000,x)",
+  "source": "Lehrbuch: lineare Kostenfunktion: kein Betriebsoptimum",
+  "checks": [
+   {
+    "label": "Fixkosten F",
+    "value": 3000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "var. Kosten Kv",
+    "equals": "12*x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Stückkosten K/x",
+    "equals": "12+3000/x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Betriebsoptimum",
+    "string": "keines: K/x fällt"
+   },
+   {
+    "label": "PUG langfristig",
+    "string": "keine"
+   },
+   {
+    "label": "Betriebsminimum",
+    "string": "keines: Kv/x konstant"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 12.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Kostenkehre",
+    "string": "keine (K linear)"
+   }
+  ]
+ },
+ {
+  "fn": "kostenanalyse",
+  "call": "kostenanalyse(x^3-12*x^2+60*x+98,5)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "kostenanalyse",
+  "call": "kostenanalyse(100+20*ln(x),x)",
+  "source": "edge: K(0) nicht definiert",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(x^3-12*x^2+60*x+98,x)",
+  "source": "Lehrbuch: xopt = 7, langfr. PUG 39",
+  "checks": [
+   {
+    "label": "Betriebsoptimum",
+    "value": 7.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 39.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(x^2/2+20*x+450,x)",
+  "source": "Lehrbuch: xopt = 30, langfr. PUG 50",
+  "checks": [
+   {
+    "label": "Betriebsoptimum",
+    "value": 30.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 50.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(0.01*x^3-0.9*x^2+40*x+1500,x)",
+  "source": "Lehrbuch: Dezimalkoeffizienten",
+  "checks": [
+   {
+    "label": "Betriebsoptimum",
+    "value": 63.56311671834232,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 46.794484115472095,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(12*x+3000,x)",
+  "source": "edge: lineare Kosten, K/x fällt -> kein Optimum",
+  "checks": [
+   {
+    "label": "Betriebsoptimum",
+    "string": "keines: K/x fällt"
+   },
+   {
+    "label": "PUG langfristig",
+    "string": "keine"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(5*x,x)",
+  "source": "edge: K/x konstant",
+  "checks": [
+   {
+    "label": "Betriebsoptimum",
+    "string": "keines: K/x konstant"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 5.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(x^2/2+20*x,x)",
+  "source": "edge: ohne Fixkosten steigt K/x -> Randwert x->0",
+  "checks": [
+   {
+    "label": "Betriebsoptimum",
+    "string": "keines: K/x steigt"
+   },
+   {
+    "label": "PUG langfristig",
+    "value": 20.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(x^3-12*x^2+60*x+98,7)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsoptimum",
+  "call": "betriebsoptimum(a*x^2+100,x)",
+  "source": "edge: weitere Variable a im Term",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(x^3-12*x^2+60*x+98,x)",
+  "source": "Lehrbuch: xmin = 6, kurzfr. PUG 24",
+  "checks": [
+   {
+    "label": "Betriebsminimum",
+    "value": 6.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 24.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(0.01*x^3-0.9*x^2+40*x+1500,x)",
+  "source": "Lehrbuch: xmin = 45, kurzfr. PUG 19.75",
+  "checks": [
+   {
+    "label": "Betriebsminimum",
+    "value": 45.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 19.75,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(x^2/2+20*x+450,x)",
+  "source": "Lehrbuch: kein inneres Minimum, Randwert x->0 = 20",
+  "checks": [
+   {
+    "label": "Betriebsminimum",
+    "string": "keines: Kv/x steigt"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 20.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(12*x+3000,x)",
+  "source": "Lehrbuch: lineare Kosten: Kv/x = 12 konstant",
+  "checks": [
+   {
+    "label": "Betriebsminimum",
+    "string": "keines: Kv/x konstant"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "value": 12.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(100+50*sqrt(x),x)",
+  "source": "edge: Kv/x fällt überall",
+  "checks": [
+   {
+    "label": "Betriebsminimum",
+    "string": "keines: Kv/x fällt"
+   },
+   {
+    "label": "PUG kurzfristig",
+    "string": "keine"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(x^3-12*x^2+60*x+98,3)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "betriebsminimum",
+  "call": "betriebsminimum(100+ln(x),x)",
+  "source": "edge: K(0) nicht definiert",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(x^3-12*x^2+60*x+98,x)",
+  "source": "Lehrbuch: Kostenkehre bei x = 4",
+  "checks": [
+   {
+    "list": [
+     4.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(0.01*x^3-0.9*x^2+40*x+1500,x)",
+  "source": "Lehrbuch: Kostenkehre bei x = 30",
+  "checks": [
+   {
+    "list": [
+     30.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(x^4/12-3*x^3/2+10*x^2+100,x)",
+  "source": "edge: zwei Stellen, aufsteigend sortiert",
+  "checks": [
+   {
+    "list": [
+     4.0,
+     5.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(x^2/2+20*x+450,x)",
+  "source": "Lehrbuch: quadratisches K, keine Kostenkehre (progressiv)",
+  "checks": [
+   {
+    "string": "Keine Kostenkehre: K''(x) = 0 hat keine Lösung x ≥ 0 (K'' > 0: progressiver Kostenverlauf)"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(x^3+3*x^2+10*x+50,x)",
+  "source": "edge: K''=0 nur bei x=-1 (nicht im Bereich x ≥ 0)",
+  "checks": [
+   {
+    "startswith": "Keine Kostenkehre"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(12*x+3000,x)",
+  "source": "edge: lineares K",
+  "checks": [
+   {
+    "startswith": "Keine Kostenkehre: K''(x) = 0 für alle x"
+   }
+  ]
+ },
+ {
+  "fn": "kostenkehre",
+  "call": "kostenkehre(x^3-12*x^2+60*x+98,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "stueckkosten",
+  "call": "stueckkosten(x^3-12*x^2+60*x+98,x)",
+  "source": "Lehrbuch: K/x bei x=5: 44.6",
+  "checks": [
+   {
+    "equals": "x^2-12*x+60+98/x",
+    "at": {
+     "x": 5
+    }
+   },
+   {
+    "equals": "x^2-12*x+60+98/x",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stueckkosten",
+  "call": "stueckkosten(x^2/2+20*x+450,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "x/2+20+450/x",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stueckkosten",
+  "call": "stueckkosten(0.01*x^3-0.9*x^2+40*x+1500,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "x^2/100-9*x/10+40+1500/x",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stueckkosten",
+  "call": "stueckkosten(x^3-12*x^2+60*x,x)",
+  "source": "Lehrbuch: variable Stückkosten Kv/x bei x=5: 25",
+  "checks": [
+   {
+    "equals": "x^2-12*x+60",
+    "at": {
+     "x": 5
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stueckkosten",
+  "call": "stueckkosten(x^3-12*x^2+60*x+98,5)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "grenzkosten",
+  "call": "grenzkosten(x^3-12*x^2+60*x+98,x)",
+  "source": "Lehrbuch: K'(5) = 15",
+  "checks": [
+   {
+    "equals": "3*x^2-24*x+60",
+    "at": {
+     "x": 5
+    }
+   },
+   {
+    "equals": "3*x^2-24*x+60",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "grenzkosten",
+  "call": "grenzkosten(x^2/2+20*x+450,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "x+20",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "grenzkosten",
+  "call": "grenzkosten(0.01*x^3-0.9*x^2+40*x+1500,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "3*x^2/100-9*x/5+40",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "grenzkosten",
+  "call": "grenzkosten(12*x+3000,x)",
+  "source": "Lehrbuch: lineare Kosten: K' = 12",
+  "checks": [
+   {
+    "equals": "12",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "grenzkosten",
+  "call": "grenzkosten(x^3-12*x^2+60*x+98,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "erloes",
+  "call": "erloes(120-6*x,x)",
+  "source": "Lehrbuch: E(5)=450, E'(5)=60",
+  "checks": [
+   {
+    "label": "Erlös E(x)",
+    "equals": "-6*x^2+120*x",
+    "at": {
+     "x": 5
+    }
+   },
+   {
+    "label": "Grenzerlös E'(x)",
+    "equals": "120-12*x",
+    "at": {
+     "x": 5
+    }
+   },
+   {
+    "label": "Erlös E(x)",
+    "equals": "-6*x^2+120*x",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "erloes",
+  "call": "erloes(75,x)",
+  "source": "Lehrbuch: fester Preis",
+  "checks": [
+   {
+    "label": "Erlös E(x)",
+    "equals": "75*x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Grenzerlös E'(x)",
+    "equals": "75",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "erloes",
+  "call": "erloes(150-0.5*x,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "label": "Erlös E(x)",
+    "equals": "-x^2/2+150*x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Grenzerlös E'(x)",
+    "equals": "150-x",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "erloes",
+  "call": "erloes(20,x)",
+  "source": "Lehrbuch: E(375) = 7500",
+  "checks": [
+   {
+    "label": "Erlös E(x)",
+    "equals": "20*x",
+    "at": {
+     "x": 375
+    }
+   }
+  ]
+ },
+ {
+  "fn": "erloes",
+  "call": "erloes(120-6*x,4)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "gewinn",
+  "call": "gewinn(x^3-12*x^2+60*x+98,120-6*x,x)",
+  "source": "Lehrbuch: G(5) = 227",
+  "checks": [
+   {
+    "equals": "-x^3+6*x^2+60*x-98",
+    "at": {
+     "x": 5
+    }
+   },
+   {
+    "equals": "-x^3+6*x^2+60*x-98",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "gewinn",
+  "call": "gewinn(x^3-12*x^2+60*x+98,75,x)",
+  "source": "Lehrbuch: fester Preis 75",
+  "checks": [
+   {
+    "equals": "-x^3+12*x^2+15*x-98",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "gewinn",
+  "call": "gewinn(x^2/2+20*x+450,60,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "-x^2/2+40*x-450",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "gewinn",
+  "call": "gewinn(0.01*x^3-0.9*x^2+40*x+1500,150-0.5*x,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "-x^3/100+2*x^2/5+110*x-1500",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "gewinn",
+  "call": "gewinn(12*x+3000,20,x)",
+  "source": "Lehrbuch: G = 8x-3000",
+  "checks": [
+   {
+    "equals": "8*x-3000",
+    "at": {
+     "x": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "gewinn",
+  "call": "gewinn(x^3-12*x^2+60*x+98,75,9)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(x^3-12*x^2+60*x+98,120-6*x,x)",
+  "source": "Lehrbuch: Monopol, Cournot xC = 2+2·√6",
+  "checks": [
+   {
+    "label": "Gewinn G(x)",
+    "equals": "-x^3+6*x^2+60*x-98",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Gewinngrenze xu",
+    "value": 1.4701563151096668,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gewinngrenze xo",
+    "value": 10.737787311233538,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "gewinnmax. Menge",
+    "value": 6.898979485566356,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "max. Gewinn",
+    "value": 273.15101530718505,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Grenzgewinn G'",
+    "equals": "-3*x^2+12*x+60",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Cournot-Menge xC",
+    "value": 6.898979485566356,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Cournot-Preis pC",
+    "value": 78.60612308660187,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(x^3-12*x^2+60*x+98,75,x)",
+  "source": "Lehrbuch: fester Preis, xmax = 4+√21",
+  "checks": [
+   {
+    "label": "Gewinn G(x)",
+    "equals": "-x^3+12*x^2+15*x-98",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Gewinngrenze xu",
+    "value": 2.5199682430872574,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gewinngrenze xo",
+    "value": 12.573095062206356,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "gewinnmax. Menge",
+    "value": 8.58257569495584,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "max. Gewinn",
+    "value": 282.4681791881452,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Grenzgewinn G'",
+    "equals": "-3*x^2+24*x+15",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Cournot-Menge xC",
+    "string": "entfällt: p fest"
+   },
+   {
+    "label": "Cournot-Preis pC",
+    "string": "entfällt: p fest"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(x^2/2+20*x+450,60,x)",
+  "source": "Lehrbuch: quadratisches K",
+  "checks": [
+   {
+    "label": "Gewinn G(x)",
+    "equals": "-x^2/2+40*x-450",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Gewinngrenze xu",
+    "value": 13.542486889354095,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gewinngrenze xo",
+    "value": 66.4575131106459,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "gewinnmax. Menge",
+    "value": 40.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "max. Gewinn",
+    "value": 350.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Grenzgewinn G'",
+    "equals": "40-x",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Cournot-Menge xC",
+    "string": "entfällt: p fest"
+   },
+   {
+    "label": "Cournot-Preis pC",
+    "string": "entfällt: p fest"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(0.01*x^3-0.9*x^2+40*x+1500,150-0.5*x,x)",
+  "source": "Lehrbuch: Dezimalkoeffizienten",
+  "checks": [
+   {
+    "label": "Gewinn G(x)",
+    "equals": "-x^3/100+2*x^2/5+110*x-1500",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Gewinngrenze xu",
+    "value": 13.211303631779984,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gewinngrenze xo",
+    "value": 120.7876541435472,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "gewinnmax. Menge",
+    "value": 75.33691745912758,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "max. Gewinn",
+    "value": 4781.460764635142,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Grenzgewinn G'",
+    "equals": "-3*x^2/100+4*x/5+110",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Cournot-Menge xC",
+    "value": 75.33691745912758,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Cournot-Preis pC",
+    "value": 112.33154127043622,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(12*x+3000,20,x)",
+  "source": "Lehrbuch: nur untere Gewinngrenze 375",
+  "checks": [
+   {
+    "label": "Gewinn G(x)",
+    "equals": "8*x-3000",
+    "at": {
+     "x": 1.7
+    }
+   },
+   {
+    "label": "Gewinngrenze xu",
+    "value": 375.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gewinngrenze xo",
+    "string": "keine"
+   },
+   {
+    "label": "gewinnmax. Menge",
+    "string": "keine"
+   },
+   {
+    "label": "max. Gewinn",
+    "string": "keiner"
+   },
+   {
+    "label": "Cournot-Menge xC",
+    "string": "entfällt: p fest"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(x^2+100,10,x)",
+  "source": "edge: keine Gewinnzone (G < 0 überall), Verlustminimum bei x = 5",
+  "checks": [
+   {
+    "label": "Gewinngrenze xu",
+    "string": "keine"
+   },
+   {
+    "label": "Gewinngrenze xo",
+    "string": "keine"
+   },
+   {
+    "label": "gewinnmax. Menge",
+    "value": 5.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "max. Gewinn",
+    "value": -75.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(5*x,5,x)",
+  "source": "edge: G = 0 für alle x",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "gewinnanalyse",
+  "call": "gewinnanalyse(x^3-12*x^2+60*x+98,75,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(2*x+40,120-6*x,x)",
+  "source": "Lehrbuch: Menge 10, Preis 60",
+  "checks": [
+   {
+    "label": "Gleichgew.-Menge",
+    "value": 10.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gleichgew.-Preis",
+    "value": 60.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(0.25*x+30,150-0.5*x,x)",
+  "source": "Lehrbuch: Menge 160, Preis 70",
+  "checks": [
+   {
+    "label": "Gleichgew.-Menge",
+    "value": 160.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gleichgew.-Preis",
+    "value": 70.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(x^2+10,100-x^2,x)",
+  "source": "quadratische Preisfunktionen: x = √45, p = 55",
+  "checks": [
+   {
+    "label": "Gleichgew.-Menge",
+    "value": 6.708203932499369,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "Gleichgew.-Preis",
+    "value": 55.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(2*x+200,120-6*x,x)",
+  "source": "edge: Angebotspreis immer über Nachfragepreis",
+  "checks": [
+   {
+    "startswith": "Kein Marktgleichgewicht"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(x^2-6*x+20,20-x,x)",
+  "source": "edge: zwei Gleichgewichte (x = 0 und x = 5)",
+  "checks": [
+   {
+    "startswith": "Mehrere Marktgleichgewichte"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(2*x+40,2*x+40,x)",
+  "source": "edge: pA = pN",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "marktgleichgew",
+  "call": "marktgleichgew(2*x+40,120-6*x,1)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "hoechstpreis",
+  "call": "hoechstpreis(120-6*x,x)",
+  "source": "Lehrbuch: pN(0) = 120",
+  "checks": [
+   {
+    "value": 120.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "hoechstpreis",
+  "call": "hoechstpreis(150-0.5*x,x)",
+  "source": "Lehrbuch: pN(0) = 150",
+  "checks": [
+   {
+    "value": 150.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "hoechstpreis",
+  "call": "hoechstpreis(100*exp(-0.1*x),x)",
+  "source": "exponentielle Preis-Absatz-Funktion: pN(0) = 100",
+  "checks": [
+   {
+    "value": 100.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "hoechstpreis",
+  "call": "hoechstpreis(100/x,x)",
+  "source": "edge: pN(0) nicht definiert",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "hoechstpreis",
+  "call": "hoechstpreis(120-6*x,3)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung(120-6*x,x)",
+  "source": "Lehrbuch: Sättigungsmenge 20",
+  "checks": [
+   {
+    "list": [
+     20.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung(150-0.5*x,x)",
+  "source": "Lehrbuch: Sättigungsmenge 300",
+  "checks": [
+   {
+    "list": [
+     300.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung(100-x^2/4,x)",
+  "source": "quadratische Preisfunktion: nur die positive Nullstelle 20",
+  "checks": [
+   {
+    "list": [
+     20.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung((x-30)*(x-10)/10,x)",
+  "source": "edge: zwei Nullstellen, aufsteigend sortiert",
+  "checks": [
+   {
+    "list": [
+     10.0,
+     30.0
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung(100+x,x)",
+  "source": "edge: keine positive Nullstelle",
+  "checks": [
+   {
+    "startswith": "Keine Sättigungsmenge"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung(0,x)",
+  "source": "edge: pN = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "saettigung",
+  "call": "saettigung(120-6*x,5)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "dichte",
+  "call": "dichte(x,540,200)",
+  "source": "Lehrbuch: ρ = 540/200 = 2.7",
+  "checks": [
+   {
+    "label": "ρ",
+    "value": 2.7,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "m",
+    "value": 540.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "V",
+    "value": 200.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "dichte",
+  "call": "dichte(7.85,x,120)",
+  "source": "Lehrbuch: m = ρ·V = 942",
+  "checks": [
+   {
+    "label": "ρ",
+    "value": 7.85,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "m",
+    "value": 942.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "V",
+    "value": 120.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "dichte",
+  "call": "dichte(0.8,1000,x)",
+  "source": "Lehrbuch: V = m/ρ = 1250",
+  "checks": [
+   {
+    "label": "ρ",
+    "value": 0.8,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "m",
+    "value": 1000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "V",
+    "value": 1250.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "dichte",
+  "call": "dichte(x,x,200)",
+  "source": "edge: zwei Unbekannte",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "dichte",
+  "call": "dichte(x,540,0)",
+  "source": "edge: V = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "dichte",
+  "call": "dichte(-2,x,10)",
+  "source": "edge: negative Dichte",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(x,1200,2.5)",
+  "source": "Lehrbuch: F = 1200·2.5 = 3000 N",
+  "checks": [
+   {
+    "label": "F",
+    "value": 3000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "m",
+    "value": 1200.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "a",
+    "value": 2.5,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(x,75,9.81)",
+  "source": "Lehrbuch: F = 75·9.81 = 735.75 N",
+  "checks": [
+   {
+    "label": "F",
+    "value": 735.75,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(3000,x,2.5)",
+  "source": "Lehrbuch: Kraft, umgeformt m = F/a",
+  "checks": [
+   {
+    "label": "m",
+    "value": 1200.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "F",
+    "value": 3000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "a",
+    "value": 2.5,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(-4800,1200,x)",
+  "source": "Lehrbuch: Kraft, umgeformt a = F/m (Bremsen, a < 0)",
+  "checks": [
+   {
+    "label": "a",
+    "value": -4.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(3000,x,0)",
+  "source": "edge: a = 0 bei gesuchtem m",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(-3000,x,2.5)",
+  "source": "edge: m wäre negativ",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "kraft",
+  "call": "kraft(x,0,2)",
+  "source": "edge: m = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(x,3000,40)",
+  "source": "Lehrbuch: W = 3000·40 = 120000 J",
+  "checks": [
+   {
+    "label": "W",
+    "value": 120000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "F",
+    "value": 3000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "s",
+    "value": 40.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(x,735.75,12)",
+  "source": "Lehrbuch: W = 8829 J",
+  "checks": [
+   {
+    "label": "W",
+    "value": 8829.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(120000,x,40)",
+  "source": "Lehrbuch: Arbeit, umgeformt F = W/s",
+  "checks": [
+   {
+    "label": "F",
+    "value": 3000.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(120000,3000,x)",
+  "source": "Lehrbuch: Arbeit, umgeformt s = W/F",
+  "checks": [
+   {
+    "label": "s",
+    "value": 40.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(120000,x,0)",
+  "source": "edge: s = 0 bei gesuchtem F",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(120000,0,x)",
+  "source": "edge: F = 0 bei gesuchtem s",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "arbeit",
+  "call": "arbeit(5,6,7)",
+  "source": "edge: keine Unbekannte x",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(x,120000,8)",
+  "source": "Lehrbuch: P = 120000/8 = 15000 W",
+  "checks": [
+   {
+    "label": "P",
+    "value": 15000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "W",
+    "value": 120000.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "t",
+    "value": 8.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(x,8829,20)",
+  "source": "Lehrbuch: P = 441.45 W",
+  "checks": [
+   {
+    "label": "P",
+    "value": 441.45,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(15000,x,8)",
+  "source": "Lehrbuch: Leistung, umgeformt W = P·t",
+  "checks": [
+   {
+    "label": "W",
+    "value": 120000.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(15000,120000,x)",
+  "source": "Lehrbuch: Leistung, umgeformt t = W/P",
+  "checks": [
+   {
+    "label": "t",
+    "value": 8.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(x,100,0)",
+  "source": "edge: t = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(0,100,x)",
+  "source": "edge: P = 0 bei gesuchtem t",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leistung",
+  "call": "leistung(-5,100,x)",
+  "source": "edge: t wäre negativ",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(x,150,12)",
+  "source": "Lehrbuch: v = 12.5 m/s",
+  "checks": [
+   {
+    "label": "v",
+    "value": 12.5,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "s",
+    "value": 150.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "t",
+    "value": 12.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(12.5,x,12)",
+  "source": "Lehrbuch: gleichförmige Bewegung, umgeformt s = v·t",
+  "checks": [
+   {
+    "label": "s",
+    "value": 150.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(100,5,x)",
+  "source": "Lehrbuch: Beispiel Autobahn: 5 km bei 100 km/h -> t = 0.05 h = 3 min",
+  "checks": [
+   {
+    "label": "t",
+    "value": 0.05,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(100,120,x)",
+  "source": "Lehrbuch: Beispiel Autobahn: 120 km bei 100 km/h -> t = 1.2 h",
+  "checks": [
+   {
+    "label": "t",
+    "value": 1.2,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(x,150,0)",
+  "source": "edge: t = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(0,150,x)",
+  "source": "edge: v = 0 bei gesuchtem t",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "geschwindigkeit",
+  "call": "geschwindigkeit(x,x,1)",
+  "source": "edge: zwei Unbekannte",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(x,2.5,8,5)",
+  "source": "Lehrbuch: v = 2.5·8+5 = 25",
+  "checks": [
+   {
+    "label": "v",
+    "value": 25.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "a",
+    "value": 2.5,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "t",
+    "value": 8.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "v0",
+    "value": 5.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(x,-4,3,20)",
+  "source": "Lehrbuch: v = 8",
+  "checks": [
+   {
+    "label": "v",
+    "value": 8.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(0,-4,x,20)",
+  "source": "Lehrbuch: Bremsen: Zeit bis Stillstand t = -v0/a = 5",
+  "checks": [
+   {
+    "label": "t",
+    "value": 5.0,
+    "tol": "rel 1e-9"
+   },
+   {
+    "label": "v",
+    "value": 0.0,
+    "tol": "abs 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(25,x,8,5)",
+  "source": "Lehrbuch: umgeformt a = (v-v0)/t",
+  "checks": [
+   {
+    "label": "a",
+    "value": 2.5,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(25,2.5,8,x)",
+  "source": "Lehrbuch: umgeformt v0 = v-a·t",
+  "checks": [
+   {
+    "label": "v0",
+    "value": 5.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(25,0,x,5)",
+  "source": "edge: a = 0 bei gesuchtem t",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(25,x,0,5)",
+  "source": "edge: t = 0 bei gesuchtem a",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(30,-4,x,20)",
+  "source": "edge: t wäre negativ (v wird beim Bremsen nie erreicht)",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "beschleunigt",
+  "call": "beschleunigt(x,2,-1,5)",
+  "source": "edge: negative Zeit",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bewegung",
+  "call": "bewegung(t^3-6*t^2+9*t,t)",
+  "source": "Lehrbuch: v(t) = s'(t), a(t) = s''(t) bei t = 2",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "t^3-6*t^2+9*t",
+    "at": {
+     "t": 2.0
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "3*t^2-12*t+9",
+    "at": {
+     "t": 2.0
+    }
+   },
+   {
+    "label": "a(t) = s''(t)",
+    "equals": "6*(t-2)",
+    "at": {
+     "t": 2.0
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "3*t^2-12*t+9",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegung",
+  "call": "bewegung(5*t^2+3*t,t)",
+  "source": "Lehrbuch: v(t) = s'(t), a(t) = s''(t) bei t = 2",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "5*t^2+3*t",
+    "at": {
+     "t": 2.0
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "10*t+3",
+    "at": {
+     "t": 2.0
+    }
+   },
+   {
+    "label": "a(t) = s''(t)",
+    "equals": "10",
+    "at": {
+     "t": 2.0
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "10*t+3",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegung",
+  "call": "bewegung(20*t-2*t^2,t)",
+  "source": "Lehrbuch: v(t) = s'(t), a(t) = s''(t) bei t = 3",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "-2*t^2+20*t",
+    "at": {
+     "t": 3.0
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "20-4*t",
+    "at": {
+     "t": 3.0
+    }
+   },
+   {
+    "label": "a(t) = s''(t)",
+    "equals": "-4",
+    "at": {
+     "t": 3.0
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "20-4*t",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegung",
+  "call": "bewegung(4*sin(2*t),t)",
+  "source": "Lehrbuch: v(t) = s'(t), a(t) = s''(t) bei t = pi/6",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "4*sin(2*t)",
+    "at": {
+     "t": 0.5235987755982989
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "8*cos(2*t)",
+    "at": {
+     "t": 0.5235987755982989
+    }
+   },
+   {
+    "label": "a(t) = s''(t)",
+    "equals": "-16*sin(2*t)",
+    "at": {
+     "t": 0.5235987755982989
+    }
+   },
+   {
+    "label": "v(t) = s'(t)",
+    "equals": "8*cos(2*t)",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegung",
+  "call": "bewegung(t^2,5)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(2.5*t+5,t,0)",
+  "source": "Lehrbuch: s(8) = 120",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "5*t*(t+4)/4",
+    "at": {
+     "t": 8
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "5*t*(t+4)/4",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "v(t)",
+    "equals": "5*t/2+5",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "a(t) = v'(t)",
+    "equals": "5/2",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(3*t^2+2,t,0)",
+  "source": "Lehrbuch: Weg von t=1 bis t=3 = s(3)-s(1) = 30",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "t*(t^2+2)",
+    "at": {
+     "t": 3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "t*(t^2+2)",
+    "at": {
+     "t": 1
+    }
+   },
+   {
+    "label": "a(t) = v'(t)",
+    "equals": "6*t",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(8*cos(2*t),t,0)",
+  "source": "Lehrbuch: Weg-Zeit-Funktion umgekehrt: s = 4·sin(2t) (Bogenmaß)",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "4*sin(2*t)",
+    "at": {
+     "t": 0.5235987755982989
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "4*sin(2*t)",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "a(t) = v'(t)",
+    "equals": "-16*sin(2*t)",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(20-4*t,t,10)",
+  "source": "Lehrbuch: Bremsen mit Startwert s0 = 10",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "-2*t^2+20*t+10",
+    "at": {
+     "t": 3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "-2*t^2+20*t+10",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "a(t) = v'(t)",
+    "equals": "-4",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(exp(t),t,3)",
+  "source": "Stammfunktion mit F(0) ≠ 0: s = e^t + 2",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "exp(t)+2",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "exp(t)+2",
+    "at": {
+     "t": 0
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(12.5,t,0)",
+  "source": "Lehrbuch: gleichförmige Bewegung: s = v·t, s(12) = 150",
+  "checks": [
+   {
+    "label": "s(t)",
+    "equals": "25*t/2",
+    "at": {
+     "t": 12
+    }
+   },
+   {
+    "label": "a(t) = v'(t)",
+    "equals": "0",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(1/t,t,0)",
+  "source": "edge: Stammfunktion bei t = 0 nicht definiert",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausv",
+  "call": "bewegungausv(2*t,5,0)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(2.5,t,5,0)",
+  "source": "Lehrbuch: v = a·t+v0, s(8) = 120",
+  "checks": [
+   {
+    "label": "v(t)",
+    "equals": "5*t/2+5",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "5*t*(t+4)/4",
+    "at": {
+     "t": 8
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "5*t*(t+4)/4",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "a(t)",
+    "equals": "5/2",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(6*t-12,t,9,0)",
+  "source": "Lehrbuch: Weg-Zeit-Funktion umgekehrt: s = t³-6t²+9t",
+  "checks": [
+   {
+    "label": "v(t)",
+    "equals": "3*t^2-12*t+9",
+    "at": {
+     "t": 2
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "t*(t^2-6*t+9)",
+    "at": {
+     "t": 2
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "t*(t^2-6*t+9)",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(-16*sin(2*t),t,8,0)",
+  "source": "Lehrbuch: Weg-Zeit-Funktion umgekehrt: s = 4·sin(2t) (Bogenmaß)",
+  "checks": [
+   {
+    "label": "v(t)",
+    "equals": "8*cos(2*t)",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "4*sin(2*t)",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "4*sin(2*t)",
+    "at": {
+     "t": 0.5235987755982989
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(-4,t,20,0)",
+  "source": "Lehrbuch: v(3) = 8, Stillstand bei t = 5",
+  "checks": [
+   {
+    "label": "v(t)",
+    "equals": "20-4*t",
+    "at": {
+     "t": 3
+    }
+   },
+   {
+    "label": "v(t)",
+    "equals": "20-4*t",
+    "at": {
+     "t": 5
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "2*t*(10-t)",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(1/(t+1)^2,t,0,0)",
+  "source": "nicht konstante Beschleunigung: v = 1-1/(t+1), s = t-ln(t+1)",
+  "checks": [
+   {
+    "label": "v(t)",
+    "equals": "t/(t+1)",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "t-ln(t+1)",
+    "at": {
+     "t": 1.3
+    }
+   },
+   {
+    "label": "s(t)",
+    "equals": "t-ln(t+1)",
+    "at": {
+     "t": 0
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(1/t,t,0,0)",
+  "source": "edge: Stammfunktion bei t = 0 nicht definiert",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bewegungausa",
+  "call": "bewegungausa(2,7,0,0)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ }
+]

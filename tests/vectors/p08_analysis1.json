@@ -1,0 +1,3380 @@
+[
+ {
+  "fn": "ableitung",
+  "call": "ableitung(x^2*sin(x),x)",
+  "source": "Lehrbuch: Produktregel",
+  "checks": [
+   {
+    "equals": "x^2*cos(x)+2*x*sin(x)",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung((x^2+1)/(x-3),x)",
+  "source": "Lehrbuch: Quotientenregel",
+  "checks": [
+   {
+    "equals": "2*x/(x-3)-(x^2+1)/(x-3)^2",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(sin(x^2),x)",
+  "source": "Lehrbuch: Kettenregel",
+  "checks": [
+   {
+    "equals": "2*x*cos(x^2)",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(ln(x)/ln(10),x)",
+  "source": "Lehrbuch: Tabelle log_a(x), a=10",
+  "checks": [
+   {
+    "equals": "1/(x*ln(10))",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(tan(x),x)",
+  "source": "Lehrbuch: Tabelle tan(x): 1+tan²(x) = 1/cos²(x)",
+  "checks": [
+   {
+    "equals": "tan(x)^2+1",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(2^x,x)",
+  "source": "Lehrbuch: Tabelle a^x: ln(a)·a^x",
+  "checks": [
+   {
+    "equals": "2^x*ln(2)",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(1/tan(x),x)",
+  "source": "Lehrbuch: cot(t): -1-cot²(t)",
+  "checks": [
+   {
+    "equals": "(-tan(x)^2-1)/tan(x)^2",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(sqrt(4*x+1),x)",
+  "source": "Lehrbuch: Kettenregel",
+  "checks": [
+   {
+    "equals": "2/sqrt(4*x+1)",
+    "at": {
+     "x": 2
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(exp(-t^2/2),t)",
+  "source": "Lehrbuch: Kettenregel (e^(-t²/2))'",
+  "checks": [
+   {
+    "equals": "-t*exp(-t^2/2)",
+    "at": {
+     "t": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung",
+  "call": "ableitung(x^2,3)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "ableitung2",
+  "call": "ableitung2(x^3-6*x^2+9*x+2,x)",
+  "source": "Lehrbuch: zweite Ableitung",
+  "checks": [
+   {
+    "equals": "6*(x-2)",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung2",
+  "call": "ableitung2(exp(x^3-3*x+2),x)",
+  "source": "Lehrbuch: h'' für die Art der Extremstellen",
+  "checks": [
+   {
+    "equals": "3*(2*x+3*(x^2-1)^2)*exp(x^3-3*x+2)",
+    "at": {
+     "x": 0.4
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung2",
+  "call": "limit(ableitung2(exp(x^3-3*x+2),x),x,-1)",
+  "source": "Lehrbuch: h''(-1) = -6·e^4 < 0 (Maximum)",
+  "checks": [
+   {
+    "value": -327.5889001988654,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitung2",
+  "call": "ableitung2(sin(x),x)",
+  "source": "Lehrbuch: Tabelle sin/cos (Bogenmaß)",
+  "checks": [
+   {
+    "equals": "-sin(x)",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitung2",
+  "call": "ableitung2(x^2,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(x^5-2*x^3,x,3)",
+  "source": "Lehrbuch: höhere Ableitung",
+  "checks": [
+   {
+    "equals": "12*(5*x^2-1)",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(x^4,x,4)",
+  "source": "Lehrbuch: x^4: f''''(0) = 24 > 0 (Minimum)",
+  "checks": [
+   {
+    "value": 24.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(exp(2*x),x,5)",
+  "source": "Lehrbuch: Tabelle e^x mit g(x)=f(k·x)",
+  "checks": [
+   {
+    "equals": "32*exp(2*x)",
+    "at": {
+     "x": 0.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(sin(x),x,0)",
+  "source": "edge: n = 0 liefert f",
+  "checks": [
+   {
+    "equals": "sin(x)",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(sin(x),x,4)",
+  "source": "Lehrbuch: Tabelle sin (Bogenmaß): 4. Ableitung = sin",
+  "checks": [
+   {
+    "equals": "sin(x)",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(x^5,x,-1)",
+  "source": "edge: negative Ordnung",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(x^5,x,1.5)",
+  "source": "edge: keine ganze Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungn",
+  "call": "ableitungn(x^5,2,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(x^2+1,x,2)",
+  "source": "Lehrbuch: Differenzialquotient",
+  "checks": [
+   {
+    "value": 4.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(x^3,x,2)",
+  "source": "Lehrbuch: Differenzialquotient",
+  "checks": [
+   {
+    "value": 12.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(sin(x),x,pi/3)",
+  "source": "Lehrbuch: Differenzialquotient (Bogenmaß)",
+  "checks": [
+   {
+    "value": 0.5,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(100*1.05^x,x,10)",
+  "source": "Lehrbuch: Differenzialquotient",
+  "checks": [
+   {
+    "value": 7.947403625517704,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(x^2-x-1,x,2)",
+  "source": "Lehrbuch: momentane Änderung",
+  "checks": [
+   {
+    "value": 3.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(exp(-x/2)*sin(x),x,1)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 0.07252093825017343,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(5*t^2,t,2)",
+  "source": "Lehrbuch: Momentangeschwindigkeit x(t)=5t², ẋ(2)",
+  "checks": [
+   {
+    "value": 20.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(t^2.5,t,2)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 7.0710678118654755,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(1/tan(t),t,0.7)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": -2.4095431679515142,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(ln(t)/ln(10),t,2)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 0.2171472409516259,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(3^t,t,2)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 9.887510598012987,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(tan(x),x,pi/4)",
+  "source": "Lehrbuch: Tabelle",
+  "checks": [
+   {
+    "value": 2.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(exp(-x/2),x,2)",
+  "source": "Lehrbuch: Tabelle",
+  "checks": [
+   {
+    "value": -0.18393972058572117,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(ln(x)/ln(10),x,5)",
+  "source": "Lehrbuch: Tabelle",
+  "checks": [
+   {
+    "value": 0.08685889638065036,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(x^3,x,a)",
+  "source": "symbolische Stelle: f'(a) = 3a²",
+  "checks": [
+   {
+    "equals": "3*a^2",
+    "at": {
+     "a": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(abs(x),x,0)",
+  "source": "edge: Knick, nicht differenzierbar (Lehrbuch Anmerkung)",
+  "checks": [
+   {
+    "equals": "\"Fehler: f ist an der Stelle x0 = \"&string(0)&\" nicht differenzierbar (z. B. Knick)\"",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(1/x,x,0)",
+  "source": "edge: Polstelle, f nicht definiert",
+  "checks": [
+   {
+    "equals": "\"Fehler: f ist an der Stelle x0 = \"&string(0)&\" nicht definiert (Polstelle oder Sprung)\"",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(sin(x),x,1)",
+  "source": "Bogenmaß: cos(1) als Dezimalzahl (auch in einem Dokument in Grad)",
+  "checks": [
+   {
+    "value": 0.5403023058681398,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(x^(1/3),x,0)",
+  "source": "edge: senkrechte Tangente",
+  "checks": [
+   {
+    "startswith": "Fehler: f'(x0) existiert nicht"
+   }
+  ]
+ },
+ {
+  "fn": "ableitungan",
+  "call": "ableitungan(x^2,5,1)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(x^2*sin(x),x,2*x*sin(x)+x^2*cos(x))",
+  "source": "Lehrbuch: Produktregel",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung((x^2+1)/(x-3),x,(2*x*(x-3)-(x^2+1)*1)/(x-3)^2)",
+  "source": "Lehrbuch: Quotientenregel",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(sin(x^2),x,cos(x^2)*2*x)",
+  "source": "Lehrbuch: Kettenregel",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(ln(x^2+1),x,1/(x^2+1)*2*x)",
+  "source": "Lehrbuch: Kettenregel",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(tan(x),x,1/cos(x)^2)",
+  "source": "Lehrbuch: Tabelle tan: 1+tan² = 1/cos²",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(sin(x)^2,x,sin(2*x))",
+  "source": "Lehrbuch: Kettenregel, Ergebnis in anderer Form",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(3*sin(t)+2*t^2,t,3*cos(t)+4*t)",
+  "source": "Lehrbuch: Linearität",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(a*x^2,x,2*a*x)",
+  "source": "Parameter a: exakter Vergleich",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(x^2*sin(x),x,2*x*cos(x))",
+  "source": "typischer Fehler: (f·g)' = f'·g'",
+  "checks": [
+   {
+    "startswith": "FALSCH: richtig ist f' = "
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(sqrt(4*x+1),x,1/(2*sqrt(4*x+1)))",
+  "source": "typischer Fehler: innere Ableitung vergessen (Lehrbuch Kettenregel)",
+  "checks": [
+   {
+    "startswith": "FALSCH: richtig ist f' = "
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(exp(-x^2),x,exp(-x^2))",
+  "source": "typischer Fehler: e^(…)' ohne innere Ableitung",
+  "checks": [
+   {
+    "startswith": "FALSCH: richtig ist f' = "
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(a*x^2,x,2*x)",
+  "source": "Parameter: Zahlenprobe nicht möglich",
+  "checks": [
+   {
+    "startswith": "UNKLAR"
+   }
+  ]
+ },
+ {
+  "fn": "istableitung",
+  "call": "istableitung(x^2,2,2*x)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(2*sin(3*x)+exp(-x),x,-2/3*cos(3*x)-exp(-x))",
+  "source": "Lehrbuch: Probe durch Differenzieren",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(-x^4+2*x^3-x^2-3*x+2,x,-x^5/5+x^4/2-x^3/3-3*x^2/2+2*x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(3*exp(-t/2),t,-6*exp(-t/2))",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(2*sin(3*x)+exp(-x),x,-2/3*cos(3*x)-exp(-x)+7)",
+  "source": "Lehrbuch: F(x)+C: Konstante erlaubt",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(1/x,x,ln(abs(x)))",
+  "source": "Lehrbuch: Tabelle x^q, q=-1: ln|x|",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(tan(x),x,-ln(abs(cos(x))))",
+  "source": "Lehrbuch: Tabelle tan(x)",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(ln(x),x,x*ln(x)-x)",
+  "source": "Lehrbuch: Tabelle ln(x)",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt((2*x+3)^4,x,(2*x+3)^5/10)",
+  "source": "Lehrbuch: lineare Substitution F(a·x+b)/a",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(0.5+7.5*t,t,0.5*t+3.75*t^2)",
+  "source": "Lehrbuch: Fed batch V(t)",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(x^2,x,x^3)",
+  "source": "typischer Fehler: Exponent nicht erhöht/geteilt",
+  "checks": [
+   {
+    "startswith": "FALSCH: F' = "
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(sin(3*x),x,-cos(3*x))",
+  "source": "typischer Fehler: Faktor 1/3 vergessen (Lehrbuch g(x)=f(k·x))",
+  "checks": [
+   {
+    "startswith": "FALSCH: F' = "
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(exp(-x),x,exp(-x))",
+  "source": "typischer Fehler: Vorzeichen bei e^(-x)",
+  "checks": [
+   {
+    "startswith": "FALSCH: F' = "
+   }
+  ]
+ },
+ {
+  "fn": "iststammfkt",
+  "call": "iststammfkt(x^2,3,x^3/3)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "stammfunktion(2*sin(3*x)+exp(-x),x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "-2*cos(3*x)/3-exp(-x)",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "stammfunktion(-x^4+2*x^3-x^2-3*x+2,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "-x^5/5+x^4/2-x^3/3-3*x^2/2+2*x",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "stammfunktion(3*exp(-t/2),t)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "equals": "-6*exp(-t/2)",
+    "at": {
+     "t": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "stammfunktion(3*x^2-4*x+5,x)",
+  "source": "Lehrbuch: Unbestimmtes Integral",
+  "checks": [
+   {
+    "equals": "x^3-2*x^2+5*x",
+    "at": {
+     "x": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "limit(stammfunktion((2*x+3)^4,x),x,1)-limit(stammfunktion((2*x+3)^4,x),x,0)",
+  "source": "Lehrbuch: lineare Substitution, F(1)-F(0)",
+  "checks": [
+   {
+    "value": 288.2,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "derivative(stammfunktion(1/x,x),x)",
+  "source": "Lehrbuch: Tabelle q = -1: F = ln(|x|)",
+  "checks": [
+   {
+    "equals": "1/x",
+    "at": {
+     "x": -1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "limit(stammfunktion(1/x,x),x,-1)-limit(stammfunktion(1/x,x),x,-3)",
+  "source": "Lehrbuch: Tabelle q = -1, negatives Intervall",
+  "checks": [
+   {
+    "value": -1.0986122886681098,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "stammfunktion",
+  "call": "stammfunktion(x^2,4)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(-x^4+2*x^3-x^2-3*x+2,x,-1,1)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 2.933333333333333,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(3*exp(-t/2),t,0,3)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 4.661219039109421,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(1.4,t,0,5)",
+  "source": "Lehrbuch: Klimagerät 1,4 L/s, 5 s",
+  "checks": [
+   {
+    "value": 7.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(0.5*sin(0.4*pi*t),t,0,2.5)",
+  "source": "Lehrbuch: Atemluft (Bogenmaß!)",
+  "checks": [
+   {
+    "value": 0.7957747154594766,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(0.5+7.5*t,t,0,2)",
+  "source": "Lehrbuch: Fed batch V(2)",
+  "checks": [
+   {
+    "value": 16.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(0.5+7.5*s,s,0,t)",
+  "source": "Lehrbuch: V(t) = 0,5·t+3,75·t²",
+  "checks": [
+   {
+    "equals": "15*t^2/4+t/2",
+    "at": {
+     "t": 2.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(3*x^2-4*x+5,x,1,3)",
+  "source": "Lehrbuch: Bestimmtes Integral",
+  "checks": [
+   {
+    "value": 20.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(x^2-4,x,0,3)",
+  "source": "Lehrbuch: orientiertes Integral",
+  "checks": [
+   {
+    "value": -3.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(x^2-x-1,x,0,2)",
+  "source": "Lehrbuch: vorzeichenbehaftete Fläche",
+  "checks": [
+   {
+    "value": -1.3333333333333333,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(sin(x),x,0,2*pi)",
+  "source": "Lehrbuch: Integral 0, Fläche 4",
+  "checks": [
+   {
+    "value": 0.0,
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(12*exp(-t/4),t,0,4)",
+  "source": "Lehrbuch: Massestrom",
+  "checks": [
+   {
+    "value": 30.341786823770768,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(3*t^2+2,t,1,3)",
+  "source": "Lehrbuch: Weg aus Geschwindigkeit",
+  "checks": [
+   {
+    "value": 30.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(2*sin(3*x)+exp(-x),x,0,1)",
+  "source": "Lehrbuch: F(1)-F(0)",
+  "checks": [
+   {
+    "value": 1.9587822232288548,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(1/x,x,-3,-1)",
+  "source": "Lehrbuch: Tabelle ln|x|",
+  "checks": [
+   {
+    "value": -1.0986122886681098,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(cos(3*x-1),x,0,2)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": -0.03915109661841399,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(exp(-x/2+1),x,0,2)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 3.4365636569180906,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(1/(2*x+1),x,0,4)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 1.0986122886681098,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(sqrt(5-2*x),x,0,2)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 3.3934466291663163,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(tan(x),x,0,pi/4)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 0.34657359027997264,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(exp(-x/2),x,0,2)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 1.2642411176571153,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(ln(x)/ln(10),x,1,10)",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 6.0913496628707335,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(ln(x),x,1,exp(1))",
+  "source": "Lehrbuch: F(b)-F(a)",
+  "checks": [
+   {
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(2*s^2-s+1,s,0,x)-3",
+  "source": "Lehrbuch: y = 2x³/3 - x²/2 + x - 3",
+  "checks": [
+   {
+    "equals": "2*x^3/3-x^2/2+x-3",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(3*exp(-s),s,0,t)+1",
+  "source": "Lehrbuch: X(t) = 4 - 3e^(-t)",
+  "checks": [
+   {
+    "equals": "4-3*exp(-t)",
+    "at": {
+     "t": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(cos(x),x,0,1)",
+  "source": "Bogenmaß: sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 0.8414709848078965,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(x^2,x,a,b)",
+  "source": "Lehrbuch: F(b)-F(a) mit Parametern",
+  "checks": [
+   {
+    "equals": "-a^3/3+b^3/3",
+    "at": {
+     "a": 0.4,
+     "b": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(1/x,x,-1,1)",
+  "source": "edge: Polstelle im Intervall",
+  "checks": [
+   {
+    "startswith": "Fehler: das Integral existiert nicht"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(1/x^2,x,-1,1)",
+  "source": "edge: divergentes Integral",
+  "checks": [
+   {
+    "startswith": "Fehler: das Integral divergiert"
+   }
+  ]
+ },
+ {
+  "fn": "bestintegral",
+  "call": "bestintegral(x,1,0,1)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(x^2-4,x,0,3)",
+  "source": "Lehrbuch: Integral -3, Fläche 23/3",
+  "checks": [
+   {
+    "value": 7.666666666666667,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(x^2-4,x,3,0)",
+  "source": "edge: Grenzen vertauscht",
+  "checks": [
+   {
+    "value": 7.666666666666667,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(sin(x),x,0,2*pi)",
+  "source": "Lehrbuch: geometrische Fläche 4",
+  "checks": [
+   {
+    "value": 4.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(x^2-x-1,x,0,2)",
+  "source": "Lehrbuch: Fläche statt orientiertem Integral",
+  "checks": [
+   {
+    "value": 1.6967233145831582,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(x^3-x,x,-1,1)",
+  "source": "Lehrbuch: Fläche mit Vorzeichenwechsel",
+  "checks": [
+   {
+    "value": 0.5,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(exp(-x),x,0,infinity)",
+  "source": "unbeschränktes Intervall",
+  "checks": [
+   {
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(3*x^2-4*x+5,x,1,3)",
+  "source": "Lehrbuch: ohne Vorzeichenwechsel: Fläche = Integral",
+  "checks": [
+   {
+    "value": 20.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(cos(x),x,0,1)",
+  "source": "Bogenmaß: sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 0.8414709848078965,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(x^2,x,0,c)",
+  "source": "edge: Grenze ist keine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler: die Grenzen"
+   }
+  ]
+ },
+ {
+  "fn": "flaeche",
+  "call": "flaeche(1/x,x,-1,1)",
+  "source": "edge: Polstelle, Fläche unendlich",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(x+2,x^2,x,-1,2)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "value": 4.5,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(x^2,x+2,x,-1,2)",
+  "source": "edge: f und g vertauscht",
+  "checks": [
+   {
+    "value": 4.5,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(x+2,x^2,x,2,-1)",
+  "source": "edge: Grenzen vertauscht",
+  "checks": [
+   {
+    "value": 4.5,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(x^3,x,x,-1,1)",
+  "source": "Graphen schneiden sich im Intervall (x=0)",
+  "checks": [
+   {
+    "value": 0.5,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(sin(x),cos(x),x,0,pi)",
+  "source": "Schnitt bei π/4 (Bogenmaß)",
+  "checks": [
+   {
+    "value": 2.8284271247461903,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(cos(x),0,x,0,1)",
+  "source": "Bogenmaß: sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 0.8414709848078965,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "flaechezwischen",
+  "call": "flaechezwischen(x,x^2,x,0,b)",
+  "source": "edge: Grenze ist keine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler: die Grenzen"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(x^2,x,0,3)",
+  "source": "Lehrbuch: Linearer Mittelwert",
+  "checks": [
+   {
+    "value": 3.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(sin(x),x,0,pi)",
+  "source": "Lehrbuch: Linearer Mittelwert",
+  "checks": [
+   {
+    "value": 0.6366197723675814,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(20+5*exp(-x/10),x,0,10)",
+  "source": "Lehrbuch: Linearer Mittelwert",
+  "checks": [
+   {
+    "value": 23.16060279414279,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(x^2,x,0,b)",
+  "source": "Lehrbuch: Mittelwert mit Parameter b",
+  "checks": [
+   {
+    "equals": "b^2/3",
+    "at": {
+     "b": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(x^2,x,3,0)",
+  "source": "Grenzen vertauscht: gleicher Mittelwert",
+  "checks": [
+   {
+    "value": 3.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(cos(x),x,0,1)",
+  "source": "Bogenmaß: sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 0.8414709848078965,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertfkt",
+  "call": "mittelwertfkt(x,x,2,2)",
+  "source": "edge: a = b (Division durch 0)",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(sqrt(x),x,0,4)",
+  "source": "Lehrbuch: Rotation um die x-Achse",
+  "checks": [
+   {
+    "value": 25.132741228718345,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(x^2,x,0,2)",
+  "source": "Lehrbuch: Rotation um die x-Achse",
+  "checks": [
+   {
+    "value": 20.106192982974676,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(exp(x/2),x,0,2)",
+  "source": "Lehrbuch: Rotation um die x-Achse",
+  "checks": [
+   {
+    "value": 20.071811703773594,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(sqrt(25-x^2),x,-5,5)",
+  "source": "Lehrbuch: Rotation um die x-Achse",
+  "checks": [
+   {
+    "value": 523.5987755982989,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(sqrt(25-x^2),x,5,-5)",
+  "source": "edge: Grenzen vertauscht (Kugel r=5)",
+  "checks": [
+   {
+    "value": 523.5987755982989,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(1/x,x,1,infinity)",
+  "source": "unbeschränktes Intervall (Gabriels Horn)",
+  "checks": [
+   {
+    "value": 3.141592653589793,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(sqrt(cos(x)),x,0,1)",
+  "source": "Bogenmaß: π·sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 2.6435590640814564,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(1/x,x,0,1)",
+  "source": "edge: Volumen unendlich",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumenx",
+  "call": "rotvolumenx(r,x,0,h)",
+  "source": "Zylinder: Rotation von y = r ergibt π·r²·h (Parameter r, h)",
+  "checks": [
+   {
+    "equals": "pi*h*r^2",
+    "at": {
+     "r": 1.3,
+     "h": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(sqrt(y),y,0,4)",
+  "source": "Lehrbuch: Rotation um die y-Achse",
+  "checks": [
+   {
+    "value": 25.132741228718345,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(y^2,y,0,2)",
+  "source": "Lehrbuch: Rotation um die y-Achse",
+  "checks": [
+   {
+    "value": 20.106192982974676,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(ln(y),y,1,exp(1))",
+  "source": "Lehrbuch: Rotation um die y-Achse",
+  "checks": [
+   {
+    "value": 2.2565489154939806,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny((y-1)/2,y,1,5)",
+  "source": "Lehrbuch: Rotation um die y-Achse",
+  "checks": [
+   {
+    "value": 16.755160819145566,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(sqrt(y),y,4,0)",
+  "source": "edge: Grenzen vertauscht",
+  "checks": [
+   {
+    "value": 25.132741228718345,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(sqrt(y),3,0,4)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(sqrt(cos(y)),y,0,1)",
+  "source": "Bogenmaß: π·sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 2.6435590640814564,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "rotvolumeny",
+  "call": "rotvolumeny(1/y,y,0,1)",
+  "source": "edge: Volumen unendlich",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(x^(3/2),x,0,4)",
+  "source": "Lehrbuch: Bogenlänge",
+  "checks": [
+   {
+    "value": 9.07341528938779,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(x^2,x,0,1)",
+  "source": "Lehrbuch: Bogenlänge",
+  "checks": [
+   {
+    "value": 1.4789428575445975,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge((exp(x)+exp(-x))/2,x,0,1)",
+  "source": "Lehrbuch: Bogenlänge",
+  "checks": [
+   {
+    "value": 1.1752011936438014,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(3*x/4+1,x,0,8)",
+  "source": "Lehrbuch: Bogenlänge",
+  "checks": [
+   {
+    "value": 10.0,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(sin(x),x,0,pi)",
+  "source": "Lehrbuch: Bogenlänge",
+  "checks": [
+   {
+    "value": 3.820197789027712,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(x^2,x,1,0)",
+  "source": "edge: Grenzen vertauscht",
+  "checks": [
+   {
+    "value": 1.4789428575445975,
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(x^2,x,0,b)",
+  "source": "edge: Grenze ist keine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler: die Grenzen"
+   }
+  ]
+ },
+ {
+  "fn": "bogenlaenge",
+  "call": "bogenlaenge(x^2,2,0,1)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(x^2-x-1,x,-3/2)",
+  "source": "Lehrbuch: Tangente an f(x)=x²-x-1 in x0=-3/2",
+  "checks": [
+   {
+    "label": "x0",
+    "value": -1.5,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "y0 = f(x0)",
+    "value": 2.75,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Steigung k",
+    "value": -4.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": -3.25,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Tangente: y =",
+    "equals": "-4*x-13/4",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(log(x,10),x,10)",
+  "source": "Lehrbuch: Tangente an y = lg(x) in x = 10",
+  "checks": [
+   {
+    "label": "y0 = f(x0)",
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Steigung k",
+    "value": 0.04342944819032518,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 0.5657055180967482,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Tangente: y =",
+    "equals": "x/(10*ln(10))-1/ln(10)+1",
+    "at": {
+     "x": 3.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(x^3,x,2)",
+  "source": "Lehrbuch: Tangente y = f(x0) + f'(x0)·(x - x0)",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": 12.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": -16.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Tangente: y =",
+    "equals": "12*x-16",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(exp(2*x),x,0)",
+  "source": "Lehrbuch: Tangente y = f(x0) + f'(x0)·(x - x0)",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": 2.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Tangente: y =",
+    "equals": "2*x+1",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(sqrt(x),x,4)",
+  "source": "Lehrbuch: Tangente y = f(x0) + f'(x0)·(x - x0)",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": 0.25,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Tangente: y =",
+    "equals": "x/4+1",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(x^2-x-1,x,1/2)",
+  "source": "Lehrbuch: waagrechte Tangente y = -5/4 im Tiefpunkt",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": 0.0,
+    "tol": "abs 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": -1.25,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(sin(x),x,pi)",
+  "source": "Lehrbuch: sin' = cos (Bogenmaß): k = -1",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": -1.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 3.141592653589793,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(x^2,x,a)",
+  "source": "symbolische Stelle a",
+  "checks": [
+   {
+    "label": "Tangente: y =",
+    "equals": "-a^2+2*a*x",
+    "at": {
+     "x": 1.3,
+     "a": 0.6
+    }
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(x^(1/3),x,0)",
+  "source": "edge: senkrechte Tangente x = 0",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "string": "unendlich (senkrecht)"
+   },
+   {
+    "label": "Tangente",
+    "equals": "\"x = \"&string(0)",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(abs(x),x,0)",
+  "source": "edge: Knick, keine Tangente (Lehrbuch Anmerkung)",
+  "checks": [
+   {
+    "equals": "\"Fehler: f ist an der Stelle x0 = \"&string(0)&\" nicht differenzierbar (z. B. Knick) – keine Tangente\"",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(1/x,x,0)",
+  "source": "edge: f nicht definiert",
+  "checks": [
+   {
+    "equals": "\"Fehler: f ist an der Stelle x0 = \"&string(0)&\" nicht definiert – keine Tangente\"",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "tangente",
+  "call": "tangente(sin(x),x,1)",
+  "source": "Bogenmaß: k = cos(1), d = sin(1)-cos(1) als Dezimalzahlen",
+  "checks": [
+   {
+    "label": "y0 = f(x0)",
+    "value": 0.8414709848078965,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Steigung k",
+    "value": 0.5403023058681398,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 0.3011686789397568,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Tangente: y =",
+    "equals": "0.5403023058681398*x+0.3011686789397568",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(x^2-x-1,x,-3/2)",
+  "source": "Lehrbuch: Normale zur Tangente y = -4x - 13/4",
+  "checks": [
+   {
+    "label": "y0 = f(x0)",
+    "value": 2.75,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "f'(x0)",
+    "value": -4.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Steigung k",
+    "value": 0.25,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 3.125,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Normale: y =",
+    "equals": "x/4+25/8",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(x^3,x,1)",
+  "source": "Lehrbuch: Ableitung x^q: k_T = 3, k_N = -1/3",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": -0.3333333333333333,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 1.3333333333333333,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(sin(x),x,pi)",
+  "source": "Bogenmaß: f'(π) = -1, Normale y = x - π",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": -3.141592653589793,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Normale: y =",
+    "equals": "x-pi",
+    "at": {
+     "x": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(x^2-x-1,x,1/2)",
+  "source": "edge: waagrechte Tangente → senkrechte Normale x = 1/2",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "string": "unendlich (senkrecht)"
+   },
+   {
+    "label": "Normale",
+    "equals": "\"x = \"&string(1/2)",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(x^(1/3),x,0)",
+  "source": "edge: senkrechte Tangente → waagrechte Normale y = 0",
+  "checks": [
+   {
+    "label": "Steigung k",
+    "value": 0.0,
+    "tol": "abs 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 0.0,
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(abs(x),x,0)",
+  "source": "edge: Knick",
+  "checks": [
+   {
+    "equals": "\"Fehler: f ist an der Stelle x0 = \"&string(0)&\" nicht differenzierbar (z. B. Knick) – keine Normale\"",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "normale",
+  "call": "normale(sin(x),x,1)",
+  "source": "Bogenmaß: f'(1) = cos(1), Normale als Dezimalzahlen",
+  "checks": [
+   {
+    "label": "f'(x0)",
+    "value": 0.5403023058681398,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Steigung k",
+    "value": -1.8508157176809257,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Abschnitt d",
+    "value": 2.692286702488822,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^2-x-1,x)",
+  "source": "Lehrbuch: Nullstellen von f(x)=x²-x-1",
+  "checks": [
+   {
+    "list": [
+     -0.6180339887498949,
+     1.618033988749895
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^2-5*x+6,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "list": [
+     2.0,
+     3.0
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(exp(x),x)",
+  "source": "Lehrbuch: Exponentialfunktion ohne Nullstelle",
+  "checks": [
+   {
+    "string": "Keine reellen Nullstellen"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^3-3*x,x)",
+  "source": "Sortierung (3 Nullstellen)",
+  "checks": [
+   {
+    "list": [
+     -1.7320508075688772,
+     0.0,
+     1.7320508075688772
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^4-5*x^2+4,x)",
+  "source": "Sortierung (4 Nullstellen)",
+  "checks": [
+   {
+    "list": [
+     -2.0,
+     -1.0,
+     1.0,
+     2.0
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^3-6*x^2+9*x+2,x)",
+  "source": "Lehrbuch: Testfunktion, eine reelle Nullstelle (numerisch)",
+  "checks": [
+   {
+    "list": [
+     -0.19582334544564714
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(ln(x),x)",
+  "source": "Lehrbuch: Tabelle ln(x)",
+  "checks": [
+   {
+    "list": [
+     1.0
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(arctan(x)-1,x)",
+  "source": "Bogenmaß: x = tan(1) als Dezimalzahl",
+  "checks": [
+   {
+    "list": [
+     1.5574077246549023
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(200*(1-exp(-0.02*t))-100,t)",
+  "source": "Lehrbuch: S(t) = 100 kg nach t = 50·ln 2 min",
+  "checks": [
+   {
+    "list": [
+     34.657359027997266
+    ],
+    "tol": "rel 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(0,x)",
+  "source": "edge: Nullfunktion",
+  "checks": [
+   {
+    "startswith": "Jede Zahl"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(5,x)",
+  "source": "edge: konstante Funktion ≠ 0",
+  "checks": [
+   {
+    "startswith": "Keine Nullstellen: f ist konstant"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^2=4,x)",
+  "source": "edge: Gleichung statt Term",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "nullstellen",
+  "call": "nullstellen(x^2-4,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^2-x-1,x)",
+  "source": "Lehrbuch: Extremstelle von f(x)=x²-x-1: Minimum (1/2|-5/4)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.5,
+      -1.25,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^3-3*x,x)",
+  "source": "Lehrbuch: Max bei -1, Min bei 1",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -1.0,
+      2.0,
+      1.0
+     ],
+     [
+      1.0,
+      -2.0,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(exp(x^3-3*x+2),x)",
+  "source": "Lehrbuch: Max bei -1 mit e^4, Min bei 1 mit 1",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -1.0,
+      54.598150033144236,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^3,x)",
+  "source": "Lehrbuch: Achtung: Sattelstelle",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^4,x)",
+  "source": "Lehrbuch: f''(0) = 0 → höhere Ableitungen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^3-6*x^2+9*x+2,x)",
+  "source": "Lehrbuch: Testfunktion",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      6.0,
+      1.0
+     ],
+     [
+      3.0,
+      2.0,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x+1/x,x)",
+  "source": "Funktion mit Polstelle",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -1.0,
+      -2.0,
+      1.0
+     ],
+     [
+      1.0,
+      2.0,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(3*pi*r^2+2356/r,r)",
+  "source": "Lehrbuch: Silo: A(r) = 3πr² + 2V/r, V = 1178 m³",
+  "checks": [
+   {
+    "matrix": [
+     [
+      4.999862422545658,
+      706.8194484840802,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-8"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(arctan(x^2+2),x)",
+  "source": "Bogenmaß: Tiefpunkt y = arctan(2) als Dezimalzahl",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      1.1071487177940904,
+      -1.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^(4/3),x)",
+  "source": "edge: f''(0) nicht definiert, Art 2 (nicht entscheidbar)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      2.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(exp(x),x)",
+  "source": "Lehrbuch: e^x: keine waagrechte Tangente",
+  "checks": [
+   {
+    "startswith": "Keine Extremstellen"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(5,x)",
+  "source": "edge: konstante Funktion",
+  "checks": [
+   {
+    "startswith": "Keine Extremstellen: f ist konstant"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(2*x+1,x)",
+  "source": "edge: lineare Funktion",
+  "checks": [
+   {
+    "startswith": "Keine Extremstellen: f' = "
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(a*x^2+b*x,x)",
+  "source": "edge: Parameter, Art nicht bestimmbar",
+  "checks": [
+   {
+    "startswith": "Stellen mit f' = 0"
+   }
+  ]
+ },
+ {
+  "fn": "extremstellen",
+  "call": "extremstellen(x^2,2)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^3-6*x^2+9*x+2,x)",
+  "source": "Lehrbuch: zweite Ableitung f'' = 6x-12",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      4.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^4-6*x^2,x)",
+  "source": "Sortierung (2 Wendestellen)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -1.0,
+      -5.0
+     ],
+     [
+      1.0,
+      -5.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x*exp(-x),x)",
+  "source": "Exponentialfunktion: Wendestelle x = 2",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      0.2706705664732254
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^3+arctan(x^3+2),x)",
+  "source": "Bogenmaß: Wendepunkt (0|arctan(2)), zwei weitere numerisch",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -1.5451038327558382,
+      -4.724849476852291
+     ],
+     [
+      -1.3267521232323747,
+      -2.659092090671559
+     ],
+     [
+      0.0,
+      1.1071487177940904
+     ]
+    ],
+    "tol": "abs 1e-9"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^5,x)",
+  "source": "f'' = f''' = f'''' = 0, f^(5) ≠ 0: Wendestelle",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^3,x)",
+  "source": "Lehrbuch: Sattelstelle von x³ ist Wendestelle",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^4,x)",
+  "source": "Lehrbuch: x^4: f''(0) = 0 ohne Vorzeichenwechsel",
+  "checks": [
+   {
+    "startswith": "Keine Wendestellen"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^(7/3),x)",
+  "source": "edge: 3. Ableitung bei 0 nicht definiert, nicht entscheidbar",
+  "checks": [
+   {
+    "startswith": "Keine sichere Wendestelle"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^2,x)",
+  "source": "edge: f'' ≠ 0",
+  "checks": [
+   {
+    "startswith": "Keine Wendestellen"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(3*x+1,x)",
+  "source": "edge: lineare Funktion",
+  "checks": [
+   {
+    "startswith": "Keine Wendestellen"
+   }
+  ]
+ },
+ {
+  "fn": "wendestellen",
+  "call": "wendestellen(x^3,1)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x^3-6*x^2+9*x+2,x)",
+  "source": "Lehrbuch: Kurvendiskussion (Testfunktion)",
+  "checks": [
+   {
+    "label": "f'(x)",
+    "equals": "3*x^2-12*x+9",
+    "at": {
+     "x": 1.3
+    }
+   },
+   {
+    "label": "f''(x)",
+    "equals": "6*(x-2)",
+    "at": {
+     "x": 1.3
+    }
+   },
+   {
+    "label": "y-Abschnitt f(0)",
+    "value": 2.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Extremstellen",
+    "equals": "string({1,3})",
+    "at": {}
+   },
+   {
+    "label": "Wendestellen",
+    "equals": "string({2})",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x^2-x-1,x)",
+  "source": "Lehrbuch: laufendes Beispiel f(x)=x²-x-1",
+  "checks": [
+   {
+    "label": "Nullstellen",
+    "equals": "string({1/2-sqrt(5)/2,1/2+sqrt(5)/2})",
+    "at": {}
+   },
+   {
+    "label": "y-Abschnitt f(0)",
+    "value": -1.0,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Extremstellen",
+    "equals": "string({1/2})",
+    "at": {}
+   },
+   {
+    "label": "Wendestellen",
+    "string": "keine"
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x^3-3*x,x)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "label": "Nullstellen",
+    "equals": "string({-sqrt(3),0,sqrt(3)})",
+    "at": {}
+   },
+   {
+    "label": "Extremstellen",
+    "equals": "string({-1,1})",
+    "at": {}
+   },
+   {
+    "label": "Wendestellen",
+    "equals": "string({0})",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(ln(x),x)",
+  "source": "Lehrbuch: Tabelle ln(x): f(0) nicht definiert",
+  "checks": [
+   {
+    "label": "f'(x)",
+    "equals": "1/x",
+    "at": {
+     "x": 1.3
+    }
+   },
+   {
+    "label": "Nullstellen",
+    "equals": "string({1})",
+    "at": {}
+   },
+   {
+    "label": "y-Abschnitt f(0)",
+    "string": "nicht definiert"
+   },
+   {
+    "label": "Extremstellen",
+    "string": "keine"
+   },
+   {
+    "label": "Wendestellen",
+    "string": "keine"
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(sqrt(x-1),x)",
+  "source": "f(0) nicht reell",
+  "checks": [
+   {
+    "label": "y-Abschnitt f(0)",
+    "string": "nicht reell definiert"
+   },
+   {
+    "label": "Nullstellen",
+    "equals": "string({1})",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x^4,x)",
+  "source": "Lehrbuch: x^4: Minimum, keine Wendestelle",
+  "checks": [
+   {
+    "label": "Extremstellen",
+    "equals": "string({0})",
+    "at": {}
+   },
+   {
+    "label": "Wendestellen",
+    "string": "keine"
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x*exp(-x),x)",
+  "source": "Exponentialfunktion",
+  "checks": [
+   {
+    "label": "Nullstellen",
+    "equals": "string({0})",
+    "at": {}
+   },
+   {
+    "label": "Extremstellen",
+    "equals": "string({1})",
+    "at": {}
+   },
+   {
+    "label": "Wendestellen",
+    "equals": "string({2})",
+    "at": {}
+   },
+   {
+    "label": "y-Abschnitt f(0)",
+    "value": 0.0,
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(arctan(x+2),x)",
+  "source": "Bogenmaß: f(0) = arctan(2) als Dezimalzahl",
+  "checks": [
+   {
+    "label": "y-Abschnitt f(0)",
+    "value": 1.1071487177940904,
+    "tol": "rel 1e-10"
+   },
+   {
+    "label": "Nullstellen",
+    "equals": "string({-2})",
+    "at": {}
+   },
+   {
+    "label": "Extremstellen",
+    "string": "keine"
+   },
+   {
+    "label": "Wendestellen",
+    "equals": "string({-2})",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x^(7/3),x)",
+  "source": "edge: Art bei x = 0 nicht entscheidbar (3. Ableitung nicht definiert)",
+  "checks": [
+   {
+    "label": "Extremstellen",
+    "equals": "\"nicht entscheidbar bei \"&string({0})",
+    "at": {}
+   },
+   {
+    "label": "Wendestellen",
+    "equals": "\"nicht entscheidbar bei \"&string({0})",
+    "at": {}
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(0,x)",
+  "source": "edge: Nullfunktion",
+  "checks": [
+   {
+    "label": "Nullstellen",
+    "string": "jede Zahl (f = 0)"
+   },
+   {
+    "label": "Extremstellen",
+    "string": "keine"
+   }
+  ]
+ },
+ {
+  "fn": "kurvendisk",
+  "call": "kurvendisk(x^2,3)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(x^2-x-1,x,-3,4,1)",
+  "source": "Lehrbuch: Wertetabelle für f(x)=x²-x-1",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -3.0,
+      11.0
+     ],
+     [
+      -2.0,
+      5.0
+     ],
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      0.0,
+      -1.0
+     ],
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      3.0,
+      5.0
+     ],
+     [
+      4.0,
+      11.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(x^3-2*x,x,-2,2,0.5)",
+  "source": "Lehrbuch",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -2.0,
+      -4.0
+     ],
+     [
+      -1.5,
+      -0.375
+     ],
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      -0.5,
+      0.875
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      -0.875
+     ],
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      1.5,
+      0.375
+     ],
+     [
+      2.0,
+      4.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(x^2,x,2,0,-1)",
+  "source": "absteigende Schrittweite",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      4.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(1.5*exp(-0.05*t),t,0,15,5)",
+  "source": "Lehrbuch: Salzlösung S(t)=1,5·e^(-0,05t), S(15) ≈ 0,709 kg",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      1.5
+     ],
+     [
+      5.0,
+      1.1682011746071073
+     ],
+     [
+      10.0,
+      0.9097959895689501
+     ],
+     [
+      15.0,
+      0.7085498291115221
+     ]
+    ],
+    "tol": "abs 1e-12"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(sin(x),x,0,2,1)",
+  "source": "Bogenmaß: sin(1), sin(2) als Dezimalzahlen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.8414709848078965
+     ],
+     [
+      2.0,
+      0.9092974268256817
+     ]
+    ],
+    "tol": "abs 1e-12"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(1/x,x,-1,1,1)",
+  "source": "edge: Definitionslücke → undef",
+  "checks": [
+   {
+    "cell": [
+     2,
+     2
+    ],
+    "value": "undef"
+   },
+   {
+    "cell": [
+     3,
+     2
+    ],
+    "value": 1.0,
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(x,x,0,1,0)",
+  "source": "edge: Schrittweite 0",
+  "checks": [
+   {
+    "startswith": "Fehler: die Schrittweite"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(x,x,0,1,-1)",
+  "source": "edge: falsches Vorzeichen der Schrittweite",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "wertetabelle",
+  "call": "wertetabelle(x,x,0,1000,1)",
+  "source": "edge: zu viele Zeilen",
+  "checks": [
+   {
+    "startswith": "Fehler: zu viele Zeilen"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(x^3,x,0,3)",
+  "source": "Lehrbuch: Zwischenwertsatz (Mittelwertsatz)",
+  "checks": [
+   {
+    "list": [
+     1.7320508075688772
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(x^2-x-1,x,-3,4)",
+  "source": "Lehrbuch: Zwischenwertsatz (Mittelwertsatz)",
+  "checks": [
+   {
+    "list": [
+     0.5
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(ln(x),x,1,exp(1))",
+  "source": "Lehrbuch: Zwischenwertsatz (Mittelwertsatz)",
+  "checks": [
+   {
+    "list": [
+     1.7182818284590453
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(x^3-3*x,x,-2,2)",
+  "source": "Lehrbuch: Zwischenwertsatz (Mittelwertsatz)",
+  "checks": [
+   {
+    "list": [
+     -1.1547005383792515,
+     1.1547005383792515
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(sin(x),x,0,pi/2)",
+  "source": "Lehrbuch: Bogenmaß; Sekantensteigung 2/π",
+  "checks": [
+   {
+    "list": [
+     0.8806892354203567
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(x^3,x,3,0)",
+  "source": "edge: Grenzen vertauscht",
+  "checks": [
+   {
+    "list": [
+     1.7320508075688772
+    ],
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(abs(x),x,-1,2)",
+  "source": "edge: Knick bei 0, Voraussetzung verletzt",
+  "checks": [
+   {
+    "startswith": "Keine Stelle"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(2*x+1,x,0,5)",
+  "source": "edge: lineare Funktion, jede Stelle",
+  "checks": [
+   {
+    "startswith": "Jede Stelle"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(x/3,x,0,0.7)",
+  "source": "edge: lineare Funktion mit Dezimalgrenzen",
+  "checks": [
+   {
+    "startswith": "Jede Stelle"
+   }
+  ]
+ },
+ {
+  "fn": "mittelwertsatz",
+  "call": "mittelwertsatz(x^2,x,1,1)",
+  "source": "edge: a = b",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert((x^2-1)/(x-1),x,1)",
+  "source": "Lehrbuch: Grenzwert (hebbare Lücke)",
+  "checks": [
+   {
+    "value": 2.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(sin(x)/x,x,0)",
+  "source": "Grenzwert sin(x)/x (Bogenmaß)",
+  "checks": [
+   {
+    "value": 1.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(1/x,x,infinity)",
+  "source": "Grenzwert für x → ∞",
+  "checks": [
+   {
+    "value": 0.0,
+    "tol": "abs 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert((1+1/x)^x,x,infinity)",
+  "source": "Grenzwert (1+1/x)^x → e",
+  "checks": [
+   {
+    "value": 2.718281828459045,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(((2+h)^2+1-5)/h,h,0)",
+  "source": "Lehrbuch: Differenzialquotient als Grenzwert",
+  "checks": [
+   {
+    "value": 4.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(((2+h)^2-(2+h)-1-1)/h,h,0)",
+  "source": "Lehrbuch: Sekante → Tangente",
+  "checks": [
+   {
+    "value": 3.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(-100*exp(-x/2)-100,x,infinity)",
+  "source": "Lehrbuch: A(x) → -100",
+  "checks": [
+   {
+    "value": -100.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(2*(1-exp(-0.02*t)),t,infinity)",
+  "source": "Lehrbuch: c(t) → 2 kg/m³",
+  "checks": [
+   {
+    "value": 2.0,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(sin(x+1),x,0)",
+  "source": "Bogenmaß: sin(1) als Dezimalzahl",
+  "checks": [
+   {
+    "value": 0.8414709848078965,
+    "tol": "rel 1e-10"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(1/x,x,0)",
+  "source": "edge: kein Grenzwert (links -∞, rechts ∞)",
+  "checks": [
+   {
+    "startswith": "Kein Grenzwert für x gegen "
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(sin(x),x,infinity)",
+  "source": "edge: kein Grenzwert (Schwingung)",
+  "checks": [
+   {
+    "startswith": "Kein Grenzwert"
+   }
+  ]
+ },
+ {
+  "fn": "grenzwert",
+  "call": "grenzwert(x,3,0)",
+  "source": "edge: Zahl statt Variable",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ }
+]

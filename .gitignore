@@ -1,0 +1,11 @@
+.pytest_cache/
+/.venv/
+/ANLEITUNG.pdf
+/FUNKTIONEN.pdf
+/build/
+/dist/
+/docs/FUNKTIONEN.md
+/docs/funktionen.html
+/mathe.tns
+/tools/bin/
+__pycache__/

@@ -1,0 +1,4636 @@
+[
+ {
+  "fn": "mattyp",
+  "call": "mattyp([-1,2;4,0;3,1])",
+  "source": "verify: Typ von A",
+  "checks": [
+   {
+    "string": "3 × 2 (3 Zeilen, 2 Spalten); Abbildung von R^2 nach R^3"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([1,2;0,1])",
+  "source": "verify: Typ von B",
+  "checks": [
+   {
+    "string": "2 × 2 (2 Zeilen, 2 Spalten, quadratisch); Abbildung von R^2 nach R^2"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([0,3,2;-3,0,4])",
+  "source": "verify: Typ von C",
+  "checks": [
+   {
+    "string": "2 × 3 (2 Zeilen, 3 Spalten); Abbildung von R^3 nach R^2"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([-4,1,0,1;-1,0,-2,0])",
+  "source": "verify: Typ von D",
+  "checks": [
+   {
+    "string": "2 × 4 (2 Zeilen, 4 Spalten); Abbildung von R^4 nach R^2"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([2,-1,3;0,1,-2])",
+  "source": "verify: g bildet R^3 nach R^2 ab",
+  "checks": [
+   {
+    "string": "2 × 3 (2 Zeilen, 3 Spalten); Abbildung von R^3 nach R^2"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([3,0,-1,2;1,5,2,-4])",
+  "source": "verify: Formeltest 2 × 4",
+  "checks": [
+   {
+    "string": "2 × 4 (2 Zeilen, 4 Spalten); Abbildung von R^4 nach R^2"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([1,2,3])",
+  "source": "verify: Zeilenvektor 1 × 3",
+  "checks": [
+   {
+    "string": "1 × 3 (1 Zeile, 3 Spalten); Abbildung von R^3 nach R^1"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([1;2;3])",
+  "source": "verify: Spaltenvektor 3 × 1 (Matrix)",
+  "checks": [
+   {
+    "string": "3 × 1 (3 Zeilen, 1 Spalte); Abbildung von R^1 nach R^3"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp({1,2,3})",
+  "source": "verify: Liste = Spaltenvektor",
+  "checks": [
+   {
+    "string": "3 × 1 (Liste = Spaltenvektor mit 3 Komponenten)"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([5])",
+  "source": "verify: 1 × 1-Matrix (quadratisch)",
+  "checks": [
+   {
+    "string": "1 × 1 (1 Zeile, 1 Spalte, quadratisch); Abbildung von R^1 nach R^1"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([0.5,-1.5;2.5,3.5])",
+  "source": "verify: Dezimalmatrix 2 × 2",
+  "checks": [
+   {
+    "string": "2 × 2 (2 Zeilen, 2 Spalten, quadratisch); Abbildung von R^2 nach R^2"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([-4,0,-9,-5,7,-2,8,-2,-9,0,6,8])",
+  "source": "verify: zufällig 1 × 12 (groß)",
+  "checks": [
+   {
+    "string": "1 × 12 (1 Zeile, 12 Spalten); Abbildung von R^12 nach R^1"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp([-927,749;-318,336;-691,-682;-847,150;-863,405;-317,-365;361,380])",
+  "source": "verify: zufällig 7 × 2 mit großen/negativen Einträgen",
+  "checks": [
+   {
+    "string": "7 × 2 (7 Zeilen, 2 Spalten); Abbildung von R^2 nach R^7"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp(5)",
+  "source": "verify: Fehler: Zahl statt Matrix",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp(-3.5)",
+  "source": "verify: Fehler: negative Dezimalzahl statt Matrix",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "mattyp",
+  "call": "mattyp(\"abc\")",
+  "source": "verify: Fehler: Text statt Matrix (darf nicht als Liste gelten)",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1,2;4,0;3,1],[-1,2;4,0;3,1])",
+  "source": "verify: Produkt A·A existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1,2;4,0;3,1],[1,2;0,1])",
+  "source": "verify: Produkt A·B existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -1.0,
+      0.0
+     ],
+     [
+      4.0,
+      8.0
+     ],
+     [
+      3.0,
+      7.0
+     ]
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1,2;4,0;3,1],[0,3,2;-3,0,4])",
+  "source": "verify: Produkt A·C existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -6.0,
+      -3.0,
+      6.0
+     ],
+     [
+      0.0,
+      12.0,
+      8.0
+     ],
+     [
+      -3.0,
+      9.0,
+      10.0
+     ]
+    ],
+    "tol": "abs 1.2e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1,2;4,0;3,1],[-4,1,0,1;-1,0,-2,0])",
+  "source": "verify: Produkt A·D existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      -1.0,
+      -4.0,
+      -1.0
+     ],
+     [
+      -16.0,
+      4.0,
+      0.0,
+      4.0
+     ],
+     [
+      -13.0,
+      3.0,
+      -2.0,
+      3.0
+     ]
+    ],
+    "tol": "abs 1.6e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2;0,1],[-1,2;4,0;3,1])",
+  "source": "verify: Produkt B·A existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2;0,1],[1,2;0,1])",
+  "source": "verify: Produkt B·B existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      4.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 4e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2;0,1],[0,3,2;-3,0,4])",
+  "source": "verify: Produkt B·C existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -6.0,
+      3.0,
+      10.0
+     ],
+     [
+      -3.0,
+      0.0,
+      4.0
+     ]
+    ],
+    "tol": "abs 1e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2;0,1],[-4,1,0,1;-1,0,-2,0])",
+  "source": "verify: Produkt B·D existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -6.0,
+      1.0,
+      -4.0,
+      1.0
+     ],
+     [
+      -1.0,
+      0.0,
+      -2.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0,3,2;-3,0,4],[-1,2;4,0;3,1])",
+  "source": "verify: Produkt C·A existiert",
+  "checks": [
+   {
+    "matrix": [
+     [
+      18.0,
+      2.0
+     ],
+     [
+      15.0,
+      -2.0
+     ]
+    ],
+    "tol": "abs 1.8e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0,3,2;-3,0,4],[1,2;0,1])",
+  "source": "verify: Produkt C·B existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0,3,2;-3,0,4],[0,3,2;-3,0,4])",
+  "source": "verify: Produkt C·C existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0,3,2;-3,0,4],[-4,1,0,1;-1,0,-2,0])",
+  "source": "verify: Produkt C·D existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-4,1,0,1;-1,0,-2,0],[-1,2;4,0;3,1])",
+  "source": "verify: Produkt D·A existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-4,1,0,1;-1,0,-2,0],[1,2;0,1])",
+  "source": "verify: Produkt D·B existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-4,1,0,1;-1,0,-2,0],[0,3,2;-3,0,4])",
+  "source": "verify: Produkt D·C existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-4,1,0,1;-1,0,-2,0],[-4,1,0,1;-1,0,-2,0])",
+  "source": "verify: Produkt D·D existiert nicht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0,2,4;-3,0,8],[-3,10,2;2,-5,1;-1,1,-4])",
+  "source": "verify: Produkt 2 × 3 · 3 × 3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      -6.0,
+      -14.0
+     ],
+     [
+      1.0,
+      -22.0,
+      -38.0
+     ]
+    ],
+    "tol": "abs 3.8e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1,3;-2,1;0,-2;1,-1],[4,0,-2;-1,-1,2])",
+  "source": "verify: Produkt 4 × 2 · 2 × 3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -7.0,
+      -3.0,
+      8.0
+     ],
+     [
+      -9.0,
+      -1.0,
+      6.0
+     ],
+     [
+      2.0,
+      2.0,
+      -4.0
+     ],
+     [
+      5.0,
+      1.0,
+      -4.0
+     ]
+    ],
+    "tol": "abs 9e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([12,4,5,2],[2,4,5;1,3,0;0,2,6;3,4,4])",
+  "source": "verify: B_GV = B_GF·B_FV",
+  "checks": [
+   {
+    "matrix": [
+     [
+      34.0,
+      78.0,
+      98.0
+     ]
+    ],
+    "tol": "abs 9.8e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([34,78,98],{1500,1200,500})",
+  "source": "verify: Futterkosten B_GV·v = 193600 (1 × 1)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      193600.0
+     ]
+    ],
+    "tol": "abs 0.000194"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([2,4,5;1,3,0;0,2,6;3,4,4],{1500,1200,500})",
+  "source": "verify: f = B_FV·v (Spalte)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      10300.0
+     ],
+     [
+      5100.0
+     ],
+     [
+      5400.0
+     ],
+     [
+      11300.0
+     ]
+    ],
+    "tol": "abs 1.13e-05"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([2,0,1;-1,4,0],[1,2;0,-1;3,1])",
+  "source": "verify: Komposition: B·A",
+  "checks": [
+   {
+    "matrix": [
+     [
+      5.0,
+      5.0
+     ],
+     [
+      -1.0,
+      -6.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2;3,4],[0,1;-1,2])",
+  "source": "verify: nicht kommutativ P·Q",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -2.0,
+      5.0
+     ],
+     [
+      -4.0,
+      11.0
+     ]
+    ],
+    "tol": "abs 1.1e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0,1;-1,2],[1,2;3,4])",
+  "source": "verify: nicht kommutativ Q·P",
+  "checks": [
+   {
+    "matrix": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      5.0,
+      6.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0.5,-1;2,1.25],[4,0,-0.2;1,8,2])",
+  "source": "verify: Rechenschema mit Dezimalzahlen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      -8.0,
+      -2.1
+     ],
+     [
+      9.25,
+      10.0,
+      2.1
+     ]
+    ],
+    "tol": "abs 1e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt(3,[1,-2;0,4])",
+  "source": "verify: k·A",
+  "checks": [
+   {
+    "matrix": [
+     [
+      3.0,
+      -6.0
+     ],
+     [
+      0.0,
+      12.0
+     ]
+    ],
+    "tol": "abs 1.2e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt(-0.5,[1,-2,0.5;3,0,4])",
+  "source": "verify: k·A dezimal",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -0.5,
+      1.0,
+      -0.25
+     ],
+     [
+      -1.5,
+      0.0,
+      -2.0
+     ]
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,-2;0,4],3)",
+  "source": "verify: A·k (Zahl rechts)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      3.0,
+      -6.0
+     ],
+     [
+      0.0,
+      12.0
+     ]
+    ],
+    "tol": "abs 1.2e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2,3;4,5,6],[7,8;9,10;11,12])",
+  "source": "verify: Produkt 2 × 3 · 3 × 2",
+  "checks": [
+   {
+    "matrix": [
+     [
+      58.0,
+      64.0
+     ],
+     [
+      139.0,
+      154.0
+     ]
+    ],
+    "tol": "abs 1.54e-07"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([7,8;9,10;11,12],[1,2,3;4,5,6])",
+  "source": "verify: Produkt 3 × 2 · 2 × 3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      39.0,
+      54.0,
+      69.0
+     ],
+     [
+      49.0,
+      68.0,
+      87.0
+     ],
+     [
+      59.0,
+      82.0,
+      105.0
+     ]
+    ],
+    "tol": "abs 1.05e-07"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2,3;4,5,6],[1,2,3;4,5,6])",
+  "source": "verify: nicht definiert",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2,3;4,5,6],{1,-1,2})",
+  "source": "verify: Matrix·Spaltenvektor",
+  "checks": [
+   {
+    "matrix": [
+     [
+      5.0
+     ],
+     [
+      11.0
+     ]
+    ],
+    "tol": "abs 1.1e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([0.5,2;-1.5,4],[0.5,2;-1.5,4])",
+  "source": "verify: A^2 dezimal",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -2.75,
+      9.0
+     ],
+     [
+      -6.75,
+      13.0
+     ]
+    ],
+    "tol": "abs 1.3e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([1,2,3;0,1,4;5,6,0],[1,0,0;0,1,0;0,0,1])",
+  "source": "verify: A·E = A",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ],
+     [
+      0.0,
+      1.0,
+      4.0
+     ],
+     [
+      5.0,
+      6.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt({1,2},[3,4])",
+  "source": "verify: Liste (Spalte) · Zeile = 2 × 2",
+  "checks": [
+   {
+    "matrix": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      6.0,
+      8.0
+     ]
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt({1,2},{3,4})",
+  "source": "verify: Fehler: zwei Spaltenvektoren",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt(2,3)",
+  "source": "verify: Fehler: zwei Zahlen",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-2,5,8,0;4,-6,3,8;9,-5,3,6],[-4,2,-3,-1;6,6,-3,4;1,-2,-7,-6;-1,-1,4,2])",
+  "source": "verify: zufällig 3×4 · 4×4",
+  "checks": [
+   {
+    "matrix": [
+     [
+      46.0,
+      10.0,
+      -65.0,
+      -26.0
+     ],
+     [
+      -57.0,
+      -42.0,
+      17.0,
+      -30.0
+     ],
+     [
+      -69.0,
+      -24.0,
+      -9.0,
+      -35.0
+     ]
+    ],
+    "tol": "abs 6.9e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1,5,-5,-1;5,-9,3,-3;5,0,-4,3;8,-6,-6,-7],[8,1,-4;8,8,-7;5,9,-2;-2,3,1])",
+  "source": "verify: zufällig 4×4 · 4×3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      9.0,
+      -9.0,
+      -22.0
+     ],
+     [
+      -11.0,
+      -49.0,
+      34.0
+     ],
+     [
+      14.0,
+      -22.0,
+      -9.0
+     ],
+     [
+      0.0,
+      -115.0,
+      15.0
+     ]
+    ],
+    "tol": "abs 1.15e-07"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([5,-4],[7,-3,4,1;-7,3,4,3])",
+  "source": "verify: zufällig 1×2 · 2×4",
+  "checks": [
+   {
+    "matrix": [
+     [
+      63.0,
+      -27.0,
+      4.0,
+      -7.0
+     ]
+    ],
+    "tol": "abs 6.3e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-1],[-5,-3,-7])",
+  "source": "verify: zufällig 1×1 · 1×3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      5.0,
+      3.0,
+      7.0
+     ]
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-0.41,-8.05,0.90;-0.01,-5.67,-8.50],[-6.84,-4.30;0.65,7.16;-2.58,-0.63])",
+  "source": "verify: zufällig dezimal 2×3 · 3×2",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -4.7501,
+      -56.442
+     ],
+     [
+      18.3129,
+      -35.1992
+     ]
+    ],
+    "tol": "abs 5.64e-08"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt([-54255,11656;-29586,-18083],[3292,33983;-44181,-98079])",
+  "source": "verify: zufällig große Einträge",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -693581196.0,
+      -2986956489.0
+     ],
+     [
+      701527911.0,
+      768141519.0
+     ]
+    ],
+    "tol": "abs 2.99"
+   }
+  ]
+ },
+ {
+  "fn": "matprodukt",
+  "call": "matprodukt(k,[1,2;3,4])",
+  "source": "verify: k·A mit symbolischem k",
+  "checks": [
+   {
+    "equals": "[k,2*k;3*k,4*k]",
+    "at": {
+     "k": 1.3
+    }
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([2,1;5,3])",
+  "source": "verify: Inverse",
+  "checks": [
+   {
+    "matrix": [
+     [
+      3.0,
+      -1.0
+     ],
+     [
+      -5.0,
+      2.0
+     ]
+    ],
+    "tol": "abs 5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([4,7;2,6])",
+  "source": "verify: Inverse",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.6,
+      -0.7
+     ],
+     [
+      -0.2,
+      0.4
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([1,2,3;0,1,4;5,6,0])",
+  "source": "verify: Inverse",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -24.0,
+      18.0,
+      5.0
+     ],
+     [
+      20.0,
+      -15.0,
+      -4.0
+     ],
+     [
+      -5.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 2.4e-08"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([2,0,1;1,3,2;1,1,2])",
+  "source": "verify: Inverse",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.6666666666666666,
+      0.16666666666666666,
+      -0.5
+     ],
+     [
+      0.0,
+      0.5,
+      -0.5
+     ],
+     [
+      -0.3333333333333333,
+      -0.3333333333333333,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([0.8,-0.3;-0.4,0.9])",
+  "source": "verify: Inverse (E-A)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.5,
+      0.5
+     ],
+     [
+      0.6666666666666666,
+      1.3333333333333333
+     ]
+    ],
+    "tol": "abs 1.5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([1,2;2,4])",
+  "source": "verify: Inverse singulär",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([1,2,3;4,5,6])",
+  "source": "verify: Inverse nicht quadratisch",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([4])",
+  "source": "verify: Inverse 1 × 1",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.25
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([0,1;1,0])",
+  "source": "verify: Inverse Vertauschungsmatrix",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([1000000,2;3,4])",
+  "source": "verify: Inverse große Einträge",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.00000150000225e-06,
+      -5.00000750001125e-07
+     ],
+     [
+      -7.500011250016875e-07,
+      0.2500003750005625
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([0.1,0.2;0.3,0.6])",
+  "source": "verify: Inverse singulär mit Dezimalzahlen",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([4,-1,4;5,0,-5;4,4,-1])",
+  "source": "verify: zufällig 3 × 3 ganzzahlig",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.11428571428571428,
+      0.08571428571428572,
+      0.02857142857142857
+     ],
+     [
+      -0.08571428571428572,
+      -0.11428571428571428,
+      0.22857142857142856
+     ],
+     [
+      0.11428571428571428,
+      -0.11428571428571428,
+      0.02857142857142857
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([-5,-1,5;1,1,5;1,-4,1])",
+  "source": "verify: zufällig 3 × 3 ganzzahlig",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -0.15671641791044777,
+      0.1417910447761194,
+      0.07462686567164178
+     ],
+     [
+      -0.029850746268656716,
+      0.07462686567164178,
+      -0.22388059701492538
+     ],
+     [
+      0.03731343283582089,
+      0.15671641791044777,
+      0.029850746268656716
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([0,0,4;3,1,-2;5,2,-5])",
+  "source": "verify: zufällig 3 × 3 ganzzahlig",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -0.25,
+      2.0,
+      -1.0
+     ],
+     [
+      1.25,
+      -5.0,
+      3.0
+     ],
+     [
+      0.25,
+      0.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse({1,2})",
+  "source": "verify: Fehler: Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse(7)",
+  "source": "verify: Fehler: Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "inverse",
+  "call": "inverse([a,b;c,d])",
+  "source": "verify: symbolische 2 × 2-Inverse (adj/det)",
+  "checks": [
+   {
+    "equals": "[d/(a*d-b*c),-b/(a*d-b*c);-c/(a*d-b*c),a/(a*d-b*c)]",
+    "at": {
+     "a": 2,
+     "b": 1,
+     "c": 5,
+     "d": 4
+    }
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([1,2,3;4,5,6])",
+  "source": "verify: Transponierte",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      4.0
+     ],
+     [
+      2.0,
+      5.0
+     ],
+     [
+      3.0,
+      6.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([1,2,3;0,1,4;5,6,0])",
+  "source": "verify: Transponierte",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      5.0
+     ],
+     [
+      2.0,
+      1.0,
+      6.0
+     ],
+     [
+      3.0,
+      4.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([2,4,5;1,3,0;0,2,6;3,4,4])",
+  "source": "verify: Transponierte B_FV^T",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      1.0,
+      0.0,
+      3.0
+     ],
+     [
+      4.0,
+      3.0,
+      2.0,
+      4.0
+     ],
+     [
+      5.0,
+      0.0,
+      6.0,
+      4.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([1,2,3])",
+  "source": "verify: Transponierte Zeile -> Spalte",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0
+     ],
+     [
+      2.0
+     ],
+     [
+      3.0
+     ]
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([1;2;3])",
+  "source": "verify: Transponierte Spalte -> Zeile",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ]
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([5])",
+  "source": "verify: Transponierte 1 × 1",
+  "checks": [
+   {
+    "matrix": [
+     [
+      5.0
+     ]
+    ],
+    "tol": "abs 5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([-0.5,1.25;3.75,-2])",
+  "source": "verify: Transponierte dezimal",
+  "checks": [
+   {
+    "matrix": [
+     [
+      -0.5,
+      3.75
+     ],
+     [
+      1.25,
+      -2.0
+     ]
+    ],
+    "tol": "abs 3.75e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert([914,557,-662,904;-929,404,-301,-778;-588,994,-635,268])",
+  "source": "verify: Transponierte zufällig 3 × 4",
+  "checks": [
+   {
+    "matrix": [
+     [
+      914.0,
+      -929.0,
+      -588.0
+     ],
+     [
+      557.0,
+      404.0,
+      994.0
+     ],
+     [
+      -662.0,
+      -301.0,
+      -635.0
+     ],
+     [
+      904.0,
+      -778.0,
+      268.0
+     ]
+    ],
+    "tol": "abs 9.94e-07"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert({1,2,3})",
+  "source": "verify: Liste (Spaltenvektor) -> Zeilenvektor",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ]
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "transponiert",
+  "call": "transponiert(5)",
+  "source": "verify: Fehler: Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([2,1;5,3])",
+  "source": "verify: det = 1",
+  "checks": [
+   {
+    "value": 1.0,
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([4,7;2,6])",
+  "source": "verify: det = 10",
+  "checks": [
+   {
+    "value": 10.0,
+    "tol": "abs 1e-08"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([1,2,3;0,1,4;5,6,0])",
+  "source": "verify: det = 1",
+  "checks": [
+   {
+    "value": 1.0,
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([2,0,1;1,3,2;1,1,2])",
+  "source": "verify: det = 6",
+  "checks": [
+   {
+    "value": 6.0,
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([0.8,-0.3;-0.4,0.9])",
+  "source": "verify: det = 0.6",
+  "checks": [
+   {
+    "value": 0.6,
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([1,2;2,4])",
+  "source": "verify: det = 0",
+  "checks": [
+   {
+    "value": 0.0,
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([0.9,-0.2,-0.1;-0.2,0.9,-0.2;-0.1,-0.3,0.9])",
+  "source": "verify: det(E-A) = 0.62",
+  "checks": [
+   {
+    "value": 0.62,
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([-7])",
+  "source": "verify: 1 × 1 negativ",
+  "checks": [
+   {
+    "value": -7.0,
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([6,15,-19,-14;15,13,-10,8;5,-7,-1,-4;-15,-15,19,-17])",
+  "source": "verify: zufällig 4 × 4",
+  "checks": [
+   {
+    "value": -50795.0,
+    "tol": "abs 5.08e-05"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([-48383,57593,-67956;-9930,25798,-12688;38231,-70365,-7424])",
+  "source": "verify: zufällig 3 × 3 groß",
+  "checks": [
+   {
+    "value": 39821092556640.0,
+    "tol": "abs 3.98e+04"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([1,2,3])",
+  "source": "verify: Fehler: nicht quadratisch",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante({1,2})",
+  "source": "verify: Fehler: Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "determinante",
+  "call": "determinante([a,b;c,d])",
+  "source": "verify: symbolisch a·d − b·c",
+  "checks": [
+   {
+    "equals": "a*d-b*c",
+    "at": {
+     "a": 1.5,
+     "b": 2,
+     "c": 3,
+     "d": 0.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(1)",
+  "source": "verify: Einheitsmatrix n = 1",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(2)",
+  "source": "verify: Einheitsmatrix n = 2",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(3)",
+  "source": "verify: Einheitsmatrix n = 3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(4)",
+  "source": "verify: Einheitsmatrix n = 4",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(6)",
+  "source": "verify: Einheitsmatrix n = 6",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(3.)",
+  "source": "verify: Einheitsmatrix n = 3.",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(0)",
+  "source": "verify: Fehler: n = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(-2)",
+  "source": "verify: Fehler: n = -2",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(2.5)",
+  "source": "verify: Fehler: n = 2.5",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "einheitsmatrix",
+  "call": "einheitsmatrix(x)",
+  "source": "verify: Fehler: n = x (Symbol)",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2,1;5,3],{5,13})",
+  "source": "verify: LGS",
+  "checks": [
+   {
+    "list": [
+     2.0,
+     1.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2,1,-1;-3,-1,2;-2,1,2],{8,-11,-3})",
+  "source": "verify: LGS",
+  "checks": [
+   {
+    "list": [
+     2.0,
+     3.0,
+     -1.0
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,1,1;2,-1,3;1,2,-1],{6,9,2})",
+  "source": "verify: LGS",
+  "checks": [
+   {
+    "list": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1.5,2;0.5,-1],{9.5,-0.5})",
+  "source": "verify: LGS dezimal",
+  "checks": [
+   {
+    "list": [
+     3.4,
+     2.2
+    ],
+    "tol": "abs 3.4e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,2,0,1;0,1,-1,2;3,0,1,0;1,1,1,1],{7,6,5,10})",
+  "source": "verify: LGS 4 × 4",
+  "checks": [
+   {
+    "list": [
+     0.3,
+     1.1,
+     4.1,
+     4.5
+    ],
+    "tol": "abs 4.5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,2;2,4],{3,6})",
+  "source": "verify: LGS unendlich viele",
+  "checks": [
+   {
+    "startswith": "unendlich viele Lösungen"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,2;2,4],{3,7})",
+  "source": "verify: LGS keine Lösung",
+  "checks": [
+   {
+    "startswith": "keine Lösung"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,0,2;2,1,0;0,-1,1],{8,1,4})",
+  "source": "verify: LGS Linearkombination: Koeffizienten (2/3, −1/3, 11/3)",
+  "checks": [
+   {
+    "list": [
+     0.6666666666666666,
+     -0.3333333333333333,
+     3.6666666666666665
+    ],
+    "tol": "abs 3.67e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([0.8,-0.3;-0.4,0.9],{60,120})",
+  "source": "verify: LGS (E−A)·x = n",
+  "checks": [
+   {
+    "list": [
+     150.0,
+     200.0
+    ],
+    "tol": "abs 2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([0,1;1,0],{3,4})",
+  "source": "verify: LGS Pivot 0 in der ersten Zeile",
+  "checks": [
+   {
+    "list": [
+     4.0,
+     3.0
+    ],
+    "tol": "abs 4e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,1;1,-1;2,0],{2,0,2})",
+  "source": "verify: LGS überbestimmt, lösbar",
+  "checks": [
+   {
+    "list": [
+     1.0,
+     1.0
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,1;1,-1;2,0],{2,0,3})",
+  "source": "verify: LGS überbestimmt, widersprüchlich",
+  "checks": [
+   {
+    "startswith": "keine Lösung"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,1,1;1,2,3],{6,14})",
+  "source": "verify: LGS unterbestimmt",
+  "checks": [
+   {
+    "startswith": "unendlich viele Lösungen"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([0,0;0,0],{0,0})",
+  "source": "verify: LGS Nullmatrix, b = 0",
+  "checks": [
+   {
+    "startswith": "unendlich viele Lösungen"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([0,0;0,0],{0,1})",
+  "source": "verify: LGS Nullmatrix, b ≠ 0",
+  "checks": [
+   {
+    "startswith": "keine Lösung"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2],{4})",
+  "source": "verify: LGS 1 × 1",
+  "checks": [
+   {
+    "list": [
+     2.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2,1;5,3],[5;13])",
+  "source": "verify: LGS b als Spaltenmatrix",
+  "checks": [
+   {
+    "list": [
+     2.0,
+     1.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2,1;5,3],[5,13])",
+  "source": "verify: LGS b als Zeilenmatrix",
+  "checks": [
+   {
+    "list": [
+     2.0,
+     1.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,2,3;2,4,6;1,1,1],{6,12,3})",
+  "source": "verify: LGS Rang 2, unendlich viele",
+  "checks": [
+   {
+    "startswith": "unendlich viele Lösungen"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,2,3;2,4,6;1,1,1],{6,13,3})",
+  "source": "verify: LGS Rang 2, keine Lösung",
+  "checks": [
+   {
+    "startswith": "keine Lösung"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1000000,1;1,1],{1000001,2})",
+  "source": "verify: LGS große Einträge",
+  "checks": [
+   {
+    "list": [
+     1.0,
+     1.0
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2,1;5,3],{5,13,1})",
+  "source": "verify: LGS Fehler: b zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([1,2;3,4],5)",
+  "source": "verify: LGS Fehler: b ist eine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs({1,2},{3,4})",
+  "source": "verify: Fehler: A ist eine Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([a,1;5,3],{5,13})",
+  "source": "verify: Fehler: Parameter in A",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([3,1,-1,-6;2,-6,0,4;1,1,0,-2;6,-1,2,2],{34,0,12,40})",
+  "source": "verify: zufällig 4 × 4, Lösung mit Brüchen",
+  "checks": [
+   {
+    "list": [
+     8.0,
+     2.0,
+     -2.0,
+     -1.0
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([4,-3,5,-2;5,-3,-1,-1;1,-5,3,-3;-3,-2,1,4],{-23,2,3,35/2})",
+  "source": "verify: zufällig 4 × 4, Lösung mit Brüchen",
+  "checks": [
+   {
+    "list": [
+     -3.0,
+     -4.5,
+     -4.5,
+     1.0
+    ],
+    "tol": "abs 4.5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([4,2,1;-3,6,-6;1,4,-1],{29,36,33})",
+  "source": "verify: zufällig 3 × 3, Lösung mit Brüchen",
+  "checks": [
+   {
+    "list": [
+     4.0,
+     7.0,
+     -1.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([2,1,-3;5,-3,3;-2,0,-6],{-26,25,-40})",
+  "source": "verify: zufällig 3 × 3, Lösung mit Brüchen",
+  "checks": [
+   {
+    "list": [
+     -1.0,
+     -3.0,
+     7.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgs",
+  "call": "lgs([-1.8,-6.0,-8.3;1.0,3.1,-5.2;4.3,-4.3,-3.9],{7.3,-1.6,-7.0})",
+  "source": "verify: zufällig 3 × 3 dezimal",
+  "checks": [
+   {
+    "list": [
+     -2.0985932265535148,
+     -0.2490575025305626,
+     -0.24435990084581902
+    ],
+    "tol": "abs 2.1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},{2,1})",
+  "source": "verify: Probe richtige Lösung",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},{1,3})",
+  "source": "verify: Probe falsche Lösung",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1,-1;-3,-1,2;-2,1,2],{8,-11,-3},{2,3,-1})",
+  "source": "verify: Probe richtig",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1,-1;-3,-1,2;-2,1,2],{8,-11,-3},{2,3,1})",
+  "source": "verify: Probe falsch",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1.5,2;0.5,-1],{9.5,-0.5},{3.4,2.2})",
+  "source": "verify: Probe dezimal richtig",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2,0,1;0,1,-1,2;3,0,1,0;1,1,1,1],{7,6,5,10},{0.3,1.1,4.1,4.5})",
+  "source": "verify: Probe richtig",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,0,2;2,1,0;0,-1,1],{8,1,4},{2/3,-1/3,11/3})",
+  "source": "verify: Probe Linearkombination exakt",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,0,2;2,1,0;0,-1,1],{8,1,4},{0.667,-0.333,3.667})",
+  "source": "verify: Probe Linearkombination richtig gerundet",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,0,2;2,1,0;0,-1,1],{8,1,4},{0.67,-0.33,3.6})",
+  "source": "verify: Probe Linearkombination: 3.6 ist falsch gerundet (3.67)",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([3,0;0,3],{1,2},{0.33,0.67})",
+  "source": "verify: Probe Brüche richtig gerundet",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([3,0;0,3],{1,2},{0.35,0.67})",
+  "source": "verify: Probe 0.35 ist keine Rundung von 1/3",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,6},{1,1})",
+  "source": "verify: Probe eine von unendlich vielen",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,6},{1,2})",
+  "source": "verify: Probe keine Lösung des LGS",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,7},{1,1})",
+  "source": "verify: Probe LGS ohne Lösung",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,6},{0.34,1.33})",
+  "source": "verify: Probe unendlich viele: gerundetes Element (t = 1.33)",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},{2,1.5})",
+  "source": "verify: Probe deutlich falsch (Dezimalzahl)",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},[2;1])",
+  "source": "verify: Probe x als Spaltenmatrix",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},{2,1,0})",
+  "source": "verify: Probe Fehler: x zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13,0},{2,1})",
+  "source": "verify: Probe Fehler: b zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},2)",
+  "source": "verify: Probe Fehler: x ist eine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,1;5,3],{5,13},{1.9,1})",
+  "source": "verify: Probe 1.9 ist keine Rundung der exakten Lösung 2 (istlsg sagt hier ebenfalls FALSCH)",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,1;1,-1],{2,0},{1.1,0.9})",
+  "source": "verify: Probe 1.1/0.9 statt der exakten Lösung 1/1 (Probe: 1.1−0.9 = 0.2 ≠ 0)",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,6},{0.6,1.3})",
+  "source": "verify: Probe unendlich viele: (0.6, 1.3) ist kein gerundetes Element (x1 = 3−2·x2 ∈ (0.3, 0.5])",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,6},{3-2*t,t})",
+  "source": "verify: allgemeine Lösung mit Parameter t",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([1,2;2,4],{3,6},{3-t,t})",
+  "source": "verify: falsche allgemeine Lösung",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([4,-5,0;0,-6,-6;-6,5,1],{554/9,50,-197/3},{2.889,-10.000,1.667})",
+  "source": "verify: zufällig: richtig auf 3 Stellen gerundet",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([4,-5,0;0,-6,-6;-6,5,1],{554/9,50,-197/3},{2.893,-10.000,1.667})",
+  "source": "verify: zufällig: x1 um 4 Einheiten der 3. Stelle falsch",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,6,4;-2,3,-5;0,-3,-4],{-64/21,-97/21,-14/3},{-2.857,-0.667,1.667})",
+  "source": "verify: zufällig: richtig auf 3 Stellen gerundet",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([2,6,4;-2,3,-5;0,-3,-4],{-64/21,-97/21,-14/3},{-2.853,-0.667,1.667})",
+  "source": "verify: zufällig: x1 um 4 Einheiten der 3. Stelle falsch",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([5,0,6;6,2,-6;4,-1,5],{-106/3,-52,-32},{-8.667,4.000,1.333})",
+  "source": "verify: zufällig: richtig auf 3 Stellen gerundet",
+  "checks": [
+   {
+    "startswith": "RICHTIG"
+   }
+  ]
+ },
+ {
+  "fn": "lgsprobe",
+  "call": "lgsprobe([5,0,6;6,2,-6;4,-1,5],{-106/3,-52,-32},{-8.663,4.000,1.333})",
+  "source": "verify: zufällig: x1 um 4 Einheiten der 3. Stelle falsch",
+  "checks": [
+   {
+    "startswith": "FALSCH"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.2,0.3;0.4,0.1],{60,120})",
+  "source": "verify: x = (E−A)^-1·n",
+  "checks": [
+   {
+    "list": [
+     150.0,
+     200.0
+    ],
+    "tol": "abs 2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.1,0.2,0.1;0.2,0.1,0.2;0.1,0.3,0.1],{35,130,65})",
+  "source": "verify: 3 Sektoren, x = (E−A)^-1·n",
+  "checks": [
+   {
+    "list": [
+     100.0,
+     200.0,
+     150.0
+    ],
+    "tol": "abs 2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.1,0.2,0.1;0.2,0.1,0.2;0.1,0.3,0.1],{50,100,80})",
+  "source": "verify: nicht ganzzahlig",
+  "checks": [
+   {
+    "list": [
+     111.12903225806451,
+     170.96774193548387,
+     158.2258064516129
+    ],
+    "tol": "abs 1.71e-07"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([1/5,3/10;2/5,1/10],{60,120})",
+  "source": "verify: exakte Brüche",
+  "checks": [
+   {
+    "list": [
+     150.0,
+     200.0
+    ],
+    "tol": "abs 2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0,0;0,0],{7,-3})",
+  "source": "verify: A = 0: x = n",
+  "checks": [
+   {
+    "list": [
+     7.0,
+     -3.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.2,0.3;0.4,0.1],[60;120])",
+  "source": "verify: n als Spaltenmatrix",
+  "checks": [
+   {
+    "list": [
+     150.0,
+     200.0
+    ],
+    "tol": "abs 2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.5,0.5;0.5,0.5],{1,1})",
+  "source": "verify: Fehler: det(E−A) = 0",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.2,0.3,0.1;0.4,0.1,0.2],{1,2})",
+  "source": "verify: Fehler: nicht quadratisch",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.2,0.3;0.4,0.1],{60,120,1})",
+  "source": "verify: Fehler: n zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.2,0.3;0.4,0.1],60)",
+  "source": "verify: Fehler: n ist eine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.1812,0.0180,0.1867;0.1030,0.0372,0.0959;0.2241,0.2134,0.1887],{318,31,493})",
+  "source": "verify: zufällig 3 Sektoren",
+  "checks": [
+   {
+    "list": [
+     577.6571781933102,
+     175.0003619832858,
+     813.2602623941254
+    ],
+    "tol": "abs 8.13e-07"
+   }
+  ]
+ },
+ {
+  "fn": "produktion",
+  "call": "produktion([0.1964,0.1124,0.1074;0.0985,0.2918,0.2437;0.0449,0.2088,0.2881],{17,41,190})",
+  "source": "verify: zufällig 3 Sektoren",
+  "checks": [
+   {
+    "list": [
+     90.30015979336916,
+     182.69163807974633,
+     326.1700958080816
+    ],
+    "tol": "abs 3.26e-07"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.2,0.3;0.4,0.1],{150,200})",
+  "source": "verify: n = (E−A)·x",
+  "checks": [
+   {
+    "list": [
+     60.0,
+     120.0
+    ],
+    "tol": "abs 1.2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.1,0.2,0.1;0.2,0.1,0.2;0.1,0.3,0.1],{100,200,150})",
+  "source": "verify: 3 Sektoren, n = (E−A)·x",
+  "checks": [
+   {
+    "list": [
+     35.0,
+     130.0,
+     65.0
+    ],
+    "tol": "abs 1.3e-07"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.1,0.2,0.1;0.2,0.1,0.2;0.1,0.3,0.1],{111.129,170.968,158.226})",
+  "source": "verify: rückwärts (gerundetes x)",
+  "checks": [
+   {
+    "list": [
+     49.9999,
+     100.0002,
+     80.0001
+    ],
+    "tol": "abs 1e-07"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([1/5,3/10;2/5,1/10],{150,200})",
+  "source": "verify: exakte Brüche",
+  "checks": [
+   {
+    "list": [
+     60.0,
+     120.0
+    ],
+    "tol": "abs 1.2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0,0;0,0],{7,-3})",
+  "source": "verify: A = 0: n = x",
+  "checks": [
+   {
+    "list": [
+     7.0,
+     -3.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.9,0.5;0.6,0.8],{100,100})",
+  "source": "verify: Eigenverbrauch > Produktion: n negativ",
+  "checks": [
+   {
+    "list": [
+     -40.0,
+     -40.0
+    ],
+    "tol": "abs 4e-08"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.2,0.3;0.4,0.1],{150})",
+  "source": "verify: Fehler: x zu kurz",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([1,2,3],{1,2,3})",
+  "source": "verify: Fehler: nicht quadratisch",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage({1,2},{1,2})",
+  "source": "verify: Fehler: A ist eine Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.13,0.28,0.27;0.21,0.27,0.01;0.12,0.08,0.08],{52021,87137,67823})",
+  "source": "verify: zufällig 3 Sektoren (große Produktion)",
+  "checks": [
+   {
+    "list": [
+     2547.7,
+     52007.37,
+     49183.68
+    ],
+    "tol": "abs 5.2e-05"
+   }
+  ]
+ },
+ {
+  "fn": "nachfrage",
+  "call": "nachfrage([0.29,0.19,0.26;0.28,0.07,0.02;0.08,0.24,0.24],{51915,42213,45309})",
+  "source": "verify: zufällig 3 Sektoren (große Produktion)",
+  "checks": [
+   {
+    "list": [
+     17058.84,
+     23815.71,
+     20150.52
+    ],
+    "tol": "abs 2.38e-05"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{1,0})",
+  "source": "verify: f(e1)",
+  "checks": [
+   {
+    "list": [
+     2.0,
+     -2.0,
+     -1.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{0,1})",
+  "source": "verify: f(e2)",
+  "checks": [
+   {
+    "list": [
+     1.0,
+     3.0,
+     0.0
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{1,1})",
+  "source": "verify: f(a)",
+  "checks": [
+   {
+    "list": [
+     3.0,
+     1.0,
+     -1.0
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{2,-1})",
+  "source": "verify: f(b)",
+  "checks": [
+   {
+    "list": [
+     3.0,
+     -7.0,
+     -2.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{5,-2})",
+  "source": "verify: f(c)",
+  "checks": [
+   {
+    "list": [
+     8.0,
+     -16.0,
+     -5.0
+    ],
+    "tol": "abs 1.6e-08"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{-0.3,-1.5})",
+  "source": "verify: f(d) dezimal",
+  "checks": [
+   {
+    "list": [
+     -2.1,
+     -3.9,
+     0.3
+    ],
+    "tol": "abs 3.9e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,-1,3;0,1,-2],{1,3,-2})",
+  "source": "verify: g(1,3,−2)",
+  "checks": [
+   {
+    "list": [
+     -7.0,
+     7.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,-1,3;0,1,-2],{-1/2,1,0})",
+  "source": "verify: g(−1/2,1,0)",
+  "checks": [
+   {
+    "list": [
+     -2.0,
+     1.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,-1,3;0,1,-2],{-0.5,1,0})",
+  "source": "verify: g(−0.5,1,0) dezimal",
+  "checks": [
+   {
+    "list": [
+     -2.0,
+     1.0
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,-1,3;0,1,-2],{-2,-5,1})",
+  "source": "verify: g(−2,−5,1)",
+  "checks": [
+   {
+    "list": [
+     4.0,
+     -7.0
+    ],
+    "tol": "abs 7e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,-1,3;0,1,-2],{x,y,z})",
+  "source": "verify: g komponentenweise",
+  "checks": [
+   {
+    "equals": "{2*x - y + 3*z,y - 2*z}",
+    "at": {
+     "x": 1.3,
+     "y": -0.7,
+     "z": 2.1
+    }
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([1,-2,0.5;0,3,4;-1.5,2,1],{2,-1,4})",
+  "source": "verify: Formeltest A·v",
+  "checks": [
+   {
+    "list": [
+     6.0,
+     13.0,
+     -1.0
+    ],
+    "tol": "abs 1.3e-08"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([3,0,-1,2;1,5,2,-4],{1,2,3,4})",
+  "source": "verify: Formeltest 2 × 4",
+  "checks": [
+   {
+    "list": [
+     8.0,
+     1.0
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([1,2,0;0,-1,4],{3,-2,0.5})",
+  "source": "verify: f(v) aus f(e1),f(e2),f(e3)",
+  "checks": [
+   {
+    "list": [
+     -1.0,
+     4.0
+    ],
+    "tol": "abs 4e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([1,0,2;2,1,0;0,-1,1],{2,-1,3})",
+  "source": "verify: Linearkombination 2·b1−b2+3·b3",
+  "checks": [
+   {
+    "list": [
+     8.0,
+     3.0,
+     4.0
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([0.5,2;-3,1.5;4,0;1,-2],{1.5,-1.25})",
+  "source": "verify: Linearkombination dezimal",
+  "checks": [
+   {
+    "list": [
+     -1.75,
+     -6.375,
+     6.0,
+     4.0
+    ],
+    "tol": "abs 6.38e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([1,2,5,10,20,50,100,200],{2,0,1,3,2,0,1,1})",
+  "source": "verify: Münzvektor: Wert 377 Cent",
+  "checks": [
+   {
+    "list": [
+     377.0
+    ],
+    "tol": "abs 3.77e-07"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],[5;-2])",
+  "source": "verify: v als Spaltenmatrix",
+  "checks": [
+   {
+    "list": [
+     8.0,
+     -16.0,
+     -5.0
+    ],
+    "tol": "abs 1.6e-08"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],{1,2,3})",
+  "source": "verify: Fehler: v hat 3 statt 2 Komponenten",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung({1,2},{1,2})",
+  "source": "verify: Fehler: M ist eine Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbildung",
+  "call": "abbildung([2,1;-2,3;-1,0],5)",
+  "source": "verify: Fehler: v ist eine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([2,4,5;1,3,0;0,2,6;3,4,4],{1500,1200,500})",
+  "source": "verify: Futterbedarf",
+  "checks": [
+   {
+    "list": [
+     10300.0,
+     5100.0,
+     5400.0,
+     11300.0
+    ],
+    "tol": "abs 1.13e-05"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([34,78,98],{1500,1200,500})",
+  "source": "verify: Futterkosten 193600",
+  "checks": [
+   {
+    "list": [
+     193600.0
+    ],
+    "tol": "abs 0.000194"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([12,4,5,2],{10300,5100,5400,11300})",
+  "source": "verify: Probe B_GF·f = 193600",
+  "checks": [
+   {
+    "list": [
+     193600.0
+    ],
+    "tol": "abs 0.000194"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([2,1;1,1;3,4],{50,30})",
+  "source": "verify: z = M_ZP·p",
+  "checks": [
+   {
+    "list": [
+     130.0,
+     80.0,
+     270.0
+    ],
+    "tol": "abs 2.7e-07"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([1,0,0;0,1,2;0,5,1;1,1,1],{130,80,270})",
+  "source": "verify: r = M_RZ·z",
+  "checks": [
+   {
+    "list": [
+     130.0,
+     620.0,
+     670.0,
+     480.0
+    ],
+    "tol": "abs 6.7e-07"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([2,0,1;1,3,0],{10,20,5})",
+  "source": "verify: Formeltest z",
+  "checks": [
+   {
+    "list": [
+     25.0,
+     70.0
+    ],
+    "tol": "abs 7e-08"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([2,1;1,1;3,4],{2.5,0.5})",
+  "source": "verify: dezimale Stückzahlen",
+  "checks": [
+   {
+    "list": [
+     5.5,
+     3.0,
+     9.5
+    ],
+    "tol": "abs 9.5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([2,1;1,1;3,4],{50})",
+  "source": "verify: Fehler: p zu kurz",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf(3,{50,30})",
+  "source": "verify: Fehler: M ist eine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "bedarf",
+  "call": "bedarf([15,15,9;12,16,16;1,13,6;17,6,9],{4394,1078,957})",
+  "source": "verify: zufällig",
+  "checks": [
+   {
+    "list": [
+     90693.0,
+     85288.0,
+     24150.0,
+     89779.0
+    ],
+    "tol": "abs 9.07e-05"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([1,0,0;0,1,2;0,5,1;1,1,1],[2,1;1,1;3,4])",
+  "source": "verify: M_RP = M_RZ·M_ZP",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      7.0,
+      9.0
+     ],
+     [
+      8.0,
+      9.0
+     ],
+     [
+      6.0,
+      6.0
+     ]
+    ],
+    "tol": "abs 9e-09"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([1,2;0,4;3,1],[2,0,1;1,3,0])",
+  "source": "verify: Formeltest M_RP",
+  "checks": [
+   {
+    "matrix": [
+     [
+      4.0,
+      6.0,
+      1.0
+     ],
+     [
+      4.0,
+      12.0,
+      0.0
+     ],
+     [
+      7.0,
+      3.0,
+      3.0
+     ]
+    ],
+    "tol": "abs 1.2e-08"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([12,4,5,2],[2,4,5;1,3,0;0,2,6;3,4,4])",
+  "source": "verify: B_GV = B_GF·B_FV",
+  "checks": [
+   {
+    "matrix": [
+     [
+      34.0,
+      78.0,
+      98.0
+     ]
+    ],
+    "tol": "abs 9.8e-08"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([0.5,1.5;2,0.25],[4,0,2;1,0.5,3])",
+  "source": "verify: dezimal",
+  "checks": [
+   {
+    "matrix": [
+     [
+      3.5,
+      0.75,
+      5.5
+     ],
+     [
+      8.25,
+      0.125,
+      4.75
+     ]
+    ],
+    "tol": "abs 8.25e-09"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([2,1;1,1;3,4],[1,0,0;0,1,2;0,5,1;1,1,1])",
+  "source": "verify: Fehler: falsche Reihenfolge M_ZP·M_RZ (3×2 · 4×3)",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([1,2],[1,2])",
+  "source": "verify: Fehler: 1×2 · 1×2",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf({1,2},[2,1;1,1;3,4])",
+  "source": "verify: Fehler: M_RZ ist eine Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "gesamtbedarf",
+  "call": "gesamtbedarf([0,1,9,5;0,2,1,4;4,5,6,3],[0,4;8,9;0,1;5,1])",
+  "source": "verify: zufällig 3×4 · 4×2",
+  "checks": [
+   {
+    "matrix": [
+     [
+      33.0,
+      23.0
+     ],
+     [
+      36.0,
+      23.0
+     ],
+     [
+      55.0,
+      70.0
+     ]
+    ],
+    "tol": "abs 7e-08"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([1,0,0;0,1,2;0,5,1;1,1,1],[2,1;1,1;3,4],{50,30})",
+  "source": "verify: r = M_RZ·M_ZP·p",
+  "checks": [
+   {
+    "list": [
+     130.0,
+     620.0,
+     670.0,
+     480.0
+    ],
+    "tol": "abs 6.7e-07"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([1,2;0,4;3,1],[2,0,1;1,3,0],{10,20,5})",
+  "source": "verify: Formeltest r = (165, 280, 145)",
+  "checks": [
+   {
+    "list": [
+     165.0,
+     280.0,
+     145.0
+    ],
+    "tol": "abs 2.8e-07"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([12,4,5,2],[2,4,5;1,3,0;0,2,6;3,4,4],{1500,1200,500})",
+  "source": "verify: Kostenkette 193600",
+  "checks": [
+   {
+    "list": [
+     193600.0
+    ],
+    "tol": "abs 0.000194"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([1,0,0;0,1,2;0,5,1;1,1,1],[2,1;1,1;3,4],[50,30])",
+  "source": "verify: p als Zeilenmatrix",
+  "checks": [
+   {
+    "list": [
+     130.0,
+     620.0,
+     670.0,
+     480.0
+    ],
+    "tol": "abs 6.7e-07"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([1,0,0;0,1,2;0,5,1;1,1,1],[2,1;1,1;3,4],{12.5,0.5})",
+  "source": "verify: dezimale Stückzahlen",
+  "checks": [
+   {
+    "list": [
+     25.5,
+     92.0,
+     104.5,
+     78.0
+    ],
+    "tol": "abs 1.05e-07"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([1,0,0;0,1,2;0,5,1;1,1,1],[2,1;1,1;3,4],{50,30,1})",
+  "source": "verify: Fehler: p zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([2,1;1,1;3,4],[1,0,0;0,1,2;0,5,1;1,1,1],{50,30})",
+  "source": "verify: Fehler: Reihenfolge vertauscht",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "rohstoffe",
+  "call": "rohstoffe([8,6,8;2,0,9],[9,7,9;5,9,9;1,7,0],{11,98,53})",
+  "source": "verify: zufällig",
+  "checks": [
+   {
+    "list": [
+     24156.0,
+     8797.0
+    ],
+    "tol": "abs 2.42e-05"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({0,2,1.5},{0.8,0.3})",
+  "source": "verify: Leslie-Matrix",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      2.0,
+      1.5
+     ],
+     [
+      0.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.3,
+      0.0
+     ]
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({6,0.025},{4})",
+  "source": "verify: L (b1 = 4 Samen)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      6.0,
+      0.025
+     ],
+     [
+      4.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({6,0.025},4)",
+  "source": "verify: L, b als Zahl",
+  "checks": [
+   {
+    "matrix": [
+     [
+      6.0,
+      0.025
+     ],
+     [
+      4.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({100*0.1*0.6,0.1*0.25},{100*0.1*0.4})",
+  "source": "verify: aus den Prozentangaben (f2 = 2.5 %, nicht 0.25 %)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      6.0,
+      0.025
+     ],
+     [
+      4.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 6e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({0,1.5,1,0.5},{0.5,0.8,0.25})",
+  "source": "verify: Formeltest 4 Klassen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.25,
+      0.0
+     ]
+    ],
+    "tol": "abs 1.5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie([0,2,1.5],[0.8,0.3])",
+  "source": "verify: f und b als Zeilenmatrizen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      2.0,
+      1.5
+     ],
+     [
+      0.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.3,
+      0.0
+     ]
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({1,4,0,2,1},{0.31,0.08,0.34,0.23})",
+  "source": "verify: zufällig 5 Klassen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      4.0,
+      0.0,
+      2.0,
+      1.0
+     ],
+     [
+      0.31,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.08,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.34,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.23,
+      0.0
+     ]
+    ],
+    "tol": "abs 4e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({0,0},{0})",
+  "source": "verify: Nullraten",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({1,2,3},{0.5})",
+  "source": "verify: Fehler: b zu kurz",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({1,2},{0.5,0.4})",
+  "source": "verify: Fehler: b zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({1},{0.5})",
+  "source": "verify: Fehler: nur 1 Klasse",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({1,-2},{0.5})",
+  "source": "verify: Fehler: negative Fruchtbarkeit",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie({1,2},{-0.5})",
+  "source": "verify: Fehler: negative Übertrittsrate",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "leslie",
+  "call": "leslie(5,{1})",
+  "source": "verify: Fehler: f ist eine Zahl",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1;1,1],{0,1},5)",
+  "source": "verify: v5 = (5, 8)",
+  "checks": [
+   {
+    "list": [
+     5.0,
+     8.0
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1;1,1],{1,0},5)",
+  "source": "verify: Startvektor (1;0): (3, 5)",
+  "checks": [
+   {
+    "list": [
+     3.0,
+     5.0
+    ],
+    "tol": "abs 5e-09"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1;1,1],{0,1},10)",
+  "source": "verify: Formeltest v10 = (55, 89)",
+  "checks": [
+   {
+    "list": [
+     55.0,
+     89.0
+    ],
+    "tol": "abs 8.9e-08"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1;1,1],{1,0},12)",
+  "source": "verify: Formeltest M^12·(1,0)",
+  "checks": [
+   {
+    "list": [
+     89.0,
+     144.0
+    ],
+    "tol": "abs 1.44e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1;1,1],{21,34},1)",
+  "source": "verify: ein Schritt (21,34) -> (34,55)",
+  "checks": [
+   {
+    "list": [
+     34.0,
+     55.0
+    ],
+    "tol": "abs 5.5e-08"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1;1,1],{0,1},30)",
+  "source": "verify: Fibonacci k = 30 (große Werte)",
+  "checks": [
+   {
+    "list": [
+     832040.0,
+     1346269.0
+    ],
+    "tol": "abs 0.00135"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],{1,0},3)",
+  "source": "verify: p3 = (217.2, 144.4)",
+  "checks": [
+   {
+    "list": [
+     217.2,
+     144.4
+    ],
+    "tol": "abs 2.17e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.0025;4,0],{1,0},3)",
+  "source": "verify: f2 = 0,25 % statt 2,5 %: (216.12, 144.04)",
+  "checks": [
+   {
+    "list": [
+     216.12,
+     144.04
+    ],
+    "tol": "abs 2.16e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,2,1.5;0.8,0,0;0,0.3,0],{10,0,0},1)",
+  "source": "verify: p1",
+  "checks": [
+   {
+    "list": [
+     0.0,
+     8.0,
+     0.0
+    ],
+    "tol": "abs 8e-09"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,2,1.5;0.8,0,0;0,0.3,0],{10,0,0},2)",
+  "source": "verify: p2",
+  "checks": [
+   {
+    "list": [
+     16.0,
+     0.0,
+     2.4
+    ],
+    "tol": "abs 1.6e-08"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,2,1.5;0.8,0,0;0,0.3,0],{10,0,0},3)",
+  "source": "verify: p3",
+  "checks": [
+   {
+    "list": [
+     3.6,
+     12.8,
+     0.0
+    ],
+    "tol": "abs 1.28e-08"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,2,1.5;0.8,0,0;0,0.3,0],{10,0,0},4)",
+  "source": "verify: p4",
+  "checks": [
+   {
+    "list": [
+     25.6,
+     2.88,
+     3.84
+    ],
+    "tol": "abs 2.56e-08"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1.5,1,0.5;0.5,0,0,0;0,0.8,0,0;0,0,0.25,0],{100,50,20,10},1)",
+  "source": "verify: Formeltest p1",
+  "checks": [
+   {
+    "list": [
+     100.0,
+     50.0,
+     40.0,
+     5.0
+    ],
+    "tol": "abs 1e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([0,1.5,1,0.5;0.5,0,0,0;0,0.8,0,0;0,0,0.25,0],{100,50,20,10},3)",
+  "source": "verify: Formeltest p3",
+  "checks": [
+   {
+    "list": [
+     120.0,
+     58.75,
+     40.0,
+     10.0
+    ],
+    "tol": "abs 1.2e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],{1,0},0)",
+  "source": "verify: k = 0: p0",
+  "checks": [
+   {
+    "list": [
+     1.0,
+     0.0
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],[1;0],3)",
+  "source": "verify: p0 als Spaltenmatrix",
+  "checks": [
+   {
+    "list": [
+     217.2,
+     144.4
+    ],
+    "tol": "abs 2.17e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],{1,0},3.)",
+  "source": "verify: k als Dezimalzahl 3.",
+  "checks": [
+   {
+    "list": [
+     217.2,
+     144.4
+    ],
+    "tol": "abs 2.17e-07"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],{1,0},-1)",
+  "source": "verify: Fehler: k negativ",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],{1,0},2.5)",
+  "source": "verify: Fehler: k nicht ganz",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025,1;4,0,0],{1,0},3)",
+  "source": "verify: Fehler: L nicht quadratisch",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "population",
+  "call": "population([6,0.025;4,0],{1,0,0},3)",
+  "source": "verify: Fehler: p0 zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0,1;1,1],{0,1},5)",
+  "source": "verify: Monate 0 bis 5",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     [
+      2.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     [
+      3.0,
+      2.0,
+      3.0,
+      5.0
+     ],
+     [
+      4.0,
+      3.0,
+      5.0,
+      8.0
+     ],
+     [
+      5.0,
+      5.0,
+      8.0,
+      13.0
+     ]
+    ],
+    "tol": "abs 1.3e-08"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([6,0.025;4,0],{1,0},3)",
+  "source": "verify: Jahre 0 bis 3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      6.0,
+      4.0,
+      10.0
+     ],
+     [
+      2.0,
+      36.1,
+      24.0,
+      60.1
+     ],
+     [
+      3.0,
+      217.2,
+      144.4,
+      361.6
+     ]
+    ],
+    "tol": "abs 3.62e-07"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0,2,1.5;0.8,0,0;0,0.3,0],{10,0,0},4)",
+  "source": "verify: Perioden 0 bis 4",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      10.0
+     ],
+     [
+      1.0,
+      0.0,
+      8.0,
+      0.0,
+      8.0
+     ],
+     [
+      2.0,
+      16.0,
+      0.0,
+      2.4,
+      18.4
+     ],
+     [
+      3.0,
+      3.6,
+      12.8,
+      0.0,
+      16.4
+     ],
+     [
+      4.0,
+      25.6,
+      2.88,
+      3.84,
+      32.32
+     ]
+    ],
+    "tol": "abs 3.23e-08"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0,1.5,1,0.5;0.5,0,0,0;0,0.8,0,0;0,0,0.25,0],{100,50,20,10},3)",
+  "source": "verify: Formeltest 0 bis 3",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      100.0,
+      50.0,
+      20.0,
+      10.0,
+      180.0
+     ],
+     [
+      1.0,
+      100.0,
+      50.0,
+      40.0,
+      5.0,
+      195.0
+     ],
+     [
+      2.0,
+      117.5,
+      50.0,
+      40.0,
+      10.0,
+      217.5
+     ],
+     [
+      3.0,
+      120.0,
+      58.75,
+      40.0,
+      10.0,
+      228.75
+     ]
+    ],
+    "tol": "abs 2.29e-07"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0,1;1,1],{0,1},0)",
+  "source": "verify: k = 0: nur p0",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0.5,2;0.25,0.75],{40,60},6)",
+  "source": "verify: dezimal 2 Klassen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      40.0,
+      60.0,
+      100.0
+     ],
+     [
+      1.0,
+      140.0,
+      55.0,
+      195.0
+     ],
+     [
+      2.0,
+      180.0,
+      76.25,
+      256.25
+     ],
+     [
+      3.0,
+      242.5,
+      102.1875,
+      344.6875
+     ],
+     [
+      4.0,
+      325.625,
+      137.265625,
+      462.890625
+     ],
+     [
+      5.0,
+      437.34375,
+      184.35546875,
+      621.69921875
+     ],
+     [
+      6.0,
+      587.3828125,
+      247.6025390625,
+      834.9853515625
+     ]
+    ],
+    "tol": "abs 8.35e-07"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0,1;1,1],{0,1},-2)",
+  "source": "verify: Fehler: k negativ",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen([0,1;1,1],{0,1,1},5)",
+  "source": "verify: Fehler: p0 zu lang",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "populationen",
+  "call": "populationen({0,1},{0,1},5)",
+  "source": "verify: Fehler: L ist eine Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({2*x+y,-2*x+3*y,-x},{x,y})",
+  "source": "verify: Funktionsmatrix M_f",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      -2.0,
+      3.0
+     ],
+     [
+      -1.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({2*x-y+3*z,y-2*z},{x,y,z})",
+  "source": "verify: rückwärts: M_g",
+  "checks": [
+   {
+    "matrix": [
+     [
+      2.0,
+      -1.0,
+      3.0
+     ],
+     [
+      0.0,
+      1.0,
+      -2.0
+     ]
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({a,j+a},{j,a})",
+  "source": "verify: Fibonacci-Matrix aus j_(k+1) = a_k, a_(k+1) = j_k + a_k",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({2*x2+1.5*x3,0.8*x1,0.3*x2},{x1,x2,x3})",
+  "source": "verify: Klassengleichungen -> Leslie-Matrix",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.0,
+      2.0,
+      1.5
+     ],
+     [
+      0.8,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.3,
+      0.0
+     ]
+    ],
+    "tol": "abs 2e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({x/2-y/3,0.25*y},{x,y})",
+  "source": "verify: Brüche und Dezimalzahlen",
+  "checks": [
+   {
+    "matrix": [
+     [
+      0.5,
+      -0.3333333333333333
+     ],
+     [
+      0.0,
+      0.25
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({2*x+y,-2*x+3*y,-x},{y,x})",
+  "source": "verify: Variablen in anderer Reihenfolge (Spalten vertauscht)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      2.0
+     ],
+     [
+      3.0,
+      -2.0
+     ],
+     [
+      0.0,
+      -1.0
+     ]
+    ],
+    "tol": "abs 3e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({x+y},{x,y,z})",
+  "source": "verify: Variable z kommt nicht vor (Spalte 0)",
+  "checks": [
+   {
+    "matrix": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "tol": "abs 1e-09"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({k*x+y},{x,y})",
+  "source": "verify: symbolischer Koeffizient k",
+  "checks": [
+   {
+    "equals": "[k,1]",
+    "at": {
+     "k": 1.7
+    }
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({x^2,y},{x,y})",
+  "source": "verify: Fehler: x^2 nicht linear",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({x*y,y},{x,y})",
+  "source": "verify: Fehler: x·y nicht linear",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({x+1,y},{x,y})",
+  "source": "verify: Fehler: konstanter Summand",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({sin(x)},{x})",
+  "source": "verify: Fehler: sin(x) nicht linear",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix(2*x+y,{x,y})",
+  "source": "verify: Fehler: f keine Liste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ },
+ {
+  "fn": "abbmatrix",
+  "call": "abbmatrix({x+y},{x,5})",
+  "source": "verify: Fehler: Zahl in der Variablenliste",
+  "checks": [
+   {
+    "startswith": "Fehler"
+   }
+  ]
+ }
+]

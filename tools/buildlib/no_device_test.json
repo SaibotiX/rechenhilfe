@@ -1,0 +1,8 @@
+{
+ "about": "Functions that may go WITHOUT a device self-test (DATA.tests) in a release build. Every entry needs a reason; the build report prints this list. A function that is not listed here and gets no self-test fails the release build (tools/buildlib/selftest.py). Remove an entry as soon as the function has a test.",
+ "functions": {
+  "ableitung": "sample library tests/samples only: its one vector checks the derivative symbolically without a point; the self-test of the app compares numbers (the full library's ableitung has device tests)",
+  "teilmenge": "returns a label table of true/false values; the app's table test reads numbers only, and its vectors have no numeric check",
+  "vorsilben": "returns a table of texts (prefix, name, power of ten); the app's table test reads numbers only, and rowDim/colDim/[r,c] of the table differ between the matrix and the list form"
+ }
+}

@@ -1,0 +1,10 @@
+# emulator (CAS, statistics, number formatting), build pipeline and test suites
+sympy>=1.13
+mpmath>=1.3
+scipy>=1.11
+# reference scripts that compute expected vector values (tests/reference, tests/vectors)
+numpy>=1.26
+pytest>=8
+# Lua app test harness (tools/lua_harness): Lua 5.1 runtime and screenshot rendering
+lupa
+pillow

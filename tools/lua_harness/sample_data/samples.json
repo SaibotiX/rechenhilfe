@@ -1,0 +1,14 @@
+[
+ {"fn":"zinseszins","call":"zinseszins(2000,0.06,6,x)","source": "Lehrbuch","checks":[{"label":"Kn","value":2837.038224512,"tol":"rel 1e-9"}]},
+ {"fn":"zinseszins","call":"zinseszins(4000,x,3,5125)","source": "Lehrbuch","checks":[{"label":"i","value":0.08612037144215301,"tol":"rel 1e-9"}]},
+ {"fn":"zinseszins","call":"zinseszins(4000,0.05,x,5500)","source": "Lehrbuch","checks":[{"label":"n","value":6.52700675514537,"tol":"rel 1e-9"},{"label":"n aufgerundet","value":7,"tol":"abs 1e-9"},{"label":"Kn dann","value":5628.401690625002,"tol":"rel 1e-9"}]},
+ {"fn":"zinseszins","call":"zinseszins(x,0.045,3,35000)","source": "Lehrbuch","checks":[{"label":"K0","value":30670.38114192183,"tol":"rel 1e-9"}]},
+ {"fn":"zinseszins","call":"zinseszins(2000,0.06,6,5)","source": "edge","checks":[{"startswith":"Fehler"}]},
+ {"fn":"kreis","call":"kreis(5,x,x)","source": "Lehrbuch","checks":[{"label":"Fläche A","equals":"25*pi","at":{}},{"label":"Umfang u","value":31.41592653589793,"tol":"rel 1e-12"}]},
+ {"fn":"kreis","call":"kreis(x,50,x)","source": "Lehrbuch","checks":[{"label":"Radius r","value":3.989422804014327,"tol":"rel 1e-12"}]},
+ {"fn":"kreis","call":"kreis(x,x,x)","source": "edge","checks":[{"startswith":"Fehler"}]},
+ {"fn":"quadgl","call":"quadgl(1,-1,-1)","source": "Lehrbuch","checks":[{"label":"x1","equals":"(1-sqrt(5))/2","at":{}},{"label":"x2","value":1.618033988749895,"tol":"rel 1e-12"},{"label":"Scheitel ys","value":-1.25,"tol":"abs 1e-12"}]},
+ {"fn":"quadgl","call":"quadgl(1,0,1)","source": "edge complex","checks":[{"label":"Diskriminante","value":-4,"tol":"abs 0"}]},
+ {"fn":"ableitung","call":"ableitung(x^2*sin(x),x)","source": "Lehrbuch","checks":[{"equals":"2*x*sin(x)+x^2*cos(x)","at":{"x":1.3}}]},
+ {"fn":"geomittel","call":"geomittel({1.03,1.03,1.0325,1.035,1.06})-1","source": "Lehrbuch","checks":[{"value":0.03743798416305277,"tol":"abs 1e-10"}]}
+]
